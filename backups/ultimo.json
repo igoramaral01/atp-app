@@ -1504,78 +1504,6 @@
       "_nanoseconds": 402000000
      }
     },
-    "fb": {
-     "_push": {
-      "tokens": [
-       "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
-      ],
-      "horas": [
-       12,
-       18,
-       22
-      ],
-      "tz": "America/Sao_Paulo",
-      "em": 1795305082503
-     },
-     "k4k4qy2yu6j": {
-      "s": "✓",
-      "r": 12,
-      "o": "Se manteve por bastante tempo em ritmos de 4:40 +-",
-      "kmd": "2.5",
-      "ext": [
-       {
-        "id": "p1795465807083",
-        "src": "print",
-        "tipo": "Run",
-        "nome": "Print",
-        "km": 2.5,
-        "min": 0,
-        "fc": null,
-        "kcal": null,
-        "alt": 667,
-        "tiros": null
-       }
-      ]
-     },
-     "fweseno7u6j": {
-      "s": "✓",
-      "r": 10,
-      "o": "superiores",
-      "kmd": ""
-     },
-     "knd1xfvju6j": {
-      "s": "✗",
-      "r": "\n",
-      "o": "Por conta das condições climáticas passamos para o dia seguinte.",
-      "kmd": "\n",
-      "ext": [
-       {
-        "tiros": null,
-        "src": "print",
-        "id": "p1795726748561",
-        "alt": 667,
-        "tipo": "Run",
-        "nome": "Print",
-        "min": 0,
-        "fc": null,
-        "km": 4,
-        "kcal": null
-       }
-      ]
-     },
-     "nf00gf0ku6j": {
-      "s": "✓",
-      "r": 10,
-      "o": "",
-      "kmd": ""
-     },
-     "oiekgsslu6j": {
-      "s": "✓",
-      "r": "15",
-      "o": "entre o 3º e 4ºkm parei 1 minuto por conta da elevação do percurso\n\nOBS IGOR: Controle de ritmo quase impecável, conseguindo manter o ritmo de forma muito próxima à prescrita. Ótimo sinal de controle de ritmo variável por distancias mais \"longas\".",
-      "kmd": "4"
-     }
-    },
     "months": [
      {
       "rows": [
@@ -1999,6 +1927,98 @@
      "_seconds": 1795827072,
      "_nanoseconds": 960000000
     },
+    "fb": {
+     "_push": {
+      "tokens": [
+       "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
+      ],
+      "horas": [
+       12,
+       18,
+       22
+      ],
+      "tz": "America/Sao_Paulo",
+      "em": 1795305082503
+     },
+     "k4k4qy2yu6j": {
+      "s": "✓",
+      "r": 12,
+      "o": "Se manteve por bastante tempo em ritmos de 4:40 +-",
+      "kmd": "2.5",
+      "ext": [
+       {
+        "id": "p1795465807083",
+        "src": "print",
+        "tipo": "Run",
+        "nome": "Print",
+        "km": 2.5,
+        "min": 0,
+        "fc": null,
+        "kcal": null,
+        "alt": 667,
+        "tiros": null
+       }
+      ]
+     },
+     "fweseno7u6j": {
+      "s": "✓",
+      "r": 10,
+      "o": "superiores",
+      "kmd": ""
+     },
+     "knd1xfvju6j": {
+      "s": "✗",
+      "r": "\n",
+      "o": "Por conta das condições climáticas passamos para o dia seguinte.",
+      "kmd": "\n",
+      "ext": [
+       {
+        "tiros": null,
+        "src": "print",
+        "id": "p1795726748561",
+        "alt": 667,
+        "tipo": "Run",
+        "nome": "Print",
+        "min": 0,
+        "fc": null,
+        "km": 4,
+        "kcal": null
+       }
+      ]
+     },
+     "nf00gf0ku6j": {
+      "s": "✓",
+      "r": 10,
+      "o": "",
+      "kmd": ""
+     },
+     "oiekgsslu6j": {
+      "s": "✓",
+      "r": "15",
+      "o": "entre o 3º e 4ºkm parei 1 minuto por conta da elevação do percurso\n\nOBS IGOR: Controle de ritmo quase impecável, conseguindo manter o ritmo de forma muito próxima à prescrita. Ótimo sinal de controle de ritmo variável por distancias mais \"longas\".",
+      "kmd": "4"
+     },
+     "28q0pqq4u6j": {
+      "s": "✓",
+      "r": 17,
+      "o": "no segundo e terceiro km andei 2 minutos total, elevacao do percurso ",
+      "kmd": "4",
+      "ext": [
+       {
+        "id": "p1795868309745",
+        "src": "print",
+        "tipo": "Run",
+        "nome": "Print",
+        "km": 4,
+        "min": 0,
+        "fc": null,
+        "kcal": null,
+        "alt": 667,
+        "tiros": null
+       }
+      ]
+     }
+    },
     "push": {
      "tokens": [
       "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
@@ -2011,7 +2031,7 @@
      "tz": "America/Sao_Paulo",
      "em": 1795305082503,
      "enviados": {
-      "2026-11-27": [
+      "2026-11-28": [
        12,
        18,
        22
@@ -3402,7 +3422,7 @@
      "tz": "America/Sao_Paulo",
      "em": 1795559296535,
      "enviados": {
-      "2026-11-27": [
+      "2026-11-28": [
        12,
        18,
        22
@@ -5419,670 +5439,6 @@
       }
      ]
     },
-    "sessions": [
-     {
-      "ficha": "B1",
-      "data": "2026-11-11T00:08:10.437Z",
-      "min": 43,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Remada serrote no banco com halter",
-        "sets": [
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Desenvolvimento de ombros com halteres",
-        "sets": [
-         {
-          "a": "6",
-          "b": "10"
-         },
-         {
-          "a": "6",
-          "b": "10"
-         },
-         {
-          "a": "6",
-          "b": "10"
-         },
-         {
-          "a": "6",
-          "b": "10"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Rosca tríceps neutra na polia alta (corda)",
-        "sets": [
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         },
-         {
-          "a": "6",
-          "b": "16"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Puxada no puxador anilhado",
-        "sets": [
-         {
-          "a": "6",
-          "b": "36"
-         },
-         {
-          "a": "6",
-          "b": "36"
-         },
-         {
-          "a": "6",
-          "b": "36"
-         },
-         {
-          "a": "6",
-          "b": "36"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Pallof Press na polia média (manopla)",
-        "sets": [
-         {
-          "a": "12",
-          "b": "20"
-         },
-         {
-          "a": "12",
-          "b": "20"
-         },
-         {
-          "a": "12",
-          "b": "20"
-         },
-         {
-          "a": "12",
-          "b": "20"
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "A3",
-      "data": "2026-11-13T09:59:31.787Z",
-      "min": 34,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Descida lateral do banco",
-        "sets": [
-         {
-          "a": "8",
-          "b": "20"
-         },
-         {
-          "a": "8",
-          "b": "20"
-         },
-         {
-          "a": "8",
-          "b": ""
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Bom dia com kettlebell atrás do pescoço",
-        "sets": [
-         {
-          "a": "8",
-          "b": "26"
-         },
-         {
-          "a": "8",
-          "b": "26"
-         },
-         {
-          "a": "8",
-          "b": "26"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Levantamento terra sumô com barra",
-        "sets": [
-         {
-          "a": "8",
-          "b": "20"
-         },
-         {
-          "a": "8",
-          "b": "20"
-         },
-         {
-          "a": "8",
-          "b": "20"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Elevação de quadril unilateral no banco com barra",
-        "sets": [
-         {
-          "a": "10",
-          "b": ""
-         },
-         {
-          "a": "10",
-          "b": ""
-         },
-         {
-          "a": "10",
-          "b": ""
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Pedalada na bicicleta spinning",
-        "sets": [
-         {
-          "a": "8:00",
-          "b": ""
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "B2",
-      "data": "2026-11-16T21:58:23.375Z",
-      "min": 27,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Desenvolvimento de ombros sentado com halteres e apoio para as costas",
-        "sets": [
-         {
-          "a": "12",
-          "b": "25"
-         },
-         {
-          "a": "12",
-          "b": "25"
-         },
-         {
-          "a": "12",
-          "b": "25"
-         },
-         {
-          "a": "12",
-          "b": "25"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Remada serrote aberta no banco com halter",
-        "sets": [
-         {
-          "a": "12",
-          "b": "12"
-         },
-         {
-          "a": "12",
-          "b": "12"
-         },
-         {
-          "a": "12",
-          "b": "12"
-         },
-         {
-          "a": "12",
-          "b": "12"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Prancha baixa em isometria",
-        "sets": [
-         {
-          "a": "0:50",
-          "b": ""
-         },
-         {
-          "a": "0:50",
-          "b": ""
-         },
-         {
-          "a": "0:50",
-          "b": ""
-         },
-         {
-          "a": "0:50",
-          "b": ""
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Abdominal remador",
-        "sets": [
-         {
-          "a": "12",
-          "b": ""
-         },
-         {
-          "a": "12",
-          "b": ""
-         },
-         {
-          "a": "12",
-          "b": ""
-         },
-         {
-          "a": "12",
-          "b": ""
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Giro russo com bola medicinal",
-        "sets": [
-         {
-          "a": "16",
-          "b": "6"
-         },
-         {
-          "a": "16",
-          "b": "6"
-         },
-         {
-          "a": "16",
-          "b": "6"
-         },
-         {
-          "a": "16",
-          "b": "6"
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "A2",
-      "data": "2026-11-18T09:52:03.251Z",
-      "min": 50,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Marcha lateral com miniband (monster walk)",
-        "sets": [
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Agachamento sumô com halter nos steps",
-        "sets": [
-         {
-          "a": "5",
-          "b": "26"
-         },
-         {
-          "a": "5",
-          "b": "26"
-         },
-         {
-          "a": "5",
-          "b": "26"
-         },
-         {
-          "a": "5",
-          "b": "26"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Levantamento Stiff unilateral com halter",
-        "sets": [
-         {
-          "a": "5",
-          "b": "8/8"
-         },
-         {
-          "a": "5",
-          "b": "8/8"
-         },
-         {
-          "a": "5",
-          "b": "8/8"
-         },
-         {
-          "a": "5",
-          "b": "8/8"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Elevação de quadril no banco com barra",
-        "sets": [
-         {
-          "a": "5",
-          "b": "40"
-         },
-         {
-          "a": "5",
-          "b": "40"
-         },
-         {
-          "a": "5",
-          "b": "40"
-         },
-         {
-          "a": "5",
-          "b": "40"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Flexão plantar na máquina c/placas de agachamento hack",
-        "sets": [
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "R1",
-      "data": "2026-11-19T21:37:53.371Z",
-      "min": 30,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Mobilidade 90/90",
-        "sets": [
-         {
-          "a": "10",
-          "b": ""
-         },
-         {
-          "a": "10",
-          "b": ""
-         },
-         {
-          "a": "10",
-          "b": ""
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Hip CARs (circundação controlada)",
-        "sets": [
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Ponte glútea unilateral isométrica",
-        "sets": [
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Prancha baixa em isometria",
-        "sets": [
-         {
-          "a": "0:40",
-          "b": "-"
-         },
-         {
-          "a": "0:40",
-          "b": "-"
-         },
-         {
-          "a": "0:40",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Alongamento flexor de quadril (posição de cavaleiro)",
-        "sets": [
-         {
-          "a": "10",
-          "b": "-"
-         },
-         {
-          "a": "10",
-          "b": "-"
-         },
-         {
-          "a": "10",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Pedalada na bicicleta spinning",
-        "sets": [
-         {
-          "a": "8:00",
-          "b": ""
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "A2",
-      "data": "2026-11-24T09:42:22.239Z",
-      "min": 30,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Marcha lateral com miniband (monster walk)",
-        "sets": [
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         },
-         {
-          "a": "8",
-          "b": "-"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Agachamento sumô com halter nos steps",
-        "sets": [
-         {
-          "a": "5",
-          "b": "24"
-         },
-         {
-          "a": "5",
-          "b": "24"
-         },
-         {
-          "a": "5",
-          "b": "24"
-         },
-         {
-          "a": "5",
-          "b": "24"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Levantamento Stiff unilateral com halter",
-        "sets": [
-         {
-          "a": "5",
-          "b": "12"
-         },
-         {
-          "a": "5",
-          "b": "12"
-         },
-         {
-          "a": "5",
-          "b": "12"
-         },
-         {
-          "a": "5",
-          "b": "12"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Elevação de quadril no banco com barra",
-        "sets": [
-         {
-          "a": "5",
-          "b": "20"
-         },
-         {
-          "a": "5",
-          "b": "30"
-         },
-         {
-          "a": "5",
-          "b": "30"
-         },
-         {
-          "a": "5",
-          "b": "30"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Flexão plantar na máquina c/placas de agachamento hack",
-        "sets": [
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         },
-         {
-          "a": "8",
-          "b": "10"
-         }
-        ],
-        "com": ""
-       }
-      ]
-     }
-    ],
     "months": [
      {
       "rows": [
@@ -17817,8 +17173,796 @@
         "src": "print"
        }
       ]
+     },
+     "t7zc91bwwka": {
+      "s": "✓",
+      "r": 13,
+      "o": "Pallof Press na polia média (manopla): Odeio fazer esse",
+      "kmd": ""
      }
     },
+    "sessions": [
+     {
+      "ficha": "B1",
+      "data": "2026-11-11T00:08:10.437Z",
+      "min": 43,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Remada serrote no banco com halter",
+        "sets": [
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Desenvolvimento de ombros com halteres",
+        "sets": [
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Rosca tríceps neutra na polia alta (corda)",
+        "sets": [
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Puxada no puxador anilhado",
+        "sets": [
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Pallof Press na polia média (manopla)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "A3",
+      "data": "2026-11-13T09:59:31.787Z",
+      "min": 34,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Descida lateral do banco",
+        "sets": [
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": ""
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bom dia com kettlebell atrás do pescoço",
+        "sets": [
+         {
+          "a": "8",
+          "b": "26"
+         },
+         {
+          "a": "8",
+          "b": "26"
+         },
+         {
+          "a": "8",
+          "b": "26"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Levantamento terra sumô com barra",
+        "sets": [
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Elevação de quadril unilateral no banco com barra",
+        "sets": [
+         {
+          "a": "10",
+          "b": ""
+         },
+         {
+          "a": "10",
+          "b": ""
+         },
+         {
+          "a": "10",
+          "b": ""
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Pedalada na bicicleta spinning",
+        "sets": [
+         {
+          "a": "8:00",
+          "b": ""
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "B2",
+      "data": "2026-11-16T21:58:23.375Z",
+      "min": 27,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Desenvolvimento de ombros sentado com halteres e apoio para as costas",
+        "sets": [
+         {
+          "a": "12",
+          "b": "25"
+         },
+         {
+          "a": "12",
+          "b": "25"
+         },
+         {
+          "a": "12",
+          "b": "25"
+         },
+         {
+          "a": "12",
+          "b": "25"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Remada serrote aberta no banco com halter",
+        "sets": [
+         {
+          "a": "12",
+          "b": "12"
+         },
+         {
+          "a": "12",
+          "b": "12"
+         },
+         {
+          "a": "12",
+          "b": "12"
+         },
+         {
+          "a": "12",
+          "b": "12"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Prancha baixa em isometria",
+        "sets": [
+         {
+          "a": "0:50",
+          "b": ""
+         },
+         {
+          "a": "0:50",
+          "b": ""
+         },
+         {
+          "a": "0:50",
+          "b": ""
+         },
+         {
+          "a": "0:50",
+          "b": ""
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Abdominal remador",
+        "sets": [
+         {
+          "a": "12",
+          "b": ""
+         },
+         {
+          "a": "12",
+          "b": ""
+         },
+         {
+          "a": "12",
+          "b": ""
+         },
+         {
+          "a": "12",
+          "b": ""
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Giro russo com bola medicinal",
+        "sets": [
+         {
+          "a": "16",
+          "b": "6"
+         },
+         {
+          "a": "16",
+          "b": "6"
+         },
+         {
+          "a": "16",
+          "b": "6"
+         },
+         {
+          "a": "16",
+          "b": "6"
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "A2",
+      "data": "2026-11-18T09:52:03.251Z",
+      "min": 50,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Marcha lateral com miniband (monster walk)",
+        "sets": [
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Agachamento sumô com halter nos steps",
+        "sets": [
+         {
+          "a": "5",
+          "b": "26"
+         },
+         {
+          "a": "5",
+          "b": "26"
+         },
+         {
+          "a": "5",
+          "b": "26"
+         },
+         {
+          "a": "5",
+          "b": "26"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Levantamento Stiff unilateral com halter",
+        "sets": [
+         {
+          "a": "5",
+          "b": "8/8"
+         },
+         {
+          "a": "5",
+          "b": "8/8"
+         },
+         {
+          "a": "5",
+          "b": "8/8"
+         },
+         {
+          "a": "5",
+          "b": "8/8"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Elevação de quadril no banco com barra",
+        "sets": [
+         {
+          "a": "5",
+          "b": "40"
+         },
+         {
+          "a": "5",
+          "b": "40"
+         },
+         {
+          "a": "5",
+          "b": "40"
+         },
+         {
+          "a": "5",
+          "b": "40"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Flexão plantar na máquina c/placas de agachamento hack",
+        "sets": [
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "R1",
+      "data": "2026-11-19T21:37:53.371Z",
+      "min": 30,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Mobilidade 90/90",
+        "sets": [
+         {
+          "a": "10",
+          "b": ""
+         },
+         {
+          "a": "10",
+          "b": ""
+         },
+         {
+          "a": "10",
+          "b": ""
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Hip CARs (circundação controlada)",
+        "sets": [
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Ponte glútea unilateral isométrica",
+        "sets": [
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Prancha baixa em isometria",
+        "sets": [
+         {
+          "a": "0:40",
+          "b": "-"
+         },
+         {
+          "a": "0:40",
+          "b": "-"
+         },
+         {
+          "a": "0:40",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Alongamento flexor de quadril (posição de cavaleiro)",
+        "sets": [
+         {
+          "a": "10",
+          "b": "-"
+         },
+         {
+          "a": "10",
+          "b": "-"
+         },
+         {
+          "a": "10",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Pedalada na bicicleta spinning",
+        "sets": [
+         {
+          "a": "8:00",
+          "b": ""
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "A2",
+      "data": "2026-11-24T09:42:22.239Z",
+      "min": 30,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Marcha lateral com miniband (monster walk)",
+        "sets": [
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         },
+         {
+          "a": "8",
+          "b": "-"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Agachamento sumô com halter nos steps",
+        "sets": [
+         {
+          "a": "5",
+          "b": "24"
+         },
+         {
+          "a": "5",
+          "b": "24"
+         },
+         {
+          "a": "5",
+          "b": "24"
+         },
+         {
+          "a": "5",
+          "b": "24"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Levantamento Stiff unilateral com halter",
+        "sets": [
+         {
+          "a": "5",
+          "b": "12"
+         },
+         {
+          "a": "5",
+          "b": "12"
+         },
+         {
+          "a": "5",
+          "b": "12"
+         },
+         {
+          "a": "5",
+          "b": "12"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Elevação de quadril no banco com barra",
+        "sets": [
+         {
+          "a": "5",
+          "b": "20"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Flexão plantar na máquina c/placas de agachamento hack",
+        "sets": [
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         },
+         {
+          "a": "8",
+          "b": "10"
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "B1",
+      "data": "2026-11-28T13:00:50.855Z",
+      "min": 31,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Remada serrote no banco com halter",
+        "sets": [
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Desenvolvimento de ombros com halteres",
+        "sets": [
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         },
+         {
+          "a": "6",
+          "b": "10"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Rosca tríceps neutra na polia alta (corda)",
+        "sets": [
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         },
+         {
+          "a": "6",
+          "b": "16"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Puxada no puxador anilhado",
+        "sets": [
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         },
+         {
+          "a": "6",
+          "b": "36"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Pallof Press na polia média (manopla)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         },
+         {
+          "a": "12",
+          "b": "20"
+         }
+        ],
+        "com": "Odeio fazer esse"
+       }
+      ]
+     }
+    ],
     "push": {
      "tokens": [
       "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
@@ -17831,7 +17975,7 @@
      "tz": "America/Sao_Paulo",
      "em": 1794590319505,
      "enviados": {
-      "2026-11-27": [
+      "2026-11-28": [
        12,
        18,
        22
@@ -17886,7 +18030,8 @@
       "fweseno7u6j": "✓|10|",
       "knd1xfvju6j": "✗|\n|\n",
       "nf00gf0ku6j": "✓|10|",
-      "oiekgsslu6j": "✓|15|4"
+      "oiekgsslu6j": "✓|15|4",
+      "28q0pqq4u6j": "✓|17|4"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -18275,10 +18420,11 @@
       "2vzwkn7qwka": "✓|8|",
       "rrxt6oenwka": "✓||4",
       "lyztzn0xwka": "✓||",
-      "2hfjx199wka": "✓|14|3"
+      "2hfjx199wka": "✓|14|3",
+      "t7zc91bwwka": "✓|13|"
      }
     },
-    "em": "2026-11-28T07:15:49.712Z"
+    "em": "2026-11-29T07:13:56.960Z"
    },
    "sub": {}
   }
@@ -18299,7 +18445,7 @@
       22
      ],
      "enviados": {
-      "2026-11-27": [
+      "2026-11-28": [
        12,
        22
       ]
