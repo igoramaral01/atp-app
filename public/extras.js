@@ -116,10 +116,10 @@
     const novaPag = () => { P.addPage(); y = 16 };
     head();
     D.porDia.forEach(d => d.rows.forEach(o => { const r = o.r, ds = typeKey(r.t) === 'descanso';
-      const desc = P.splitTextToSize((r.t ? r.t + ' — ' : '') + String(r.c || '').replace(/\n/g, ' · '), 90).slice(0, 3);
-      const extra = []; (r.ext || []).forEach(x => extra.push((SRC(x.src) + ': ') + f1(x.km) + ' km · ' + Math.round(x.min) + ' min' + (pace(x.km, x.min) ? ' · ' + pace(x.km, x.min) : '') + (x.fc ? ' · FC ' + Math.round(x.fc) : '')));
-      if (r.o) extra.push('Comentário: ' + r.o); const ex = extra.flatMap(t => P.splitTextToSize(t, 90)).slice(0, 4);
-      const h = Math.max(9, 4 + (desc.length + ex.length) * 4); if (y + h > 280) { novaPag(); head() }
+      P.setFont('helvetica', 'normal'); P.setFontSize(9); let desc = P.splitTextToSize((r.t ? r.t + ' — ' : '') + String(r.c || '').replace(/\n/g, ' · '), 88); if (desc.length > 6) { desc = desc.slice(0, 6); desc[5] = desc[5].replace(/\s*\S*$/, '') + '…' }
+      const extra = []; (r.ext || []).forEach(x => extra.push(SRC(x.src) + ': ' + [x.km ? f1(x.km) + ' km' : '', x.min > 0 ? Math.round(x.min) + ' min' : '', pace(x.km, x.min) || '', x.fc ? 'FC ' + Math.round(x.fc) : ''].filter(Boolean).join(' · ')));
+      if (r.o) extra.push('Comentário: ' + r.o); P.setFontSize(7.5); const ex = extra.flatMap(t => P.splitTextToSize(t, 88)).slice(0, 6);
+      const h = Math.max(9, 4 + desc.length * 4 + ex.length * 3.4); if (y + h > 280) { novaPag(); head() }
       P.setDrawColor(...LINE); P.line(14, y + h, W - 14, y + h);
       P.setFont('helvetica', 'bold'); P.setFontSize(9); P.setTextColor(20, 20, 24); P.text(d.n + ' ' + d.iso.slice(8) + '/' + d.iso.slice(5, 7), 16, y + 5);
       P.setFont('helvetica', 'normal'); P.text(desc, 34, y + 5); if (ex.length) { P.setFontSize(7.5); P.setTextColor(...MUT); P.text(ex, 34, y + 5 + desc.length * 4) }
