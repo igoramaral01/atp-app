@@ -680,95 +680,95 @@
         "w": 1
        },
        {
-        "id": "ocf8glcjicc",
-        "c": "F1\n",
-        "kmd": "",
-        "dt": "23/11",
         "d": "SEGUNDA",
+        "dt": "23/11",
+        "kmd": "",
+        "p": "13",
+        "o": "",
         "t": "Res. de Força",
+        "c": "F1\n",
         "ext": null,
         "s": "✗",
-        "o": "",
         "r": "\n",
-        "p": "13"
+        "id": "ocf8glcjicc"
        },
        {
-        "r": "",
-        "s": "✓",
+        "dt": "24/11\n",
         "o": "",
-        "t": "Descanso",
-        "kmd": "",
+        "p": "",
         "d": "TERÇA",
         "ext": null,
-        "p": "",
+        "s": "✓",
+        "r": "",
+        "kmd": "",
+        "t": "Descanso",
         "id": "k75ersg7icc",
-        "dt": "24/11\n",
         "c": "-"
        },
        {
-        "ext": null,
-        "p": "12",
-        "kmd": "",
-        "t": "Força",
-        "id": "o3r5f76oicc",
         "d": "QUARTA",
-        "r": "\n",
-        "s": "✗",
-        "o": "",
-        "c": "I1",
-        "dt": "25/11"
-       },
-       {
-        "c": "-",
-        "dt": "26/11",
-        "p": "-",
-        "id": "89vnb2emicc",
-        "r": "",
         "ext": null,
-        "s": "✓",
-        "kmd": "",
         "o": "",
-        "t": "Descanso",
-        "d": "QUINTA"
-       },
-       {
-        "c": "S2",
-        "dt": "27/11",
+        "id": "o3r5f76oicc",
         "p": "12",
-        "id": "ir3f0lq1icc",
-        "r": "\n",
-        "ext": null,
-        "s": "✗",
-        "o": "",
-        "kmd": "",
         "t": "Força",
-        "d": "SEXTA"
+        "kmd": "",
+        "c": "I1",
+        "dt": "25/11",
+        "s": "✗",
+        "r": "\n"
        },
        {
-        "d": "SÁBADO",
-        "t": "Específico",
-        "s": "✗",
-        "kmd": "",
+        "p": "-",
+        "ext": null,
         "o": "",
+        "id": "89vnb2emicc",
+        "d": "QUINTA",
+        "r": "",
+        "kmd": "",
+        "dt": "26/11",
+        "s": "✓",
+        "c": "-",
+        "t": "Descanso"
+       },
+       {
+        "s": "✗",
+        "r": "\n",
+        "t": "Força",
+        "dt": "27/11",
+        "c": "S2",
+        "ext": null,
+        "id": "ir3f0lq1icc",
+        "o": "",
+        "p": "12",
+        "d": "SEXTA",
+        "kmd": ""
+       },
+       {
+        "c": "Muay-Thai",
+        "t": "Específico",
         "r": "\n",
         "ext": null,
-        "id": "qigekm3picc",
-        "p": "-",
         "dt": "28/11",
-        "c": "Muay-Thai"
+        "s": "✗",
+        "id": "qigekm3picc",
+        "d": "SÁBADO",
+        "p": "-",
+        "o": "",
+        "kmd": ""
        },
        {
-        "p": "-",
+        "r": "",
+        "s": "✓",
+        "dt": "29/11",
+        "c": "-",
+        "kmd": "",
         "t": "Descanso",
         "id": "5v4y2mjpicc",
-        "d": "DOMINGO",
-        "r": "",
-        "s": "✓",
         "o": "",
-        "ext": null,
-        "c": "-",
-        "kmd": "",
-        "dt": "29/11"
+        "p": "-",
+        "d": "DOMINGO",
+        "ext": null
        },
        {
         "km": "",
@@ -779,80 +779,84 @@
         "w": 2
        },
        {
-        "p": "13",
-        "d": "SEGUNDA",
-        "t": "Res. de Força",
         "o": "",
-        "s": "✗",
         "dt": "30/11",
+        "p": "13",
+        "kmd": "",
+        "d": "SEGUNDA",
         "r": "",
+        "s": "✗",
+        "id": "j35hpq28icc",
         "c": "F1",
-        "id": "j35hpq28icc"
+        "ext": null,
+        "t": "Res. de Força"
        },
        {
+        "c": "-",
         "t": "Descanso",
-        "d": "TERÇA",
         "r": "",
-        "o": "",
-        "s": "",
-        "p": "-",
-        "id": "3paqoem5icc",
         "dt": "01/12",
-        "c": "-"
+        "s": "",
+        "id": "3paqoem5icc",
+        "d": "TERÇA",
+        "p": "-",
+        "o": "",
+        "kmd": "",
+        "ext": null
        },
        {
-        "id": "5ncj8qxficc",
-        "c": "I1",
-        "t": "Força",
         "dt": "02/12",
         "d": "QUARTA",
-        "r": "",
+        "p": "12",
         "o": "",
-        "s": "",
-        "p": "12"
+        "c": "I1",
+        "t": "Força",
+        "r": "",
+        "id": "5ncj8qxficc",
+        "s": ""
        },
        {
-        "p": "-",
         "t": "Descanso",
-        "d": "QUINTA",
+        "c": "-",
+        "s": "",
         "r": "",
         "dt": "03/12",
-        "o": "",
-        "s": "",
-        "c": "-",
-        "id": "pnrreun5icc"
+        "d": "QUINTA",
+        "id": "pnrreun5icc",
+        "p": "-",
+        "o": ""
        },
        {
-        "dt": "04/12",
-        "c": "S2",
         "t": "Res. de Força",
-        "d": "SEXTA",
+        "c": "S2",
         "id": "jf5rg889icc",
-        "r": "",
-        "o": "",
         "s": "",
-        "p": "12"
+        "r": "",
+        "d": "SEXTA",
+        "p": "12",
+        "o": "",
+        "dt": "04/12"
        },
        {
         "c": "Muay-Thai",
-        "dt": "05/12",
-        "id": "dudm1pm3icc",
-        "p": "-",
-        "o": "",
-        "s": "",
+        "t": "Específico",
         "r": "",
+        "dt": "05/12",
+        "s": "",
+        "id": "dudm1pm3icc",
         "d": "SÁBADO",
-        "t": "Específico"
+        "p": "-",
+        "o": ""
        },
        {
-        "d": "DOMINGO",
-        "t": "Descanso",
+        "p": "-",
         "o": "",
+        "id": "6sow6vmsicc",
+        "d": "DOMINGO",
+        "dt": "06/12",
         "s": "",
         "r": "",
-        "id": "6sow6vmsicc",
-        "p": "-",
-        "dt": "06/12",
+        "t": "Descanso",
         "c": ""
        },
        {
@@ -864,166 +868,166 @@
         "w": 3
        },
        {
-        "t": "Res. de Força",
         "d": "SEGUNDA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "id": "jkc2dz9ricc",
-        "p": "12",
         "dt": "07/12",
-        "c": "I2"
-       },
-       {
-        "t": "Descanso",
-        "d": "TERÇA",
-        "r": "",
         "o": "",
-        "s": "",
-        "dt": "08/12",
         "p": "12",
-        "id": "xw9dm7oaicc",
-        "c": "OPCIONAL: Caminhada leve de 3KM"
+        "t": "Res. de Força",
+        "c": "I2",
+        "s": "",
+        "r": "",
+        "id": "jkc2dz9ricc"
        },
        {
-        "dt": "09/12",
+        "id": "xw9dm7oaicc",
+        "r": "",
+        "s": "",
+        "c": "OPCIONAL: Caminhada leve de 3KM",
+        "t": "Descanso",
+        "p": "12",
+        "o": "",
+        "dt": "08/12",
+        "d": "TERÇA"
+       },
+       {
         "c": "S2",
         "id": "kmh51pq6icc",
-        "p": "14",
         "t": "Força",
-        "d": "QUARTA",
         "r": "",
+        "s": "",
+        "d": "QUARTA",
         "o": "",
+        "p": "14",
+        "dt": "09/12"
+       },
+       {
+        "dt": "10/12",
+        "d": "QUINTA",
+        "p": "-",
+        "o": "",
+        "c": "-",
+        "t": "Descanso",
+        "r": "",
+        "id": "0oqxevryicc",
         "s": ""
        },
        {
-        "c": "-",
-        "id": "0oqxevryicc",
-        "p": "-",
-        "dt": "10/12",
-        "o": "",
-        "s": "",
+        "c": "F2",
+        "t": "Res. de Força",
+        "id": "qlvgu3b9icc",
         "r": "",
-        "d": "QUINTA",
-        "t": "Descanso"
-       },
-       {
+        "s": "",
+        "d": "SEXTA",
         "p": "12",
         "o": "",
-        "s": "",
-        "r": "",
-        "d": "SEXTA",
-        "t": "Res. de Força",
-        "dt": "11/12",
-        "c": "F2",
-        "id": "qlvgu3b9icc"
+        "dt": "11/12"
        },
        {
-        "id": "nehouv2cicc",
-        "c": "Muay-Thai",
-        "o": "",
-        "s": "",
-        "dt": "12/12",
-        "r": "",
         "d": "SÁBADO",
-        "t": "Específico",
-        "p": "-"
-       },
-       {
-        "d": "DOMINGO",
-        "t": "Descanso",
+        "dt": "12/12",
+        "p": "-",
         "o": "",
+        "t": "Específico",
+        "c": "Muay-Thai",
         "s": "",
         "r": "",
-        "dt": "13/12",
-        "p": "-",
-        "c": "-",
-        "id": "8irmal5jicc"
+        "id": "nehouv2cicc"
        },
        {
-        "sum": 3,
+        "s": "",
+        "id": "8irmal5jicc",
+        "r": "",
+        "t": "Descanso",
+        "c": "-",
+        "o": "",
+        "p": "-",
+        "d": "DOMINGO",
+        "dt": "13/12"
+       },
+       {
+        "kmPlan": "3",
         "km": "",
-        "kmPlan": "3"
+        "sum": 3
        },
        {
         "w": 4
        },
        {
+        "s": "",
         "id": "92xbvuegicc",
-        "c": "",
+        "r": "",
         "t": "",
+        "c": "",
+        "p": "",
+        "o": "",
         "dt": "14/12",
-        "d": "SEGUNDA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "p": ""
+        "d": "SEGUNDA"
        },
        {
-        "d": "TERÇA",
-        "t": "",
         "o": "",
-        "s": "",
-        "r": "",
+        "p": "",
         "id": "ka55mkv1icc",
-        "p": "",
+        "d": "TERÇA",
         "dt": "15/12",
-        "c": ""
+        "r": "",
+        "s": "",
+        "c": "",
+        "t": ""
        },
        {
-        "p": "",
-        "r": "",
-        "o": "",
-        "s": "",
-        "t": "",
-        "d": "QUARTA",
         "dt": "16/12",
+        "d": "QUARTA",
+        "p": "",
+        "o": "",
         "c": "",
-        "id": "9sf909apicc"
+        "t": "",
+        "r": "",
+        "id": "9sf909apicc",
+        "s": ""
        },
        {
         "dt": "17/12",
-        "c": "",
-        "t": "",
-        "d": "QUINTA",
-        "r": "",
-        "id": "hlwlz496icc",
         "o": "",
+        "p": "",
+        "d": "QUINTA",
         "s": "",
-        "p": ""
+        "r": "",
+        "t": "",
+        "id": "hlwlz496icc",
+        "c": ""
        },
        {
-        "r": "",
-        "o": "",
-        "s": "",
         "t": "",
+        "c": "",
+        "id": "w6jjktd2icc",
+        "s": "",
+        "r": "",
         "d": "SEXTA",
         "p": "",
-        "id": "w6jjktd2icc",
-        "c": "",
-        "dt": "18/12"
+        "dt": "18/12",
+        "o": ""
        },
        {
-        "p": "",
-        "t": "",
-        "d": "SÁBADO",
+        "r": "",
+        "s": "",
         "dt": "19/12",
-        "r": "",
-        "o": "",
-        "s": "",
         "c": "",
-        "id": "9z2m1gypicc"
+        "t": "",
+        "id": "9z2m1gypicc",
+        "p": "",
+        "o": "",
+        "d": "SÁBADO"
        },
        {
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "DOMINGO",
-        "t": "",
-        "p": "",
-        "id": "v8haz0qoicc",
         "c": "",
-        "dt": "20/12"
+        "t": "",
+        "r": "",
+        "dt": "20/12",
+        "s": "",
+        "id": "v8haz0qoicc",
+        "d": "DOMINGO",
+        "p": "",
+        "o": ""
        },
        {
         "sum": 4,
@@ -1040,399 +1044,20 @@
         "id": "d"
        },
        {
-        "id": "dt",
-        "l": "Data"
+        "l": "Data",
+        "id": "dt"
        },
        {
         "l": "Treino",
         "id": "t"
        },
        {
-        "id": "c",
-        "l": "Conteúdo"
-       },
-       {
-        "l": "Previsto",
-        "id": "p"
-       },
-       {
-        "id": "r",
-        "l": "(6-20)"
-       },
-       {
-        "l": "KM",
-        "id": "kmd"
-       },
-       {
-        "l": "Observação",
-        "id": "o"
-       }
-      ],
-      "nome": "MÊS 1"
-     },
-     {
-      "rows": [
-       {
-        "w": 1
-       },
-       {
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "SEGUNDA",
-        "t": "",
-        "p": "",
-        "dt": "21/12",
-        "c": "",
-        "id": "js747717h3z"
-       },
-       {
-        "t": "",
-        "d": "TERÇA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "dt": "22/12",
-        "p": "",
-        "id": "7n3cxwe0h3z",
-        "c": ""
-       },
-       {
-        "dt": "23/12",
-        "c": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "QUARTA",
-        "t": "",
-        "id": "up4lk4d7h3z",
-        "p": ""
-       },
-       {
-        "dt": "24/12",
-        "c": "",
-        "id": "qosoox8hh3z",
-        "p": "",
-        "d": "QUINTA",
-        "t": "",
-        "o": "",
-        "s": "",
-        "r": ""
-       },
-       {
-        "c": "",
-        "id": "ka5a07j7h3z",
-        "p": "",
-        "dt": "25/12",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "SEXTA",
-        "t": ""
-       },
-       {
-        "d": "SÁBADO",
-        "t": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "dt": "26/12",
-        "p": "",
-        "id": "89vxfjwyh3z",
-        "c": ""
-       },
-       {
-        "t": "",
-        "d": "DOMINGO",
-        "r": "",
-        "o": "",
-        "s": "",
-        "id": "by8lmq44h3z",
-        "p": "",
-        "dt": "27/12",
-        "c": ""
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 2
-       },
-       {
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "SEGUNDA",
-        "t": "",
-        "p": "",
-        "id": "43s1uopmh3z",
-        "c": "",
-        "dt": "28/12"
-       },
-       {
-        "id": "cnrk84wth3z",
-        "c": "",
-        "p": "",
-        "dt": "29/12",
-        "r": "",
-        "o": "",
-        "s": "",
-        "t": "",
-        "d": "TERÇA"
-       },
-       {
-        "p": "",
-        "t": "",
-        "d": "QUARTA",
-        "r": "",
-        "dt": "30/12",
-        "o": "",
-        "s": "",
-        "c": "",
-        "id": "b10nle32h3z"
-       },
-       {
-        "p": "",
-        "r": "",
-        "o": "",
-        "s": "",
-        "t": "",
-        "dt": "31/12",
-        "d": "QUINTA",
-        "c": "",
-        "id": "znxfds6qh3z"
-       },
-       {
-        "p": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "id": "d6z5tvf9h3z",
-        "d": "SEXTA",
-        "t": "",
-        "c": "",
-        "dt": "01/01"
-       },
-       {
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "SÁBADO",
-        "t": "",
-        "dt": "02/01",
-        "p": "",
-        "c": "",
-        "id": "gh5mk8dlh3z"
-       },
-       {
-        "p": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "DOMINGO",
-        "t": "",
-        "dt": "03/01",
-        "c": "",
-        "id": "b2dozok3h3z"
-       },
-       {
-        "km": "",
-        "sum": 2
-       },
-       {
-        "w": 3
-       },
-       {
-        "id": "gw7cvgefh3z",
-        "c": "",
-        "dt": "04/01",
-        "p": "",
-        "d": "SEGUNDA",
-        "t": "",
-        "o": "",
-        "s": "",
-        "r": ""
-       },
-       {
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "TERÇA",
-        "t": "",
-        "p": "",
-        "id": "tqrnaag4h3z",
-        "c": "",
-        "dt": "05/01"
-       },
-       {
-        "t": "",
-        "d": "QUARTA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "p": "",
-        "id": "2smh4pvah3z",
-        "dt": "06/01",
-        "c": ""
-       },
-       {
-        "p": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "QUINTA",
-        "t": "",
-        "dt": "07/01",
-        "c": "",
-        "id": "u6p3nrx2h3z"
-       },
-       {
-        "id": "hblz1zx8h3z",
-        "c": "",
-        "o": "",
-        "s": "",
-        "dt": "08/01",
-        "r": "",
-        "d": "SEXTA",
-        "t": "",
-        "p": ""
-       },
-       {
-        "p": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "SÁBADO",
-        "t": "",
-        "dt": "09/01",
-        "c": "",
-        "id": "mc8yfpokh3z"
-       },
-       {
-        "r": "",
-        "o": "",
-        "s": "",
-        "t": "",
-        "d": "DOMINGO",
-        "p": "",
-        "id": "lj66y7ymh3z",
-        "c": "",
-        "dt": "10/01"
-       },
-       {
-        "sum": 3,
-        "km": ""
-       },
-       {
-        "w": 4
-       },
-       {
-        "id": "tgg8n4frh3z",
-        "c": "",
-        "t": "",
-        "dt": "11/01",
-        "d": "SEGUNDA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "p": ""
-       },
-       {
-        "id": "soywadxdh3z",
-        "c": "",
-        "dt": "12/01",
-        "p": "",
-        "d": "TERÇA",
-        "t": "",
-        "o": "",
-        "s": "",
-        "r": ""
-       },
-       {
-        "id": "q3wb6esvh3z",
-        "c": "",
-        "p": "",
-        "dt": "13/01",
-        "r": "",
-        "o": "",
-        "s": "",
-        "t": "",
-        "d": "QUARTA"
-       },
-       {
-        "p": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "d": "QUINTA",
-        "t": "",
-        "dt": "14/01",
-        "c": "",
-        "id": "rf2zaf60h3z"
-       },
-       {
-        "t": "",
-        "d": "SEXTA",
-        "r": "",
-        "o": "",
-        "s": "",
-        "id": "jvwd52r5h3z",
-        "p": "",
-        "dt": "15/01",
-        "c": ""
-       },
-       {
-        "d": "SÁBADO",
-        "t": "",
-        "o": "",
-        "s": "",
-        "r": "",
-        "id": "i035mgmoh3z",
-        "p": "",
-        "dt": "16/01",
-        "c": ""
-       },
-       {
-        "t": "",
-        "d": "DOMINGO",
-        "r": "",
-        "o": "",
-        "s": "",
-        "dt": "17/01",
-        "p": "",
-        "id": "hq6dthguh3z",
-        "c": ""
-       },
-       {
-        "km": "",
-        "sum": 4
-       }
-      ],
-      "cols": [
-       {
-        "l": "✓/✗",
-        "id": "s"
-       },
-       {
-        "l": "Dia",
-        "id": "d"
-       },
-       {
-        "l": "Data",
-        "id": "dt"
-       },
-       {
-        "id": "t",
-        "l": "Treino"
-       },
-       {
         "l": "Conteúdo",
         "id": "c"
        },
        {
-        "l": "Previsto",
-        "id": "p"
+        "id": "p",
+        "l": "Previsto"
        },
        {
         "id": "r",
@@ -1447,12 +1072,391 @@
         "l": "Observação"
        }
       ],
-      "nome": "MÊS 2"
+      "nome": "MÊS 1"
+     },
+     {
+      "cols": [
+       {
+        "l": "✓/✗",
+        "id": "s"
+       },
+       {
+        "id": "d",
+        "l": "Dia"
+       },
+       {
+        "id": "dt",
+        "l": "Data"
+       },
+       {
+        "l": "Treino",
+        "id": "t"
+       },
+       {
+        "l": "Conteúdo",
+        "id": "c"
+       },
+       {
+        "l": "Previsto",
+        "id": "p"
+       },
+       {
+        "l": "(6-20)",
+        "id": "r"
+       },
+       {
+        "l": "KM",
+        "id": "kmd"
+       },
+       {
+        "id": "o",
+        "l": "Observação"
+       }
+      ],
+      "nome": "MÊS 2",
+      "rows": [
+       {
+        "w": 1
+       },
+       {
+        "d": "SEGUNDA",
+        "p": "",
+        "o": "",
+        "id": "js747717h3z",
+        "t": "",
+        "c": "",
+        "dt": "21/12",
+        "s": "",
+        "r": ""
+       },
+       {
+        "t": "",
+        "c": "",
+        "id": "7n3cxwe0h3z",
+        "s": "",
+        "r": "",
+        "d": "TERÇA",
+        "o": "",
+        "p": "",
+        "dt": "22/12"
+       },
+       {
+        "o": "",
+        "p": "",
+        "d": "QUARTA",
+        "id": "up4lk4d7h3z",
+        "s": "",
+        "dt": "23/12",
+        "r": "",
+        "t": "",
+        "c": ""
+       },
+       {
+        "dt": "24/12",
+        "o": "",
+        "p": "",
+        "d": "QUINTA",
+        "s": "",
+        "r": "",
+        "t": "",
+        "id": "qosoox8hh3z",
+        "c": ""
+       },
+       {
+        "dt": "25/12",
+        "d": "SEXTA",
+        "o": "",
+        "p": "",
+        "c": "",
+        "t": "",
+        "r": "",
+        "s": "",
+        "id": "ka5a07j7h3z"
+       },
+       {
+        "t": "",
+        "c": "",
+        "s": "",
+        "r": "",
+        "dt": "26/12",
+        "d": "SÁBADO",
+        "id": "89vxfjwyh3z",
+        "p": "",
+        "o": ""
+       },
+       {
+        "dt": "27/12",
+        "o": "",
+        "p": "",
+        "d": "DOMINGO",
+        "s": "",
+        "r": "",
+        "t": "",
+        "id": "by8lmq44h3z",
+        "c": ""
+       },
+       {
+        "km": "",
+        "sum": 1
+       },
+       {
+        "w": 2
+       },
+       {
+        "s": "",
+        "r": "",
+        "t": "",
+        "dt": "28/12",
+        "c": "",
+        "id": "43s1uopmh3z",
+        "o": "",
+        "p": "",
+        "d": "SEGUNDA"
+       },
+       {
+        "d": "TERÇA",
+        "o": "",
+        "p": "",
+        "id": "cnrk84wth3z",
+        "t": "",
+        "dt": "29/12",
+        "c": "",
+        "s": "",
+        "r": ""
+       },
+       {
+        "t": "",
+        "id": "b10nle32h3z",
+        "c": "",
+        "s": "",
+        "r": "",
+        "d": "QUARTA",
+        "o": "",
+        "p": "",
+        "dt": "30/12"
+       },
+       {
+        "s": "",
+        "r": "",
+        "t": "",
+        "dt": "31/12",
+        "c": "",
+        "id": "znxfds6qh3z",
+        "o": "",
+        "p": "",
+        "d": "QUINTA"
+       },
+       {
+        "t": "",
+        "c": "",
+        "id": "d6z5tvf9h3z",
+        "s": "",
+        "r": "",
+        "d": "SEXTA",
+        "p": "",
+        "o": "",
+        "dt": "01/01"
+       },
+       {
+        "o": "",
+        "p": "",
+        "d": "SÁBADO",
+        "id": "gh5mk8dlh3z",
+        "s": "",
+        "dt": "02/01",
+        "r": "",
+        "t": "",
+        "c": ""
+       },
+       {
+        "o": "",
+        "p": "",
+        "d": "DOMINGO",
+        "id": "b2dozok3h3z",
+        "s": "",
+        "dt": "03/01",
+        "r": "",
+        "t": "",
+        "c": ""
+       },
+       {
+        "sum": 2,
+        "km": ""
+       },
+       {
+        "w": 3
+       },
+       {
+        "r": "",
+        "s": "",
+        "dt": "04/01",
+        "c": "",
+        "t": "",
+        "id": "gw7cvgefh3z",
+        "p": "",
+        "o": "",
+        "d": "SEGUNDA"
+       },
+       {
+        "s": "",
+        "r": "",
+        "t": "",
+        "dt": "05/01",
+        "c": "",
+        "id": "tqrnaag4h3z",
+        "o": "",
+        "p": "",
+        "d": "TERÇA"
+       },
+       {
+        "r": "",
+        "id": "2smh4pvah3z",
+        "s": "",
+        "c": "",
+        "t": "",
+        "p": "",
+        "o": "",
+        "dt": "06/01",
+        "d": "QUARTA"
+       },
+       {
+        "d": "QUINTA",
+        "dt": "07/01",
+        "p": "",
+        "o": "",
+        "t": "",
+        "c": "",
+        "s": "",
+        "r": "",
+        "id": "u6p3nrx2h3z"
+       },
+       {
+        "id": "hblz1zx8h3z",
+        "s": "",
+        "r": "",
+        "t": "",
+        "c": "",
+        "p": "",
+        "o": "",
+        "dt": "08/01",
+        "d": "SEXTA"
+       },
+       {
+        "id": "mc8yfpokh3z",
+        "r": "",
+        "s": "",
+        "c": "",
+        "t": "",
+        "p": "",
+        "o": "",
+        "dt": "09/01",
+        "d": "SÁBADO"
+       },
+       {
+        "d": "DOMINGO",
+        "p": "",
+        "o": "",
+        "id": "lj66y7ymh3z",
+        "c": "",
+        "t": "",
+        "dt": "10/01",
+        "r": "",
+        "s": ""
+       },
+       {
+        "sum": 3,
+        "km": ""
+       },
+       {
+        "w": 4
+       },
+       {
+        "o": "",
+        "p": "",
+        "id": "tgg8n4frh3z",
+        "d": "SEGUNDA",
+        "dt": "11/01",
+        "r": "",
+        "s": "",
+        "c": "",
+        "t": ""
+       },
+       {
+        "t": "",
+        "c": "",
+        "s": "",
+        "r": "",
+        "dt": "12/01",
+        "d": "TERÇA",
+        "id": "soywadxdh3z",
+        "p": "",
+        "o": ""
+       },
+       {
+        "d": "QUARTA",
+        "p": "",
+        "id": "q3wb6esvh3z",
+        "o": "",
+        "t": "",
+        "c": "",
+        "dt": "13/01",
+        "s": "",
+        "r": ""
+       },
+       {
+        "t": "",
+        "id": "rf2zaf60h3z",
+        "c": "",
+        "s": "",
+        "r": "",
+        "d": "QUINTA",
+        "o": "",
+        "p": "",
+        "dt": "14/01"
+       },
+       {
+        "dt": "15/01",
+        "o": "",
+        "p": "",
+        "d": "SEXTA",
+        "r": "",
+        "s": "",
+        "id": "jvwd52r5h3z",
+        "c": "",
+        "t": ""
+       },
+       {
+        "id": "i035mgmoh3z",
+        "s": "",
+        "r": "",
+        "t": "",
+        "c": "",
+        "p": "",
+        "o": "",
+        "d": "SÁBADO",
+        "dt": "16/01"
+       },
+       {
+        "c": "",
+        "t": "",
+        "r": "",
+        "dt": "17/01",
+        "s": "",
+        "id": "hq6dthguh3z",
+        "d": "DOMINGO",
+        "p": "",
+        "o": ""
+       },
+       {
+        "sum": 4,
+        "km": ""
+       }
+      ]
      }
     ],
     "atualizado": {
-     "_seconds": 1796144650,
-     "_nanoseconds": 208000000
+     "_seconds": 1796227860,
+     "_nanoseconds": 298000000
     },
     "fb": {
      "ocf8glcjicc": {
@@ -1536,202 +1540,236 @@
         "w": 1
        },
        {
+        "c": "5 TIROS 500 METROS, Ritmo alvo Z3 (5:50)\nPausa passiva (parada, descanso total) de 4 minutos a cada tiro.\n\n Seguir à risca o ritmo prescrito, ou seja, não forçar mais que o indicado e não violar o tempo mínimo de descanso. ",
+        "id": "k4k4qy2yu6j",
         "t": "Velocidade",
+        "kmd": "2.5",
+        "r": 12,
+        "s": "✓",
+        "d": "SEGUNDA",
         "ext": [
          {
-          "nome": "Print",
-          "km": 2.5,
-          "src": "print",
-          "tipo": "Run",
-          "fc": null,
           "kcal": null,
+          "km": 2.5,
+          "nome": "Print",
+          "fc": null,
+          "src": "print",
           "id": "p1795465807083",
+          "min": 0,
           "alt": 667,
           "tiros": null,
-          "min": 0
+          "tipo": "Run"
          }
         ],
-        "kmd": "2.5",
         "o": "Se manteve por bastante tempo em ritmos de 4:40 +-",
-        "dt": "23/11",
-        "r": 12,
-        "id": "k4k4qy2yu6j",
         "p": "14",
-        "s": "✓",
-        "c": "5 TIROS 500 METROS, Ritmo alvo Z3 (5:50)\nPausa passiva (parada, descanso total) de 4 minutos a cada tiro.\n\n Seguir à risca o ritmo prescrito, ou seja, não forçar mais que o indicado e não violar o tempo mínimo de descanso. ",
-        "d": "SEGUNDA"
+        "dt": "23/11"
        },
        {
+        "r": 10,
         "s": "✓",
+        "dt": "24/11",
         "c": "Academia - sugestão, superiores. ",
-        "d": "TERÇA",
+        "kmd": "",
+        "t": "Força",
+        "o": "superiores",
         "id": "fweseno7u6j",
         "p": "",
-        "r": 10,
-        "dt": "24/11",
-        "kmd": "",
-        "o": "superiores",
-        "t": "Força",
+        "d": "TERÇA",
         "ext": null
        },
        {
-        "o": "Por conta das condições climáticas passamos para o dia seguinte.",
-        "dt": "25/11",
         "t": "Res. Velocidade",
-        "s": "✗",
         "c": "FARTLEK - 4KM com variação de ritmo.\nKM 1 - Z2 (6:10)\nKM 2 -  Z3 (5:50)\nKM 3 -  Z2 (6:10)\nKM 4 - Z3 (5:50)",
-        "d": "QUARTA",
         "id": "knd1xfvju6j",
+        "kmd": "\n",
+        "s": "✗",
+        "r": "\n",
+        "d": "QUARTA",
         "ext": [
          {
           "km": 4,
-          "nome": "Print",
-          "src": "print",
-          "tipo": "Run",
           "kcal": null,
-          "fc": null,
+          "nome": "Print",
+          "min": 0,
+          "src": "print",
+          "tiros": null,
+          "tipo": "Run",
           "id": "p1795726748561",
           "alt": 667,
-          "tiros": null,
-          "min": 0
+          "fc": null
          }
         ],
-        "kmd": "\n",
-        "r": "\n",
-        "p": "13"
+        "p": "13",
+        "o": "Por conta das condições climáticas passamos para o dia seguinte.",
+        "dt": "25/11"
        },
        {
-        "t": "Res. Velocidade",
-        "o": "entre o 3º e 4ºkm parei 1 minuto por conta da elevação do percurso\n\nOBS IGOR: Controle de ritmo quase impecável, conseguindo manter o ritmo de forma muito próxima à prescrita. Ótimo sinal de controle de ritmo variável por distancias mais \"longas\".",
+        "d": "QUINTA",
         "dt": "26/11",
-        "p": "",
-        "r": "15",
-        "id": "oiekgsslu6j",
-        "ext": null,
         "kmd": "4",
-        "s": "✓",
+        "o": "entre o 3º e 4ºkm parei 1 minuto por conta da elevação do percurso\n\nOBS IGOR: Controle de ritmo quase impecável, conseguindo manter o ritmo de forma muito próxima à prescrita. Ótimo sinal de controle de ritmo variável por distancias mais \"longas\".",
+        "p": "",
+        "t": "Res. Velocidade",
         "c": "FARTLEK - 4KM com variação de ritmo.\nKM 1 - Z2 (6:10)\nKM 2 -  Z3 (5:50)\nKM 3 -  Z2 (6:10)\nKM 4 - Z3 (5:50)\n",
-        "d": "QUINTA"
+        "s": "✓",
+        "ext": null,
+        "r": "15",
+        "id": "oiekgsslu6j"
        },
        {
         "t": "Força",
-        "id": "nf00gf0ku6j",
-        "o": "",
-        "p": "",
-        "kmd": "",
-        "r": 10,
-        "s": "✓",
-        "ext": null,
-        "dt": "27/11",
         "c": "Academia - Sugestão full-body leve.",
-        "d": "SEXTA"
+        "s": "✓",
+        "r": 10,
+        "kmd": "",
+        "dt": "27/11",
+        "d": "SEXTA",
+        "id": "nf00gf0ku6j",
+        "p": "",
+        "ext": null,
+        "o": ""
        },
        {
-        "p": "15",
-        "r": "",
-        "dt": "28/11",
-        "c": "RODAGEM 4 KM Z3/Z4 (05:30 - 05:50)\nTreino onde o objetivo é encaixar um ritmo estável entre o Z prescrito e sustentar ao longo dos 4 KM.\n\nCaso tenha um trajeto em que seja plano, seria o ponto chave, caso não, concentre ainda mais na percepção do ritmo nas subidas ou descidas.",
         "d": "SÁBADO",
-        "s": "",
+        "dt": "28/11",
+        "ext": [
+         {
+          "tipo": "Run",
+          "tiros": null,
+          "alt": 667,
+          "fc": null,
+          "id": "p1795868309745",
+          "src": "print",
+          "min": 0,
+          "nome": "Print",
+          "km": 4,
+          "kcal": null
+         }
+        ],
+        "o": "no segundo e terceiro km andei 2 minutos total, elevacao do percurso ",
+        "p": "15",
+        "c": "RODAGEM 4 KM Z3/Z4 (05:30 - 05:50)\nTreino onde o objetivo é encaixar um ritmo estável entre o Z prescrito e sustentar ao longo dos 4 KM.\n\nCaso tenha um trajeto em que seja plano, seria o ponto chave, caso não, concentre ainda mais na percepção do ritmo nas subidas ou descidas.",
         "t": "Específico",
-        "o": "",
+        "r": 17,
+        "kmd": "4",
+        "s": "✓",
         "id": "28q0pqq4u6j"
        },
        {
-        "p": "8",
-        "r": "",
-        "dt": "29/11",
-        "c": "CAMINHADA - 3 KM\nIntuito de tal treino é a recuperação e soltura da musculatura após realização de todo programa da semana.",
-        "d": "DOMINGO",
-        "s": "",
         "t": "Manutenção",
+        "ext": null,
+        "c": "CAMINHADA - 3 KM\nIntuito de tal treino é a recuperação e soltura da musculatura após realização de todo programa da semana.",
+        "id": "kil6ktezu6j",
+        "s": "✓",
+        "r": 7,
+        "d": "DOMINGO",
+        "kmd": "3",
         "o": "",
-        "id": "kil6ktezu6j"
+        "dt": "29/11",
+        "p": "8"
        },
        {
-        "sum": 1,
         "km": "",
+        "sum": 1,
         "kmPlan": "13.5"
        },
        {
         "w": 2
        },
        {
-        "id": "3xgmz0bbu6j",
-        "o": "",
+        "s": "✓",
+        "r": 8,
         "t": "Força",
-        "c": "Sugestão: Academia / Superiores + 15min Bike para soltura e recuperação.",
-        "d": "SEGUNDA",
-        "s": "",
         "dt": "30/11",
-        "r": "",
-        "p": ""
+        "c": "Sugestão: Academia / Superiores + 15min Bike para soltura e recuperação.",
+        "ext": null,
+        "id": "3xgmz0bbu6j",
+        "p": "",
+        "o": "",
+        "d": "SEGUNDA",
+        "kmd": ""
        },
        {
-        "r": "",
         "dt": "01/12",
+        "o": "tranquilo, sem cansaço extremo",
         "p": "",
-        "c": "3 KM em Z2/Z3 (5:55)\n\nControle de ritmo, nosso foco no treino de hoje não é correr em alta intensidade e performar, mas sim seguir na busca de encontrar nosso ritmo médio onde conseguimos sustentar por grandes distância sem que a fadiga seja um obstáculo.",
         "d": "TERÇA",
-        "s": "",
+        "kmd": "3",
+        "s": "✓",
+        "r": 10,
         "t": "Específico",
-        "o": "",
-        "id": "86h54g1yu6j"
+        "ext": [
+         {
+          "tipo": "Run",
+          "fc": null,
+          "id": "p1796115144473",
+          "alt": 667,
+          "tiros": null,
+          "km": 3,
+          "nome": "Print",
+          "kcal": null,
+          "min": 0,
+          "src": "print"
+         }
+        ],
+        "id": "86h54g1yu6j",
+        "c": "3 KM em Z2/Z3 (5:55)\n\nControle de ritmo, nosso foco no treino de hoje não é correr em alta intensidade e performar, mas sim seguir na busca de encontrar nosso ritmo médio onde conseguimos sustentar por grandes distância sem que a fadiga seja um obstáculo."
        },
        {
-        "t": "Descanso",
-        "o": "",
-        "dt": "02/12",
-        "p": "",
-        "r": "",
-        "id": "pqcl37l8u6j",
-        "c": "Descanso priorizando recuperação muscular e bem estar mental, na Fisiologia se diz que o descanso não é a ausência de evolução, mas uma etapa em que os ganhos físicos e o equilíbrio neurológico realmente acontecem.",
         "d": "QUARTA",
+        "dt": "02/12",
+        "o": "",
+        "p": "",
+        "c": "Descanso priorizando recuperação muscular e bem estar mental, na Fisiologia se diz que o descanso não é a ausência de evolução, mas uma etapa em que os ganhos físicos e o equilíbrio neurológico realmente acontecem.",
+        "t": "Descanso",
+        "r": "",
+        "s": "✓",
+        "id": "pqcl37l8u6j"
+       },
+       {
+        "s": "",
+        "id": "kpoaxzo0u6j",
+        "r": "",
+        "t": "Velocidade",
+        "c": "10 tiros de 200 metros - Z3/Z4 (Pace 05:10 à 05:40)\n\nDescanso de 2:30 segundos a cada tiro.",
+        "o": "",
+        "p": "14",
+        "d": "QUINTA",
+        "dt": "03/12"
+       },
+       {
+        "dt": "04/12",
+        "d": "SEXTA",
+        "p": "14",
+        "o": "",
+        "c": "Sugestão: Academia / Fullbody + 15min Bike para soltura.",
+        "t": "Res. de Força",
+        "r": "",
+        "id": "x1ehwzveu6j",
         "s": ""
        },
        {
-        "id": "kpoaxzo0u6j",
-        "o": "",
-        "t": "",
-        "c": "2KM",
-        "d": "QUINTA",
-        "s": "",
-        "p": "",
-        "dt": "03/12",
-        "r": ""
-       },
-       {
-        "o": "",
-        "t": "",
-        "dt": "04/12",
-        "id": "x1ehwzveu6j",
-        "c": "4",
-        "d": "SEXTA",
-        "s": "",
-        "p": "",
-        "r": ""
-       },
-       {
-        "p": "",
-        "r": "",
+        "p": "11",
         "dt": "05/12",
-        "c": "",
-        "d": "SÁBADO",
-        "s": "",
-        "t": "",
         "o": "",
-        "id": "g39s2hlru6j"
+        "d": "SÁBADO",
+        "r": "",
+        "s": "",
+        "c": "4 KM - Ritmo confortável (Z2).\n",
+        "id": "g39s2hlru6j",
+        "t": "Específico"
        },
        {
-        "o": "",
-        "dt": "06/12",
-        "t": "",
         "id": "vp36e7czu6j",
-        "c": "3",
-        "d": "DOMINGO",
-        "s": "",
         "r": "",
-        "p": ""
+        "s": "",
+        "c": "3 KM caminhada leve,  recuperação e bem estar emocional, momento de relaxar e finalizar a semana com chave de ouro.",
+        "t": "Manutenção",
+        "o": "",
+        "p": "7",
+        "dt": "06/12",
+        "d": "DOMINGO"
        },
        {
         "sum": 2,
@@ -1743,80 +1781,80 @@
        },
        {
         "t": "",
-        "id": "0z7twdkmu6j",
-        "o": "",
-        "p": "",
+        "c": "",
+        "s": "",
         "r": "",
         "dt": "07/12",
-        "c": "",
         "d": "SEGUNDA",
-        "s": ""
-       },
-       {
-        "c": "",
-        "d": "TERÇA",
-        "s": "",
-        "id": "18w7uxk3u6j",
-        "r": "",
+        "id": "0z7twdkmu6j",
         "p": "",
-        "dt": "08/12",
-        "o": "",
-        "t": ""
-       },
-       {
-        "t": "",
-        "id": "1ugq69a9u6j",
-        "o": "",
-        "p": "",
-        "r": "",
-        "c": "",
-        "d": "QUARTA",
-        "s": "",
-        "dt": "09/12"
-       },
-       {
-        "p": "",
-        "r": "",
-        "c": "",
-        "d": "QUINTA",
-        "s": "",
-        "id": "xvtb61tcu6j",
-        "t": "",
-        "dt": "10/12",
         "o": ""
        },
        {
-        "dt": "11/12",
+        "o": "",
+        "p": "",
+        "d": "TERÇA",
+        "id": "18w7uxk3u6j",
+        "s": "",
+        "dt": "08/12",
+        "r": "",
+        "t": "",
+        "c": ""
+       },
+       {
+        "d": "QUARTA",
+        "p": "",
+        "o": "",
+        "id": "1ugq69a9u6j",
+        "t": "",
         "c": "",
+        "dt": "09/12",
+        "s": "",
+        "r": ""
+       },
+       {
+        "dt": "10/12",
+        "p": "",
+        "o": "",
+        "d": "QUINTA",
+        "s": "",
+        "r": "",
+        "t": "",
+        "id": "xvtb61tcu6j",
+        "c": ""
+       },
+       {
         "d": "SEXTA",
-        "s": "",
-        "p": "",
-        "r": "",
+        "dt": "11/12",
         "o": "",
+        "p": "",
+        "c": "",
         "t": "",
-        "id": "znw6nhalu6j"
+        "r": "",
+        "id": "znw6nhalu6j",
+        "s": ""
        },
        {
-        "c": "",
-        "d": "SÁBADO",
-        "s": "",
-        "p": "",
-        "id": "e6udj96ru6j",
         "r": "",
+        "s": "",
         "dt": "12/12",
+        "c": "",
+        "t": "",
+        "id": "e6udj96ru6j",
         "o": "",
-        "t": ""
+        "p": "",
+        "d": "SÁBADO"
        },
        {
         "p": "",
-        "dt": "13/12",
-        "r": "",
-        "c": "",
-        "d": "DOMINGO",
-        "s": "",
-        "t": "",
         "o": "",
-        "id": "vl5v78dau6j"
+        "id": "vl5v78dau6j",
+        "d": "DOMINGO",
+        "r": "",
+        "dt": "13/12",
+        "s": "",
+        "c": "",
+        "t": ""
        },
        {
         "sum": 3,
@@ -1826,85 +1864,85 @@
         "w": 4
        },
        {
-        "c": "",
-        "d": "SEGUNDA",
-        "s": "",
-        "id": "dotye2pru6j",
-        "r": "",
-        "p": "",
-        "dt": "14/12",
         "o": "",
-        "t": ""
+        "p": "",
+        "d": "SEGUNDA",
+        "id": "dotye2pru6j",
+        "s": "",
+        "dt": "14/12",
+        "r": "",
+        "t": "",
+        "c": ""
        },
        {
-        "o": "",
+        "d": "TERÇA",
         "dt": "15/12",
+        "p": "",
+        "o": "",
         "t": "",
         "c": "",
-        "d": "TERÇA",
         "s": "",
-        "id": "c31voybzu6j",
         "r": "",
-        "p": ""
+        "id": "c31voybzu6j"
        },
        {
+        "c": "",
         "t": "",
         "id": "zaaxq4rpu6j",
-        "o": "",
-        "p": "",
         "r": "",
-        "c": "",
-        "d": "QUARTA",
         "s": "",
+        "d": "QUARTA",
+        "p": "",
+        "o": "",
         "dt": "16/12"
        },
        {
+        "t": "",
         "c": "",
-        "d": "QUINTA",
         "s": "",
-        "p": "",
-        "id": "uczey5r6u6j",
         "r": "",
         "dt": "17/12",
+        "d": "QUINTA",
+        "id": "uczey5r6u6j",
         "o": "",
-        "t": ""
+        "p": ""
        },
        {
         "dt": "18/12",
-        "c": "",
-        "d": "SEXTA",
-        "s": "",
-        "r": "",
-        "p": "",
         "o": "",
+        "p": "",
+        "d": "SEXTA",
+        "r": "",
+        "s": "",
         "id": "syfxwtqnu6j",
+        "c": "",
         "t": ""
        },
        {
-        "t": "",
-        "o": "",
         "dt": "19/12",
-        "r": "",
         "p": "",
-        "id": "h30qpqchu6j",
-        "c": "",
+        "o": "",
         "d": "SÁBADO",
-        "s": ""
+        "s": "",
+        "r": "",
+        "t": "",
+        "id": "h30qpqchu6j",
+        "c": ""
        },
        {
-        "t": "",
+        "s": "",
         "id": "eqpcttv1u6j",
+        "r": "",
+        "t": "",
+        "c": "",
         "o": "",
         "p": "",
-        "r": "",
-        "c": "",
         "d": "DOMINGO",
-        "s": "",
         "dt": "20/12"
        },
        {
-        "km": "",
-        "sum": 4
+        "sum": 4,
+        "km": ""
        }
       ],
       "cols": [
@@ -1921,8 +1959,8 @@
         "id": "dt"
        },
        {
-        "l": "Treino",
-        "id": "t"
+        "id": "t",
+        "l": "Treino"
        },
        {
         "l": "Conteúdo",
@@ -1937,8 +1975,8 @@
         "l": "(6-20)"
        },
        {
-        "l": "KM",
-        "id": "kmd"
+        "id": "kmd",
+        "l": "KM"
        },
        {
         "l": "Observação",
@@ -1949,8 +1987,8 @@
      }
     ],
     "atualizado": {
-     "_seconds": 1795827072,
-     "_nanoseconds": 960000000
+     "_seconds": 1796228113,
+     "_nanoseconds": 487000000
     },
     "fb": {
      "_push": {
@@ -2074,6 +2112,12 @@
         "tiros": null
        }
       ]
+     },
+     "pqcl37l8u6j": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
      }
     },
     "push": {
@@ -2088,9 +2132,10 @@
      "tz": "America/Sao_Paulo",
      "em": 1795305082503,
      "enviados": {
-      "2026-12-01": [
+      "2026-12-02": [
        12,
-       18
+       18,
+       22
       ]
      }
     }
@@ -2124,131 +2169,6 @@
      "emerg": "19 98721-4674",
      "atualizado": "2026-11-24T22:34:53.365Z"
     },
-    "pastas": [
-     {
-      "nome": "MACROCICLO 1 - Igor",
-      "fichas": [
-       {
-        "nome": "PI1",
-        "ex": [
-         {
-          "id": "Jackknife_Sit-Up",
-          "en": "Jackknife Sit-Up",
-          "pt": 1,
-          "n": "Abdominal canivete (remador)",
-          "img": [
-           "Jackknife_Sit-Up/0.jpg",
-           "Jackknife_Sit-Up/1.jpg"
-          ],
-          "pres": "3 x 12 ",
-          "m": [
-           "abdômen"
-          ],
-          "eq": "peso corporal",
-          "ins": [
-           "Deite-se de costas no chão ou colchonete, com os braços estendidos para trás, acima da cabeça, e as pernas estendidas. Esta é a posição inicial.",
-           "Soltando o ar, flexione o tronco ao mesmo tempo em que eleva pernas e braços, até se encontrarem na posição de canivete. Dica: as pernas sobem estendidas a cerca de 35–45 graus do chão e os braços ficam estendidos, paralelos às pernas. O tronco sai do chão.",
-           "Puxando o ar, desça braços e pernas até a posição inicial.",
-           "Repita pelo número de repetições recomendado."
-          ]
-         },
-         {
-          "pt": 1,
-          "pres": "4 x 5",
-          "eq": "outros",
-          "kg": "0",
-          "n": "Salto em profundidade para caixa alta",
-          "id": "Depth_Jump_Leap",
-          "ins": [
-           "Use duas caixas ou bancos: um de 30 a 40 cm e outro de 55 a 65 cm de altura.",
-           "Suba na caixa mais baixa com os braços ao lado do corpo, pés juntos e levemente para fora da borda. A caixa alta fica uns 60 a 90 cm à sua frente.",
-           "Desça da primeira caixa e, ao tocar o chão, salte imediatamente com os dois pés.",
-           "Salte para cima e para a frente o mais intensamente possível, usando os braços e estendendo todo o corpo, até a caixa alta. Amorteça o impacto com as pernas."
-          ],
-          "en": "Depth Jump Leap",
-          "desc": 150,
-          "m": [
-           "quadríceps"
-          ],
-          "img": [
-           "Depth_Jump_Leap/0.jpg",
-           "Depth_Jump_Leap/1.jpg"
-          ]
-         },
-         {
-          "en": "Clean",
-          "pres": "4 x 5",
-          "n": "Clean (arremesso ao peito)",
-          "m": [
-           "posteriores de coxa"
-          ],
-          "id": "Clean",
-          "eq": "barra",
-          "kg": "20",
-          "img": [
-           "Clean/0.jpg",
-           "Clean/1.jpg"
-          ],
-          "pt": 1,
-          "ins": [
-           "Com a barra no chão perto das canelas, segure com pegada pronada (ou gancho) logo por fora das pernas. Baixe o quadril com o peso nos calcanhares, costas retas, olhar à frente, peito aberto e ombros um pouco à frente da barra. Esta é a posição inicial.",
-           "Primeira puxada: empurre o chão com os calcanhares estendendo os joelhos, mantendo o ângulo das costas e os braços estendidos, até passar dos joelhos.",
-           "Segunda puxada: quando a barra chegar ao meio da coxa, estenda o quadril de forma explosiva, como em um salto, estendendo quadril, joelhos e tornozelos. Os braços não puxam; no final, o corpo fica totalmente estendido, levemente inclinado para trás.",
-           "Terceira puxada: encolha os ombros com força e flexione os braços com cotovelos altos, puxe o corpo para baixo da barra girando os cotovelos por baixo dela e receba a barra em agachamento frontal, apoiada nos ombros, encostando levemente no pescoço.",
-           "Levante empurrando com os calcanhares, tronco ereto e cotovelos altos, até ficar em pé."
-          ],
-          "desc": 150
-         },
-         {
-          "ins": [
-           "Suba no caixote e fique em pé sobre uma perna, segurando a anilha junto ao peito com as duas mãos. A outra perna fica solta, à frente ou ao lado do caixote.",
-           "Mantenha o tronco firme, levemente inclinado à frente, e o joelho de apoio alinhado com a ponta do pé (sem deixar o joelho cair para dentro).",
-           "Desça devagar, em 3 a 4 segundos, flexionando o joelho e o quadril da perna de apoio, até o calcanhar da perna livre tocar o chão de leve.",
-           "Sem jogar o peso na perna de baixo, suba de volta usando a perna do caixote (ou apoie e suba com as duas, se o treinador orientar).",
-           "Faça todas as repetições de um lado e depois troque de perna."
-          ],
-          "m": [
-           "quadríceps",
-           "glúteos"
-          ],
-          "desc": 150,
-          "eq": "anilha",
-          "kg": "20",
-          "n": "Descida controlada unilateral com anilha no caixote",
-          "pt": 1,
-          "img": [
-           "Dumbbell_Step_Ups/1.jpg",
-           "Dumbbell_Step_Ups/0.jpg"
-          ],
-          "en": "Single-Leg Eccentric Step-Down with Plate",
-          "id": "ATP_Descida_Unilateral_Caixote",
-          "pres": "4 X 6"
-         },
-         {
-          "img": [
-           "Bicycling_Stationary/0.jpg",
-           "Bicycling_Stationary/1.jpg"
-          ],
-          "id": "Bicycling_Stationary",
-          "ins": [
-           "Sente-se na bicicleta e ajuste o banco à sua altura (joelho levemente flexionado com o pedal embaixo).",
-           "Escolha o programa no painel ou use o modo manual; em muitos aparelhos é preciso começar a pedalar para ligar. Ajuste a resistência ao longo do treino conforme a intensidade pedida. As pegadas com sensor ajudam a acompanhar a frequência cardíaca."
-          ],
-          "pres": "6 minutos",
-          "en": "Bicycling, Stationary",
-          "m": [
-           "quadríceps"
-          ],
-          "pt": 1,
-          "eq": "máquina",
-          "n": "Bicicleta ergométrica",
-          "desc": 0
-         }
-        ]
-       }
-      ]
-     }
-    ],
     "hist": {
      "Abdominal_canivete__remador_": [
       {
@@ -2268,945 +2188,6 @@
      ]
     },
     "sessions": [],
-    "months": [
-     {
-      "nome": "MÊS 1",
-      "cols": [
-       {
-        "id": "s",
-        "l": "✔/❌"
-       },
-       {
-        "l": "DIA",
-        "id": "d"
-       },
-       {
-        "l": "DATA",
-        "id": "dt"
-       },
-       {
-        "l": "TREINO",
-        "id": "t"
-       },
-       {
-        "id": "c",
-        "l": "CONTEÚDO"
-       },
-       {
-        "id": "p",
-        "l": "PREVISTO"
-       },
-       {
-        "id": "r",
-        "l": "(6-20)"
-       },
-       {
-        "id": "o",
-        "l": "OBSERVAÇÃO"
-       },
-       {
-        "id": "kmd",
-        "l": "KM"
-       }
-      ],
-      "rows": [
-       {
-        "w": 1
-       },
-       {
-        "id": "pjsc5cdmbcw",
-        "dt": "19/10",
-        "o": "",
-        "ext": null,
-        "c": "",
-        "t": "Descanso",
-        "s": "",
-        "r": "-",
-        "kmd": "",
-        "p": "",
-        "d": "SEGUNDA"
-       },
-       {
-        "t": "Força",
-        "ext": null,
-        "r": "11",
-        "s": "✓",
-        "c": "Academia - FI1",
-        "d": "Terça\nManhã",
-        "p": "12 - 15",
-        "dt": "20/10",
-        "kmd": "",
-        "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica.",
-        "id": "al8jf8bhbcw"
-       },
-       {
-        "id": "strz6g64bcw",
-        "o": "",
-        "dt": "",
-        "ext": null,
-        "p": "13 - 16",
-        "d": "Terça\nTarde",
-        "c": "Teste Sprints\n5 x 30 M",
-        "kmd": "",
-        "s": "✓",
-        "r": "14",
-        "t": "Específico"
-       },
-       {
-        "id": "an9l6rnvbcw",
-        "o": "Fazendo com cargas altas e me sentindo bem.",
-        "kmd": "",
-        "dt": "21/10",
-        "t": "Força",
-        "r": "13",
-        "s": "✓",
-        "c": "Academia - S1",
-        "d": "QUARTA",
-        "ext": null,
-        "p": ""
-       },
-       {
-        "o": "Chuva impossibilitou a realização",
-        "id": "wd7nvuqubcw",
-        "ext": null,
-        "dt": "22/10",
-        "d": "QUINTA",
-        "p": "",
-        "kmd": "",
-        "t": "Específico",
-        "s": "✗",
-        "r": "-",
-        "c": "Sprint - 16 x 8 metros\n(perna dominante e não dominante)"
-       },
-       {
-        "t": "Potência",
-        "dt": "23/10",
-        "s": "✓",
-        "r": "11",
-        "c": "Academia  - PI1",
-        "d": "SEXTA\nManhã",
-        "p": "",
-        "kmd": "",
-        "id": "dszgronhbcw",
-        "ext": null,
-        "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar"
-       },
-       {
-        "d": "SEXTA\nTarde",
-        "kmd": "",
-        "p": "",
-        "t": "Específico",
-        "s": "✓",
-        "r": "12",
-        "c": "Sprint - 10 x 5 metros\n(perna dominante)",
-        "ext": null,
-        "o": "Por conta da chuva, não rolou treino de pista.",
-        "dt": "",
-        "id": "s1lp2g6nbcw"
-       },
-       {
-        "p": "8 - 12",
-        "dt": "24/10",
-        "d": "SÁBADO",
-        "id": "wn1wa561bcw",
-        "c": "Rodagem Leve\n10 KM apé",
-        "t": "Recuperação",
-        "kmd": "",
-        "s": "✓",
-        "r": "14",
-        "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
-        "ext": null
-       },
-       {
-        "t": "Descanso",
-        "dt": "25/10",
-        "r": "-",
-        "s": "✓",
-        "c": "-",
-        "ext": null,
-        "d": "DOMINGO",
-        "id": "m1dsum8fbcw",
-        "p": "",
-        "o": "",
-        "kmd": ""
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 2
-       },
-       {
-        "ext": null,
-        "o": "",
-        "id": "2qkfs3xubcw",
-        "kmd": "",
-        "p": "14 - 17",
-        "d": "SEGUNDA",
-        "c": "Academia FI2",
-        "dt": "26/10",
-        "s": "✓",
-        "r": "12",
-        "t": "Força"
-       },
-       {
-        "c": "Sprint - 16 x 5 metros\n(perna dominante e não dominante)",
-        "ext": null,
-        "s": "✗",
-        "r": "",
-        "t": "Específico",
-        "p": "13 - 17",
-        "d": "Terça\nManhã",
-        "dt": "27/10",
-        "kmd": "",
-        "o": "",
-        "id": "1l38zmtibcw"
-       },
-       {
-        "t": "Específico",
-        "s": "✓",
-        "r": "18",
-        "c": "Pista BMX, 4 pistas inteiras com Gate, sendo:\n\n1° - Somente 1a reta forte, o resto no embalo \n2° - Somente 1a e 2a reta forte, resto no embalo\n3° - 1a 2a e 3a forte, resto no embalo\n4° - volta completa 100%",
-        "kmd": "",
-        "d": "Terça\nTarde",
-        "p": "",
-        "dt": "",
-        "ext": null,
-        "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
-        "id": "ffwz2cf2bcw"
-       },
-       {
-        "id": "ikarmo07bcw",
-        "dt": "28/10",
-        "kmd": "",
-        "o": "",
-        "c": "Academia S2",
-        "t": "Força",
-        "s": "✓",
-        "r": "12",
-        "p": "12 - 16",
-        "ext": null,
-        "d": "QUARTA"
-       },
-       {
-        "p": "12 - 16",
-        "d": "QUINTA",
-        "dt": "29/10",
-        "ext": null,
-        "id": "ft5a96ydbcw",
-        "c": "Academia PI2",
-        "r": "",
-        "s": "✗",
-        "t": "Potência",
-        "o": "",
-        "kmd": ""
-       },
-       {
-        "id": "4v4vb7iobcw",
-        "dt": "30/10",
-        "kmd": "",
-        "o": "",
-        "c": "Academia PI2",
-        "t": "Potência",
-        "s": "✓",
-        "r": "13",
-        "p": "10 - 12",
-        "ext": null,
-        "d": "Sexta\nManhã"
-       },
-       {
-        "p": "",
-        "kmd": "",
-        "d": "Sexta\nTarde",
-        "c": "Pista BMX",
-        "t": "Específico",
-        "s": "✗",
-        "r": "",
-        "ext": null,
-        "dt": "",
-        "o": "Chuva",
-        "id": "3hwfzdtcbcw"
-       },
-       {
-        "c": "Corrida 10 Km",
-        "ext": null,
-        "s": "✓",
-        "r": "12",
-        "t": "Recuperação",
-        "p": "10 - 12",
-        "d": "SÁBADO",
-        "dt": "31/10",
-        "kmd": "",
-        "id": "eq9yc9bgbcw",
-        "o": ""
-       },
-       {
-        "kmd": "",
-        "o": "",
-        "id": "k6kcos6xbcw",
-        "d": "DOMINGO",
-        "ext": null,
-        "p": "",
-        "t": "Descanso",
-        "s": "",
-        "r": "-",
-        "dt": "01/11",
-        "c": "-"
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 3
-       },
-       {
-        "dt": "02/11",
-        "c": "Sprints 15m",
-        "s": "✗",
-        "r": "-",
-        "t": "Específico",
-        "p": "",
-        "id": "oan65cpobcw",
-        "d": "SEGUNDA",
-        "kmd": "",
-        "ext": null,
-        "o": "Chuva e preguiça"
-       },
-       {
-        "d": "Terça\nManhã",
-        "p": "",
-        "dt": "03/11",
-        "t": "Potência",
-        "id": "93zrr44cbcw",
-        "r": "",
-        "s": "✗",
-        "kmd": "",
-        "c": "PI1",
-        "o": "",
-        "ext": null
-       },
-       {
-        "kmd": "",
-        "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
-        "c": "Pista",
-        "t": "Específico",
-        "id": "d0xjl7sebcw",
-        "s": "✓",
-        "r": "14",
-        "ext": null,
-        "dt": "",
-        "p": "",
-        "d": "Terça\nTarde"
-       },
-       {
-        "d": "QUARTA",
-        "p": "",
-        "t": "Força",
-        "s": "✗",
-        "r": "",
-        "c": "S1",
-        "o": "",
-        "dt": "04/11",
-        "id": "j40s4gs5bcw",
-        "kmd": "",
-        "ext": null
-       },
-       {
-        "id": "gydt0v3vbcw",
-        "o": "e",
-        "kmd": "",
-        "dt": "05/11",
-        "t": "Força",
-        "r": "",
-        "s": "✗",
-        "c": "FI1",
-        "d": "QUINTA",
-        "ext": null,
-        "p": ""
-       },
-       {
-        "t": "Recuperação",
-        "r": "",
-        "s": "✗",
-        "dt": "06/11",
-        "c": "GIRO BIKE - 15 / 20km",
-        "d": "Sexta\nManhã",
-        "kmd": "",
-        "id": "tniqpuflbcw",
-        "p": "",
-        "ext": null,
-        "o": ""
-       },
-       {
-        "o": "",
-        "kmd": "",
-        "d": "Sexta\nTarde",
-        "id": "efky4x2abcw",
-        "ext": null,
-        "p": "",
-        "r": "",
-        "s": "✓",
-        "t": "Específico",
-        "c": "Pista",
-        "dt": ""
-       },
-       {
-        "p": "",
-        "d": "SÁBADO",
-        "kmd": "",
-        "c": "Rodagem apé 5km",
-        "s": "✓",
-        "r": "",
-        "t": "Recuperação",
-        "ext": null,
-        "dt": "07/11",
-        "o": "",
-        "id": "1re7x0blbcw"
-       },
-       {
-        "id": "ei7ggvxmbcw",
-        "o": "",
-        "dt": "08/11",
-        "ext": null,
-        "p": "",
-        "d": "DOMINGO",
-        "kmd": "",
-        "c": "",
-        "t": "Descanso",
-        "s": "✗",
-        "r": ""
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 4
-       },
-       {
-        "ext": null,
-        "d": "SEGUNDA",
-        "p": "",
-        "r": "",
-        "s": "✗",
-        "t": "",
-        "c": "",
-        "o": "",
-        "kmd": "",
-        "dt": "09/11",
-        "id": "hdsi67p2bcw"
-       },
-       {
-        "id": "d3d7ptasbcw",
-        "dt": "10/11",
-        "o": "",
-        "ext": null,
-        "t": "",
-        "r": "",
-        "s": "✗",
-        "c": "",
-        "kmd": "",
-        "d": "Terça\nManhã",
-        "p": ""
-       },
-       {
-        "c": "",
-        "ext": null,
-        "s": "✗",
-        "r": "",
-        "t": "",
-        "p": "",
-        "d": "Terça\nTarde",
-        "dt": "",
-        "kmd": "",
-        "id": "pp5h5g67bcw",
-        "o": ""
-       },
-       {
-        "o": "",
-        "id": "vhmixbunbcw",
-        "kmd": "",
-        "dt": "11/11",
-        "d": "QUARTA",
-        "p": "",
-        "r": "",
-        "s": "✗",
-        "t": "",
-        "c": "",
-        "ext": null
-       },
-       {
-        "ext": null,
-        "o": "",
-        "id": "0dcn2hkmbcw",
-        "kmd": "",
-        "p": "",
-        "d": "QUINTA",
-        "c": "",
-        "s": "✗",
-        "r": "",
-        "dt": "12/11",
-        "t": ""
-       },
-       {
-        "id": "r1yn80ebbcw",
-        "o": "",
-        "dt": "13/11",
-        "ext": null,
-        "r": "",
-        "s": "✗",
-        "t": "",
-        "c": "",
-        "d": "Sexta\nManhã",
-        "kmd": "",
-        "p": ""
-       },
-       {
-        "kmd": "",
-        "o": "",
-        "s": "✗",
-        "r": "",
-        "t": "",
-        "c": "",
-        "ext": null,
-        "id": "h06rov8zbcw",
-        "d": "Sexta\nTarde",
-        "dt": "",
-        "p": ""
-       },
-       {
-        "ext": null,
-        "o": "",
-        "kmd": "",
-        "c": "",
-        "t": "",
-        "id": "07g44508bcw",
-        "r": "",
-        "s": "✗",
-        "dt": "14/11",
-        "p": "",
-        "d": "SÁBADO"
-       },
-       {
-        "o": "",
-        "ext": null,
-        "kmd": "",
-        "id": "cwbxuixobcw",
-        "d": "DOMINGO",
-        "p": "",
-        "t": "Prova",
-        "r": "",
-        "s": "✗",
-        "dt": "15/11",
-        "c": ""
-       },
-       {
-        "km": "",
-        "sum": 1
-       }
-      ]
-     },
-     {
-      "rows": [
-       {
-        "w": 1
-       },
-       {
-        "dt": "23/11",
-        "c": "",
-        "r": "",
-        "s": "✓",
-        "t": "Descanso",
-        "p": "",
-        "ext": null,
-        "d": "SEGUNDA",
-        "id": "hj4nuk1qbcw",
-        "o": "",
-        "kmd": ""
-       },
-       {
-        "id": "hfw003tjbcw",
-        "o": "",
-        "ext": null,
-        "dt": "24/11",
-        "p": "",
-        "d": "TERÇA",
-        "kmd": "",
-        "c": "PISTA BMX",
-        "r": 13,
-        "s": "✓",
-        "t": "Específico"
-       },
-       {
-        "o": "",
-        "id": "28e6cozxbcw",
-        "dt": "25/11",
-        "d": "QUARTA",
-        "p": "14",
-        "t": "Potência",
-        "s": "✗",
-        "r": "",
-        "c": "PI1"
-       },
-       {
-        "o": "",
-        "r": "",
-        "s": "",
-        "t": "Força",
-        "c": "",
-        "id": "42t6r1fcbcw",
-        "d": "QUINTA",
-        "dt": "26/11",
-        "p": "15"
-       },
-       {
-        "id": "d5j9r4e8bcw",
-        "dt": "27/11",
-        "o": "",
-        "c": "SUPERIOR",
-        "t": "Força",
-        "s": "",
-        "r": "",
-        "p": "10",
-        "d": "SEXTA"
-       },
-       {
-        "id": "84t9c453bcw",
-        "o": "",
-        "dt": "28/11",
-        "d": "SÁBADO",
-        "p": "13",
-        "t": "Rodagem",
-        "r": "",
-        "s": "",
-        "c": "Rodagem - Corrida 10KM"
-       },
-       {
-        "p": "",
-        "d": "DOMINGO",
-        "c": "",
-        "r": "",
-        "s": "",
-        "t": "Descanso",
-        "o": "",
-        "dt": "29/11",
-        "id": "hu3c3mhbbcw"
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 2
-       },
-       {
-        "id": "my9gvu8qbcw",
-        "o": "",
-        "dt": "30/11",
-        "s": "",
-        "r": "",
-        "t": "",
-        "c": "",
-        "d": "SEGUNDA",
-        "p": ""
-       },
-       {
-        "o": "",
-        "d": "TERÇA Manhã",
-        "id": "gq3tafyjbcw",
-        "p": "",
-        "t": "",
-        "s": "",
-        "r": "",
-        "dt": "01/12",
-        "c": ""
-       },
-       {
-        "r": "",
-        "s": "",
-        "dt": "02/12",
-        "t": "",
-        "c": "",
-        "d": "QUARTA",
-        "p": "",
-        "id": "w9jgiqepbcw",
-        "o": ""
-       },
-       {
-        "o": "",
-        "d": "QUINTA",
-        "id": "azbsscfcbcw",
-        "p": "",
-        "s": "",
-        "r": "",
-        "t": "",
-        "c": "",
-        "dt": "03/12"
-       },
-       {
-        "o": "",
-        "id": "ylpc6ls5bcw",
-        "p": "",
-        "d": "SEXTA Manhã",
-        "c": "",
-        "dt": "04/12",
-        "t": "",
-        "s": "",
-        "r": ""
-       },
-       {
-        "o": "",
-        "d": "SÁBADO",
-        "id": "j90dnoarbcw",
-        "p": "",
-        "t": "",
-        "r": "",
-        "s": "",
-        "dt": "05/12",
-        "c": ""
-       },
-       {
-        "id": "um6v05t2bcw",
-        "dt": "06/12",
-        "o": "",
-        "t": "",
-        "r": "",
-        "s": "",
-        "c": "",
-        "d": "DOMINGO",
-        "p": ""
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 3
-       },
-       {
-        "p": "",
-        "dt": "07/12",
-        "d": "SEGUNDA",
-        "c": "",
-        "id": "g7ujvbnabcw",
-        "r": "",
-        "s": "",
-        "t": "",
-        "o": ""
-       },
-       {
-        "id": "3o0gtrxsbcw",
-        "o": "",
-        "dt": "08/12",
-        "p": "",
-        "d": "TERÇA Manhã",
-        "c": "",
-        "t": "",
-        "r": "",
-        "s": ""
-       },
-       {
-        "c": "",
-        "t": "",
-        "s": "",
-        "r": "",
-        "p": "",
-        "d": "QUARTA",
-        "dt": "09/12",
-        "id": "j64lhg8abcw",
-        "o": ""
-       },
-       {
-        "o": "",
-        "id": "lik4o9dpbcw",
-        "p": "",
-        "d": "QUINTA",
-        "c": "",
-        "t": "",
-        "dt": "10/12",
-        "r": "",
-        "s": ""
-       },
-       {
-        "c": "",
-        "t": "",
-        "r": "",
-        "s": "",
-        "p": "",
-        "d": "SEXTA Manhã",
-        "dt": "11/12",
-        "id": "7tn61iw1bcw",
-        "o": ""
-       },
-       {
-        "p": "",
-        "dt": "12/12",
-        "d": "SÁBADO Tarde",
-        "id": "88cxmqzrbcw",
-        "c": "",
-        "t": "",
-        "r": "",
-        "s": "",
-        "o": ""
-       },
-       {
-        "p": "",
-        "d": "DOMINGO",
-        "c": "",
-        "s": "",
-        "r": "",
-        "t": "",
-        "o": "",
-        "dt": "13/12",
-        "id": "rvas7yhmbcw"
-       },
-       {
-        "c": "",
-        "r": "",
-        "s": "",
-        "t": "",
-        "p": "",
-        "d": "SEGUNDA",
-        "dt": "14/12",
-        "o": "",
-        "id": "t25a12gnbcw"
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 4
-       },
-       {
-        "s": "",
-        "r": "",
-        "dt": "15/12",
-        "t": "",
-        "c": "",
-        "d": "TERÇA",
-        "p": "",
-        "id": "oopo5q36bcw",
-        "o": ""
-       },
-       {
-        "id": "n80mgbcqbcw",
-        "o": "",
-        "dt": "16/12",
-        "d": "QUARTA Manhã",
-        "p": "",
-        "t": "",
-        "s": "",
-        "r": "",
-        "c": ""
-       },
-       {
-        "o": "",
-        "s": "",
-        "r": "",
-        "t": "",
-        "c": "",
-        "id": "ndzl2zgpbcw",
-        "d": "QUINTA",
-        "dt": "17/12",
-        "p": ""
-       },
-       {
-        "t": "",
-        "s": "",
-        "r": "",
-        "dt": "18/12",
-        "c": "",
-        "d": "SEXTA",
-        "id": "infraqd8bcw",
-        "p": "",
-        "o": ""
-       },
-       {
-        "d": "SÁBADO Manhã",
-        "p": "",
-        "dt": "19/12",
-        "t": "",
-        "s": "",
-        "id": "8xvhuds9bcw",
-        "r": "",
-        "c": "",
-        "o": ""
-       },
-       {
-        "s": "",
-        "r": "",
-        "dt": "20/12",
-        "t": "",
-        "c": "",
-        "d": "DOMINGO",
-        "p": "",
-        "id": "xgcuqd4nbcx",
-        "o": ""
-       },
-       {
-        "id": "2amn821fbcx",
-        "o": "",
-        "dt": "21/12",
-        "t": "Prova",
-        "r": "",
-        "s": "",
-        "c": "",
-        "d": "SEGUNDA",
-        "p": ""
-       },
-       {
-        "sum": 1,
-        "km": ""
-       }
-      ],
-      "cols": [
-       {
-        "id": "s",
-        "l": "✔/❌"
-       },
-       {
-        "l": "DIA",
-        "id": "d"
-       },
-       {
-        "l": "DATA",
-        "id": "dt"
-       },
-       {
-        "id": "t",
-        "l": "TREINO"
-       },
-       {
-        "id": "c",
-        "l": "CONTEÚDO"
-       },
-       {
-        "id": "p",
-        "l": "PREVISTO"
-       },
-       {
-        "l": "(6-20)",
-        "id": "r"
-       },
-       {
-        "id": "o",
-        "l": "OBSERVAÇÃO"
-       },
-       {
-        "id": "kmd",
-        "l": "KM"
-       }
-      ],
-      "nome": "MÊS 2"
-     }
-    ],
-    "atualizado": {
-     "_seconds": 1795647170,
-     "_nanoseconds": 521000000
-    },
     "fb": {
      "_push": {
       "tokens": [
@@ -3464,7 +2445,1248 @@
       "r": "",
       "o": "",
       "kmd": ""
+     },
+     "42t6r1fcbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "d5j9r4e8bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "hu3c3mhbbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "84t9c453bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "my9gvu8qbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "gq3tafyjbcw": {
+      "s": "✗",
+      "r": "14",
+      "o": "",
+      "kmd": ""
+     },
+     "w9jgiqepbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "j90dnoarbcw": {
+      "s": "",
+      "r": "",
+      "o": " ",
+      "kmd": ""
      }
+    },
+    "pastas": [
+     {
+      "nome": "MACROCICLO 1 - Igor",
+      "fichas": [
+       {
+        "nome": "PI1",
+        "ex": [
+         {
+          "pt": 1,
+          "en": "Jackknife Sit-Up",
+          "n": "Abdominal canivete (remador)",
+          "ins": [
+           "Deite-se de costas no chão ou colchonete, com os braços estendidos para trás, acima da cabeça, e as pernas estendidas. Esta é a posição inicial.",
+           "Soltando o ar, flexione o tronco ao mesmo tempo em que eleva pernas e braços, até se encontrarem na posição de canivete. Dica: as pernas sobem estendidas a cerca de 35–45 graus do chão e os braços ficam estendidos, paralelos às pernas. O tronco sai do chão.",
+           "Puxando o ar, desça braços e pernas até a posição inicial.",
+           "Repita pelo número de repetições recomendado."
+          ],
+          "m": [
+           "abdômen"
+          ],
+          "pres": "3 x 12 ",
+          "img": [
+           "Jackknife_Sit-Up/0.jpg",
+           "Jackknife_Sit-Up/1.jpg"
+          ],
+          "eq": "peso corporal",
+          "id": "Jackknife_Sit-Up"
+         },
+         {
+          "ins": [
+           "Use duas caixas ou bancos: um de 30 a 40 cm e outro de 55 a 65 cm de altura.",
+           "Suba na caixa mais baixa com os braços ao lado do corpo, pés juntos e levemente para fora da borda. A caixa alta fica uns 60 a 90 cm à sua frente.",
+           "Desça da primeira caixa e, ao tocar o chão, salte imediatamente com os dois pés.",
+           "Salte para cima e para a frente o mais intensamente possível, usando os braços e estendendo todo o corpo, até a caixa alta. Amorteça o impacto com as pernas."
+          ],
+          "m": [
+           "quadríceps"
+          ],
+          "kg": "0",
+          "img": [
+           "Depth_Jump_Leap/0.jpg",
+           "Depth_Jump_Leap/1.jpg"
+          ],
+          "pres": "4 x 5",
+          "n": "Salto em profundidade para caixa alta",
+          "id": "Depth_Jump_Leap",
+          "eq": "outros",
+          "pt": 1,
+          "en": "Depth Jump Leap",
+          "desc": 150
+         },
+         {
+          "pt": 1,
+          "en": "Clean",
+          "m": [
+           "posteriores de coxa"
+          ],
+          "ins": [
+           "Com a barra no chão perto das canelas, segure com pegada pronada (ou gancho) logo por fora das pernas. Baixe o quadril com o peso nos calcanhares, costas retas, olhar à frente, peito aberto e ombros um pouco à frente da barra. Esta é a posição inicial.",
+           "Primeira puxada: empurre o chão com os calcanhares estendendo os joelhos, mantendo o ângulo das costas e os braços estendidos, até passar dos joelhos.",
+           "Segunda puxada: quando a barra chegar ao meio da coxa, estenda o quadril de forma explosiva, como em um salto, estendendo quadril, joelhos e tornozelos. Os braços não puxam; no final, o corpo fica totalmente estendido, levemente inclinado para trás.",
+           "Terceira puxada: encolha os ombros com força e flexione os braços com cotovelos altos, puxe o corpo para baixo da barra girando os cotovelos por baixo dela e receba a barra em agachamento frontal, apoiada nos ombros, encostando levemente no pescoço.",
+           "Levante empurrando com os calcanhares, tronco ereto e cotovelos altos, até ficar em pé."
+          ],
+          "pres": "4 x 5",
+          "n": "Clean (arremesso ao peito)",
+          "img": [
+           "Clean/0.jpg",
+           "Clean/1.jpg"
+          ],
+          "kg": "20",
+          "desc": 150,
+          "id": "Clean",
+          "eq": "barra"
+         },
+         {
+          "kg": "20",
+          "n": "Descida controlada unilateral com anilha no caixote",
+          "ins": [
+           "Suba no caixote e fique em pé sobre uma perna, segurando a anilha junto ao peito com as duas mãos. A outra perna fica solta, à frente ou ao lado do caixote.",
+           "Mantenha o tronco firme, levemente inclinado à frente, e o joelho de apoio alinhado com a ponta do pé (sem deixar o joelho cair para dentro).",
+           "Desça devagar, em 3 a 4 segundos, flexionando o joelho e o quadril da perna de apoio, até o calcanhar da perna livre tocar o chão de leve.",
+           "Sem jogar o peso na perna de baixo, suba de volta usando a perna do caixote (ou apoie e suba com as duas, se o treinador orientar).",
+           "Faça todas as repetições de um lado e depois troque de perna."
+          ],
+          "img": [
+           "Dumbbell_Step_Ups/1.jpg",
+           "Dumbbell_Step_Ups/0.jpg"
+          ],
+          "pres": "4 X 6",
+          "eq": "anilha",
+          "m": [
+           "quadríceps",
+           "glúteos"
+          ],
+          "id": "ATP_Descida_Unilateral_Caixote",
+          "pt": 1,
+          "en": "Single-Leg Eccentric Step-Down with Plate",
+          "desc": 150
+         },
+         {
+          "img": [
+           "Bicycling_Stationary/0.jpg",
+           "Bicycling_Stationary/1.jpg"
+          ],
+          "id": "Bicycling_Stationary",
+          "eq": "máquina",
+          "ins": [
+           "Sente-se na bicicleta e ajuste o banco à sua altura (joelho levemente flexionado com o pedal embaixo).",
+           "Escolha o programa no painel ou use o modo manual; em muitos aparelhos é preciso começar a pedalar para ligar. Ajuste a resistência ao longo do treino conforme a intensidade pedida. As pegadas com sensor ajudam a acompanhar a frequência cardíaca."
+          ],
+          "pres": "6 minutos",
+          "m": [
+           "quadríceps"
+          ],
+          "n": "Bicicleta ergométrica",
+          "pt": 1,
+          "en": "Bicycling, Stationary",
+          "desc": 0
+         }
+        ]
+       },
+       {
+        "ex": [
+         {
+          "pres": "3 x 12 · desc. 60s",
+          "pt": 1,
+          "en": "Jackknife Sit-Up",
+          "id": "Jackknife_Sit-Up",
+          "m": [
+           "abdômen"
+          ],
+          "eq": "peso corporal",
+          "img": [
+           "Jackknife_Sit-Up/0.jpg",
+           "Jackknife_Sit-Up/1.jpg"
+          ],
+          "ins": [
+           "Deite-se de costas no chão ou colchonete, com os braços estendidos para trás, acima da cabeça, e as pernas estendidas. Esta é a posição inicial.",
+           "Soltando o ar, flexione o tronco ao mesmo tempo em que eleva pernas e braços, até se encontrarem na posição de canivete. Dica: as pernas sobem estendidas a cerca de 35–45 graus do chão e os braços ficam estendidos, paralelos às pernas. O tronco sai do chão.",
+           "Puxando o ar, desça braços e pernas até a posição inicial.",
+           "Repita pelo número de repetições recomendado."
+          ],
+          "n": "Abdominal canivete (remador)"
+         },
+         {
+          "id": "Trap_Bar_Deadlift",
+          "pres": "3 x 12 · desc. 60s",
+          "eq": "outros",
+          "m": [
+           "quadríceps"
+          ],
+          "img": [
+           "Trap_Bar_Deadlift/0.jpg",
+           "Trap_Bar_Deadlift/1.jpg"
+          ],
+          "ins": [
+           "Carregue a barra hexagonal (trap bar) apoiada no chão. Fique no centro dela e segure as duas pegadas.",
+           "Desça o quadril, olhe à frente e mantenha o peito aberto.",
+           "Empurre com os calcanhares estendendo quadril e joelhos, sem nunca arredondar as costas.",
+           "No fim, desça o peso ao chão com controle."
+          ],
+          "pt": 1,
+          "en": "Trap Bar Deadlift",
+          "n": "Levantamento terra com barra hexagonal"
+         },
+         {
+          "eq": "barra",
+          "id": "Olympic_Squat",
+          "n": "Agachamento",
+          "img": [
+           "Olympic_Squat/0.jpg",
+           "Olympic_Squat/1.jpg"
+          ],
+          "pres": "3 x 12 · desc. 60s",
+          "ins": [
+           "Comece com a barra apoiada no trapézio, peito aberto e olhar à frente. Pés na largura do quadril, pontas para fora conforme necessário.",
+           "Desça flexionando os joelhos, levando o quadril para trás o mínimo possível. Os joelhos avançam alinhados com os pés e o tronco fica o mais ereto possível. Desça até o fim, com o peso na parte da frente do calcanhar.",
+           "Quando a coxa encostar na panturrilha, inverta o movimento e suba empurrando o peso."
+          ],
+          "m": [
+           "quadríceps"
+          ],
+          "pt": 1,
+          "en": "Olympic Squat"
+         },
+         {
+          "img": [
+           "Leg_Press/0.jpg",
+           "Leg_Press/1.jpg"
+          ],
+          "pt": 1,
+          "ins": [
+           "Sente-se no leg press e apoie os pés na plataforma na largura dos ombros.",
+           "Solte as travas de segurança e empurre a plataforma até estender as pernas, sem travar os joelhos. Tronco e pernas formam 90 graus. Esta é a posição inicial.",
+           "Puxando o ar, desça a plataforma devagar até os joelhos formarem 90 graus.",
+           "Empurrando principalmente com os calcanhares, volte à posição inicial soltando o ar.",
+           "Repita pelo número de repetições recomendado e, ao terminar, trave bem a plataforma."
+          ],
+          "en": "Leg Press",
+          "pres": "3 x 12 · desc. 60s",
+          "eq": "máquina",
+          "n": "Leg press",
+          "id": "Leg_Press",
+          "m": [
+           "quadríceps"
+          ]
+         },
+         {
+          "id": "Bicycling_Stationary",
+          "n": "Bicicleta ergométrica",
+          "en": "Bicycling, Stationary",
+          "m": [
+           "quadríceps"
+          ],
+          "eq": "máquina",
+          "img": [
+           "Bicycling_Stationary/0.jpg",
+           "Bicycling_Stationary/1.jpg"
+          ],
+          "ins": [
+           "Sente-se na bicicleta e ajuste o banco à sua altura (joelho levemente flexionado com o pedal embaixo).",
+           "Escolha o programa no painel ou use o modo manual; em muitos aparelhos é preciso começar a pedalar para ligar. Ajuste a resistência ao longo do treino conforme a intensidade pedida. As pegadas com sensor ajudam a acompanhar a frequência cardíaca."
+          ],
+          "pt": 1,
+          "pres": "1 x 20 min",
+          "desc": 0
+         }
+        ],
+        "nome": "FI1"
+       }
+      ]
+     }
+    ],
+    "months": [
+     {
+      "rows": [
+       {
+        "w": 1
+       },
+       {
+        "id": "pjsc5cdmbcw",
+        "d": "SEGUNDA",
+        "s": "",
+        "c": "",
+        "o": "",
+        "t": "Descanso",
+        "kmd": "",
+        "p": "",
+        "ext": null,
+        "r": "-",
+        "dt": "19/10"
+       },
+       {
+        "p": "12 - 15",
+        "kmd": "",
+        "dt": "20/10",
+        "r": "11",
+        "ext": null,
+        "id": "al8jf8bhbcw",
+        "d": "Terça\nManhã",
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia - FI1",
+        "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica."
+       },
+       {
+        "id": "strz6g64bcw",
+        "p": "13 - 16",
+        "r": "14",
+        "kmd": "",
+        "dt": "",
+        "t": "Específico",
+        "ext": null,
+        "s": "✓",
+        "c": "Teste Sprints\n5 x 30 M",
+        "o": "",
+        "d": "Terça\nTarde"
+       },
+       {
+        "d": "QUARTA",
+        "s": "✓",
+        "c": "Academia - S1",
+        "o": "Fazendo com cargas altas e me sentindo bem.",
+        "t": "Força",
+        "id": "an9l6rnvbcw",
+        "kmd": "",
+        "r": "13",
+        "p": "",
+        "dt": "21/10",
+        "ext": null
+       },
+       {
+        "r": "-",
+        "id": "wd7nvuqubcw",
+        "p": "",
+        "ext": null,
+        "d": "QUINTA",
+        "dt": "22/10",
+        "t": "Específico",
+        "s": "✗",
+        "c": "Sprint - 16 x 8 metros\n(perna dominante e não dominante)",
+        "o": "Chuva impossibilitou a realização",
+        "kmd": ""
+       },
+       {
+        "d": "SEXTA\nManhã",
+        "t": "Potência",
+        "s": "✓",
+        "c": "Academia  - PI1",
+        "ext": null,
+        "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar",
+        "dt": "23/10",
+        "r": "11",
+        "kmd": "",
+        "p": "",
+        "id": "dszgronhbcw"
+       },
+       {
+        "d": "SEXTA\nTarde",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Sprint - 10 x 5 metros\n(perna dominante)",
+        "o": "Por conta da chuva, não rolou treino de pista.",
+        "id": "s1lp2g6nbcw",
+        "ext": null,
+        "r": "12",
+        "dt": "",
+        "p": "",
+        "kmd": ""
+       },
+       {
+        "d": "SÁBADO",
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Rodagem Leve\n10 KM apé",
+        "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
+        "id": "wn1wa561bcw",
+        "ext": null,
+        "r": "14",
+        "p": "8 - 12",
+        "dt": "24/10",
+        "kmd": ""
+       },
+       {
+        "kmd": "",
+        "s": "✓",
+        "c": "-",
+        "o": "",
+        "t": "Descanso",
+        "dt": "25/10",
+        "d": "DOMINGO",
+        "p": "",
+        "ext": null,
+        "r": "-",
+        "id": "m1dsum8fbcw"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 2
+       },
+       {
+        "dt": "26/10",
+        "kmd": "",
+        "r": "12",
+        "p": "14 - 17",
+        "s": "✓",
+        "c": "Academia FI2",
+        "o": "",
+        "t": "Força",
+        "ext": null,
+        "d": "SEGUNDA",
+        "id": "2qkfs3xubcw"
+       },
+       {
+        "r": "",
+        "kmd": "",
+        "dt": "27/10",
+        "p": "13 - 17",
+        "t": "Específico",
+        "s": "✗",
+        "c": "Sprint - 16 x 5 metros\n(perna dominante e não dominante)",
+        "o": "",
+        "ext": null,
+        "d": "Terça\nManhã",
+        "id": "1l38zmtibcw"
+       },
+       {
+        "ext": null,
+        "dt": "",
+        "p": "",
+        "r": "18",
+        "id": "ffwz2cf2bcw",
+        "kmd": "",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista BMX, 4 pistas inteiras com Gate, sendo:\n\n1° - Somente 1a reta forte, o resto no embalo \n2° - Somente 1a e 2a reta forte, resto no embalo\n3° - 1a 2a e 3a forte, resto no embalo\n4° - volta completa 100%",
+        "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
+        "d": "Terça\nTarde"
+       },
+       {
+        "d": "QUARTA",
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia S2",
+        "o": "",
+        "id": "ikarmo07bcw",
+        "kmd": "",
+        "r": "12",
+        "p": "12 - 16",
+        "dt": "28/10",
+        "ext": null
+       },
+       {
+        "d": "QUINTA",
+        "s": "✗",
+        "c": "Academia PI2",
+        "o": "",
+        "t": "Potência",
+        "ext": null,
+        "dt": "29/10",
+        "kmd": "",
+        "r": "",
+        "p": "12 - 16",
+        "id": "ft5a96ydbcw"
+       },
+       {
+        "t": "Potência",
+        "s": "✓",
+        "c": "Academia PI2",
+        "o": "",
+        "id": "4v4vb7iobcw",
+        "d": "Sexta\nManhã",
+        "kmd": "",
+        "p": "10 - 12",
+        "r": "13",
+        "dt": "30/10",
+        "ext": null
+       },
+       {
+        "ext": null,
+        "p": "",
+        "dt": "",
+        "r": "",
+        "id": "3hwfzdtcbcw",
+        "kmd": "",
+        "d": "Sexta\nTarde",
+        "t": "Específico",
+        "s": "✗",
+        "c": "Pista BMX",
+        "o": "Chuva"
+       },
+       {
+        "id": "eq9yc9bgbcw",
+        "p": "10 - 12",
+        "r": "12",
+        "kmd": "",
+        "dt": "31/10",
+        "s": "✓",
+        "ext": null,
+        "c": "Corrida 10 Km",
+        "o": "",
+        "t": "Recuperação",
+        "d": "SÁBADO"
+       },
+       {
+        "ext": null,
+        "s": "",
+        "c": "-",
+        "o": "",
+        "t": "Descanso",
+        "dt": "01/11",
+        "d": "DOMINGO",
+        "p": "",
+        "kmd": "",
+        "r": "-",
+        "id": "k6kcos6xbcw"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 3
+       },
+       {
+        "kmd": "",
+        "dt": "02/11",
+        "r": "-",
+        "p": "",
+        "ext": null,
+        "d": "SEGUNDA",
+        "s": "✗",
+        "id": "oan65cpobcw",
+        "c": "Sprints 15m",
+        "o": "Chuva e preguiça",
+        "t": "Específico"
+       },
+       {
+        "ext": null,
+        "p": "",
+        "dt": "03/11",
+        "r": "",
+        "id": "93zrr44cbcw",
+        "kmd": "",
+        "d": "Terça\nManhã",
+        "t": "Potência",
+        "s": "✗",
+        "c": "PI1",
+        "o": ""
+       },
+       {
+        "id": "d0xjl7sebcw",
+        "r": "14",
+        "p": "",
+        "ext": null,
+        "dt": "",
+        "d": "Terça\nTarde",
+        "s": "✓",
+        "c": "Pista",
+        "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
+        "t": "Específico",
+        "kmd": ""
+       },
+       {
+        "id": "j40s4gs5bcw",
+        "p": "",
+        "r": "",
+        "kmd": "",
+        "dt": "04/11",
+        "s": "✗",
+        "ext": null,
+        "c": "S1",
+        "o": "",
+        "t": "Força",
+        "d": "QUARTA"
+       },
+       {
+        "dt": "05/11",
+        "r": "",
+        "ext": null,
+        "p": "",
+        "s": "✗",
+        "kmd": "",
+        "c": "FI1",
+        "o": "e",
+        "t": "Força",
+        "id": "gydt0v3vbcw",
+        "d": "QUINTA"
+       },
+       {
+        "r": "",
+        "id": "tniqpuflbcw",
+        "kmd": "",
+        "p": "",
+        "s": "✗",
+        "c": "GIRO BIKE - 15 / 20km",
+        "o": "",
+        "dt": "06/11",
+        "t": "Recuperação",
+        "d": "Sexta\nManhã",
+        "ext": null
+       },
+       {
+        "d": "Sexta\nTarde",
+        "s": "✓",
+        "c": "Pista",
+        "o": "",
+        "t": "Específico",
+        "ext": null,
+        "dt": "",
+        "kmd": "",
+        "r": "",
+        "p": "",
+        "id": "efky4x2abcw"
+       },
+       {
+        "p": "",
+        "kmd": "",
+        "dt": "07/11",
+        "r": "",
+        "id": "1re7x0blbcw",
+        "ext": null,
+        "d": "SÁBADO",
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Rodagem apé 5km",
+        "o": ""
+       },
+       {
+        "p": "",
+        "kmd": "",
+        "dt": "08/11",
+        "r": "",
+        "id": "ei7ggvxmbcw",
+        "ext": null,
+        "d": "DOMINGO",
+        "t": "Descanso",
+        "s": "✗",
+        "c": "",
+        "o": ""
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 4
+       },
+       {
+        "ext": null,
+        "dt": "09/11",
+        "p": "",
+        "r": "",
+        "id": "hdsi67p2bcw",
+        "kmd": "",
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "d": "SEGUNDA"
+       },
+       {
+        "kmd": "",
+        "d": "Terça\nManhã",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "t": "",
+        "dt": "10/11",
+        "p": "",
+        "ext": null,
+        "id": "d3d7ptasbcw",
+        "r": ""
+       },
+       {
+        "kmd": "",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "t": "",
+        "dt": "",
+        "d": "Terça\nTarde",
+        "p": "",
+        "ext": null,
+        "r": "",
+        "id": "pp5h5g67bcw"
+       },
+       {
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "t": "",
+        "d": "QUARTA",
+        "kmd": "",
+        "id": "vhmixbunbcw",
+        "r": "",
+        "dt": "11/11",
+        "p": "",
+        "ext": null
+       },
+       {
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "t": "",
+        "kmd": "",
+        "d": "QUINTA",
+        "dt": "12/11",
+        "r": "",
+        "ext": null,
+        "p": "",
+        "id": "0dcn2hkmbcw"
+       },
+       {
+        "kmd": "",
+        "dt": "13/11",
+        "r": "",
+        "p": "",
+        "d": "Sexta\nManhã",
+        "ext": null,
+        "t": "",
+        "id": "r1yn80ebbcw",
+        "s": "✗",
+        "c": "",
+        "o": ""
+       },
+       {
+        "id": "h06rov8zbcw",
+        "p": "",
+        "r": "",
+        "kmd": "",
+        "dt": "",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "ext": null,
+        "t": "",
+        "d": "Sexta\nTarde"
+       },
+       {
+        "r": "",
+        "id": "07g44508bcw",
+        "kmd": "",
+        "p": "",
+        "t": "",
+        "dt": "14/11",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "d": "SÁBADO",
+        "ext": null
+       },
+       {
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "t": "Prova",
+        "id": "cwbxuixobcw",
+        "d": "DOMINGO",
+        "kmd": "",
+        "p": "",
+        "r": "",
+        "ext": null,
+        "dt": "15/11"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       }
+      ],
+      "cols": [
+       {
+        "l": "✔/❌",
+        "id": "s"
+       },
+       {
+        "l": "DIA",
+        "id": "d"
+       },
+       {
+        "l": "DATA",
+        "id": "dt"
+       },
+       {
+        "l": "TREINO",
+        "id": "t"
+       },
+       {
+        "l": "CONTEÚDO",
+        "id": "c"
+       },
+       {
+        "l": "PREVISTO",
+        "id": "p"
+       },
+       {
+        "l": "(6-20)",
+        "id": "r"
+       },
+       {
+        "id": "o",
+        "l": "OBSERVAÇÃO"
+       },
+       {
+        "l": "KM",
+        "id": "kmd"
+       }
+      ],
+      "nome": "MÊS 1"
+     },
+     {
+      "nome": "MÊS 2",
+      "rows": [
+       {
+        "w": 1
+       },
+       {
+        "id": "hj4nuk1qbcw",
+        "d": "SEGUNDA",
+        "t": "Descanso",
+        "ext": null,
+        "s": "✓",
+        "c": "",
+        "o": "",
+        "p": "",
+        "r": "",
+        "kmd": "",
+        "dt": "23/11"
+       },
+       {
+        "kmd": "",
+        "p": "",
+        "dt": "24/11",
+        "r": 13,
+        "ext": null,
+        "id": "hfw003tjbcw",
+        "d": "TERÇA",
+        "t": "Específico",
+        "s": "✓",
+        "c": "PISTA BMX",
+        "o": ""
+       },
+       {
+        "t": "Potência",
+        "s": "✗",
+        "c": "PI1",
+        "o": "",
+        "d": "QUARTA",
+        "ext": null,
+        "dt": "25/11",
+        "r": "",
+        "kmd": "",
+        "id": "28e6cozxbcw",
+        "p": "14"
+       },
+       {
+        "t": "Força",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "d": "QUINTA",
+        "id": "42t6r1fcbcw",
+        "ext": null,
+        "r": "",
+        "dt": "26/11",
+        "kmd": "",
+        "p": "15"
+       },
+       {
+        "r": "",
+        "id": "d5j9r4e8bcw",
+        "kmd": "",
+        "p": "10",
+        "t": "Força",
+        "dt": "27/11",
+        "s": "✗",
+        "c": "SUPERIOR",
+        "o": "",
+        "d": "SEXTA",
+        "ext": null
+       },
+       {
+        "ext": null,
+        "p": "13",
+        "dt": "28/11",
+        "r": "",
+        "id": "84t9c453bcw",
+        "kmd": "",
+        "d": "SÁBADO",
+        "t": "Rodagem",
+        "s": "✗",
+        "c": "Rodagem - Corrida 10KM",
+        "o": ""
+       },
+       {
+        "s": "✓",
+        "c": "",
+        "o": "",
+        "t": "Descanso",
+        "id": "hu3c3mhbbcw",
+        "kmd": "",
+        "d": "DOMINGO",
+        "p": "",
+        "r": "",
+        "ext": null,
+        "dt": "29/11"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 2
+       },
+       {
+        "d": "SEGUNDA",
+        "t": "",
+        "kmd": "",
+        "s": "✗",
+        "c": "",
+        "o": "",
+        "dt": "30/11",
+        "r": "",
+        "ext": null,
+        "p": "",
+        "id": "my9gvu8qbcw"
+       },
+       {
+        "p": "",
+        "kmd": "",
+        "dt": "01/12",
+        "r": "14",
+        "ext": null,
+        "id": "gq3tafyjbcw",
+        "d": "TERÇA",
+        "s": "✗",
+        "c": "Pista",
+        "o": "",
+        "t": "Específico"
+       },
+       {
+        "t": "Força",
+        "s": "✗",
+        "c": "INF",
+        "o": "",
+        "d": "QUARTA",
+        "ext": null,
+        "id": "w9jgiqepbcw",
+        "r": "",
+        "dt": "02/12",
+        "kmd": "",
+        "p": ""
+       },
+       {
+        "p": "",
+        "kmd": "",
+        "dt": "03/12",
+        "r": "",
+        "id": "azbsscfcbcw",
+        "ext": null,
+        "d": "QUINTA",
+        "t": "Força",
+        "s": "",
+        "c": "FI1",
+        "o": ""
+       },
+       {
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "",
+        "d": "SEXTA Manhã",
+        "dt": "04/12",
+        "r": "",
+        "p": "",
+        "id": "ylpc6ls5bcw"
+       },
+       {
+        "d": "SÁBADO",
+        "id": "j90dnoarbcw",
+        "t": "",
+        "ext": null,
+        "s": "",
+        "c": "",
+        "o": " ",
+        "p": "",
+        "r": "",
+        "dt": "05/12",
+        "kmd": ""
+       },
+       {
+        "r": "",
+        "id": "um6v05t2bcw",
+        "p": "",
+        "t": "",
+        "dt": "06/12",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "DOMINGO"
+       },
+       {
+        "km": "",
+        "sum": 1
+       },
+       {
+        "w": 3
+       },
+       {
+        "t": "",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "SEGUNDA",
+        "dt": "07/12",
+        "r": "",
+        "p": "",
+        "id": "g7ujvbnabcw"
+       },
+       {
+        "d": "TERÇA Manhã",
+        "t": "",
+        "dt": "08/12",
+        "c": "",
+        "o": "",
+        "s": "",
+        "p": "",
+        "id": "3o0gtrxsbcw",
+        "r": ""
+       },
+       {
+        "d": "QUARTA",
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "",
+        "id": "j64lhg8abcw",
+        "r": "",
+        "p": "",
+        "dt": "09/12"
+       },
+       {
+        "r": "",
+        "id": "lik4o9dpbcw",
+        "p": "",
+        "t": "",
+        "dt": "10/12",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "QUINTA"
+       },
+       {
+        "t": "",
+        "c": "",
+        "o": "",
+        "s": "",
+        "id": "7tn61iw1bcw",
+        "d": "SEXTA Manhã",
+        "p": "",
+        "r": "",
+        "dt": "11/12"
+       },
+       {
+        "id": "88cxmqzrbcw",
+        "d": "SÁBADO Tarde",
+        "t": "",
+        "c": "",
+        "o": "",
+        "s": "",
+        "p": "",
+        "r": "",
+        "dt": "12/12"
+       },
+       {
+        "t": "",
+        "id": "rvas7yhmbcw",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "DOMINGO",
+        "p": "",
+        "r": "",
+        "dt": "13/12"
+       },
+       {
+        "d": "SEGUNDA",
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "",
+        "id": "t25a12gnbcw",
+        "r": "",
+        "p": "",
+        "dt": "14/12"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 4
+       },
+       {
+        "dt": "15/12",
+        "r": "",
+        "p": "",
+        "d": "TERÇA",
+        "c": "",
+        "o": "",
+        "s": "",
+        "id": "oopo5q36bcw",
+        "t": ""
+       },
+       {
+        "id": "n80mgbcqbcw",
+        "p": "",
+        "r": "",
+        "dt": "16/12",
+        "d": "QUARTA Manhã",
+        "t": "",
+        "c": "",
+        "o": "",
+        "s": ""
+       },
+       {
+        "d": "QUINTA",
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "",
+        "dt": "17/12",
+        "p": "",
+        "id": "ndzl2zgpbcw",
+        "r": ""
+       },
+       {
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "",
+        "d": "SEXTA",
+        "dt": "18/12",
+        "r": "",
+        "p": "",
+        "id": "infraqd8bcw"
+       },
+       {
+        "dt": "19/12",
+        "r": "",
+        "p": "",
+        "t": "",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "SÁBADO Manhã",
+        "id": "8xvhuds9bcw"
+       },
+       {
+        "r": "",
+        "id": "xgcuqd4nbcx",
+        "p": "",
+        "t": "",
+        "dt": "20/12",
+        "c": "",
+        "o": "",
+        "s": "",
+        "d": "DOMINGO"
+       },
+       {
+        "d": "SEGUNDA",
+        "c": "",
+        "o": "",
+        "s": "",
+        "t": "Prova",
+        "dt": "21/12",
+        "r": "",
+        "p": "",
+        "id": "2amn821fbcx"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       }
+      ],
+      "cols": [
+       {
+        "l": "✔/❌",
+        "id": "s"
+       },
+       {
+        "id": "d",
+        "l": "DIA"
+       },
+       {
+        "id": "dt",
+        "l": "DATA"
+       },
+       {
+        "l": "TREINO",
+        "id": "t"
+       },
+       {
+        "id": "c",
+        "l": "CONTEÚDO"
+       },
+       {
+        "l": "PREVISTO",
+        "id": "p"
+       },
+       {
+        "l": "(6-20)",
+        "id": "r"
+       },
+       {
+        "l": "OBSERVAÇÃO",
+        "id": "o"
+       },
+       {
+        "l": "KM",
+        "id": "kmd"
+       }
+      ]
+     }
+    ],
+    "atualizado": {
+     "_seconds": 1796250565,
+     "_nanoseconds": 507000000
     },
     "push": {
      "tokens": [
@@ -3478,9 +3700,10 @@
      "tz": "America/Sao_Paulo",
      "em": 1795559296535,
      "enviados": {
-      "2026-12-01": [
+      "2026-12-02": [
        12,
-       18
+       18,
+       22
       ]
      }
     }
@@ -14729,24 +14952,6 @@
      "_seconds": 1796144622,
      "_nanoseconds": 353000000
     },
-    "push": {
-     "tokens": [
-      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1794590319505,
-     "enviados": {
-      "2026-12-01": [
-       12,
-       18
-      ]
-     }
-    },
     "fb": {
      "gdqyg4egf1q": {
       "s": "✗",
@@ -18283,7 +18488,26 @@
        }
       ]
      }
-    ]
+    ],
+    "push": {
+     "tokens": [
+      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1794590319505,
+     "enviados": {
+      "2026-12-02": [
+       12,
+       18,
+       22
+      ]
+     }
+    }
    },
    "sub": {}
   }
@@ -18342,7 +18566,8 @@
       "28q0pqq4u6j": "✓|17|4",
       "kil6ktezu6j": "✓|7|3",
       "3xgmz0bbu6j": "✓|8|",
-      "86h54g1yu6j": "✓|10|3"
+      "86h54g1yu6j": "✓|10|3",
+      "pqcl37l8u6j": "✓||"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -18381,7 +18606,14 @@
       "gydt0v3vbcw": "✗||",
       "tniqpuflbcw": "✗||",
       "j40s4gs5bcw": "✗||",
-      "28e6cozxbcw": "✗||"
+      "28e6cozxbcw": "✗||",
+      "42t6r1fcbcw": "✗||",
+      "d5j9r4e8bcw": "✗||",
+      "hu3c3mhbbcw": "✓||",
+      "84t9c453bcw": "✗||",
+      "my9gvu8qbcw": "✗||",
+      "gq3tafyjbcw": "✗|14|",
+      "w9jgiqepbcw": "✗||"
      },
      "sosjXORp3QIuJsWhfRjv": {
       "gdqyg4egf1q": "✗|-|",
@@ -18738,7 +18970,7 @@
       "1nujezh8wka": "✓|13|"
      }
     },
-    "em": "2026-12-02T08:26:32.212Z"
+    "em": "2026-12-03T07:28:05.863Z"
    },
    "sub": {}
   }
@@ -18759,8 +18991,9 @@
       22
      ],
      "enviados": {
-      "2026-12-01": [
-       12
+      "2026-12-02": [
+       12,
+       22
       ]
      }
     }
