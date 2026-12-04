@@ -1042,7 +1042,7 @@ function draw(){const R=RUN;if(!R)return;const f=R.f;saveRun();
   <div class="r-tabs" role="tablist"><button role="tab" aria-selected="${R.tab==='s'}" data-r="tab-s">Séries</button><button role="tab" aria-selected="${R.tab==='c'}" data-r="tab-c">Comentários</button></div>
   ${R.tab==='s'?`<div class="sets"><div class="hd"><span></span><span>${d.pr.time?'Tempo':'Reps'}</span><span>${d.pr.time?'Distância':'Peso (kg)'}</span></div>
    ${d.sets.map((st,k)=>`<div class="set ${st.done?'done':k===d.cur?'cur':''}"><span class="n">${st.done?'✓':k+1}</span><input inputmode="${d.pr.time?'text':'numeric'}" data-s="${k}" data-f="a" value="${esc(st.a)}" aria-label="${d.pr.time?'Tempo':'Repetições'} da série ${k+1}"><input inputmode="decimal" data-s="${k}" data-f="b" value="${esc(st.b)}" placeholder="${d.pr.time?'–':'0'}" aria-label="${d.pr.time?'Distância':'Peso'} da série ${k+1}"></div>`).join('')}
-   <button class="add" data-r="addset" style="margin-top:4px">+ Adicionar série</button></div>`
+   <div style="display:flex;gap:8px;margin-top:4px"><button class="add" data-r="addset" style="flex:1;margin:0">+ Adicionar série</button>${d.sets.length>1&&!d.sets[d.sets.length-1].done?'<button class="add" data-r="rmset" style="flex:1;margin:0">− Remover série</button>':''}</div></div>`
   :`<label for="rc" style="font-size:13px;color:var(--mute)">Comentário sobre este exercício</label><textarea id="rc" rows="4" placeholder="Ex.: senti o joelho na última série">${esc(d.com)}</textarea>`}
   ${x.ins&&x.ins.length?'':''}
  </div></div>
@@ -1062,6 +1062,7 @@ runner.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');i
  if(a==='quit'){if(b.dataset.arm){return closeRunner()}b.dataset.arm=1;b.textContent='Toque de novo para sair';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='✕ Sair'}},3000);return}
  if(a==='tab-s'||a==='tab-c'){R.tab=a.slice(-1);return draw()}
  if(a==='info'){const x=R.f.ex[R.i];modal.style.zIndex=80;return showGif(x)}
+ if(a==='rmset'){if(d.sets.length>1&&!d.sets[d.sets.length-1].done){d.sets.pop();const nx=d.sets.findIndex(s=>!s.done);d.cur=nx<0?d.sets.length:nx}return draw()}
  if(a==='addset'){d.sets.push({a:d.pr.val,b:(d.sets[d.sets.length-1]||{}).b||'',done:false});if(d.sets.every((s,k)=>k<d.sets.length-1?s.done:true))d.cur=d.sets.length-1;return draw()}
  if(a==='wgo')return startWork(R);
  if(a==='wstop')return endWork(R);
