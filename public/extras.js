@@ -66,6 +66,7 @@
         <div><small>ACADEMIA</small><b>${D.ss.length}</b><span>${D.ss.length ? Math.round(D.ss.reduce((t, s) => t + (s.min || 0), 0)) + ' min · ' + Math.round(D.vol).toLocaleString('pt-BR') + ' kg' : 'sessões'}</span></div>
         <div><small>MAIS LONGO</small><b>${D.longo ? f1(D.longo.km) : (Math.max(0, ...D.porDia.map(d => d.km)) ? f1(Math.max(...D.porDia.map(d => d.km))) : '–')}</b><span>${D.longo && pace(D.longo.km, D.longo.min) ? pace(D.longo.km, D.longo.min) : 'km'}</span></div></div>
       ${D.kmP ? `<div class="relbar"><i style="width:${Math.min(100, Math.round((D.kmD || 0) / D.kmP * 100))}%"></i></div>` : ''}
+      ${(() => { const M = CURATH && CURATH.macros, a = M && window.macroTxt(M.treino), b = M && window.macroTxt(M.desc); return a || b ? `<div class="card" style="margin-top:14px"><div class="eyebrow">Metas de macros</div>${a ? `<div style="margin-top:6px"><b>Dia de treino:</b> ${esc(a)}</div>` : ''}${b ? `<div style="margin-top:4px"><b>Dia de descanso:</b> ${esc(b)}</div>` : ''}${M.obs ? `<div style="font-size:12px;color:var(--mute);margin-top:6px">${esc(M.obs)}</div>` : ''}</div>` : '' })()}
       <div class="card" style="margin-top:14px"><div class="eyebrow">KM por dia</div><div class="rbars">${bars}</div>${tp ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">${tp}</div>` : ''}</div>
       <div class="rcard" style="margin-top:14px">${linhas || '<div class="empty">Sem dias desta semana na planilha.</div>'}</div>
       <button class="big" id="rel-pdf" style="display:block;margin:16px 0">Baixar relatório em PDF</button>`;
@@ -100,6 +101,10 @@
       P.setFont('helvetica', 'normal'); P.setFontSize(7.5); P.setTextColor(...MUT); P.text(k[2], x + 4, y + 22) }); y += 32;
     if (D.kmP) { P.setFillColor(...LINE); P.roundedRect(14, y, W - 28, 3, 1.5, 1.5, 'F'); const r = Math.min(1, (D.kmD || 0) / D.kmP); if (r > 0) { P.setFillColor(...GRN); P.roundedRect(14, y, (W - 28) * r, 3, 1.5, 1.5, 'F') }
       P.setFontSize(8); P.setTextColor(...MUT); P.text(Math.round((D.kmD || 0) / D.kmP * 100) + '% da meta de km', W - 14, y + 7.5, { align: 'right' }); y += 13 }
+    { const M = CURATH && CURATH.macros, a = M && window.macroTxt(M.treino), b = M && window.macroTxt(M.desc);
+      if (a || b) { const L = [a ? 'Dia de treino:  ' + a : '', b ? 'Dia de descanso:  ' + b : '', M.obs ? String(M.obs) : ''].filter(Boolean);
+        P.setFont('helvetica', 'bold'); P.setFontSize(12); P.setTextColor(20, 20, 24); P.text('Metas de macros', 14, y); y += 5;
+        P.setFont('helvetica', 'normal'); P.setFontSize(9.5); P.setTextColor(60, 60, 68); L.forEach(t => { const s2 = P.splitTextToSize(t, W - 28); P.text(s2, 14, y + 4); y += s2.length * 4.6 }); y += 6 } }
     // gráfico km por dia
     P.setFont('helvetica', 'bold'); P.setFontSize(12); P.setTextColor(20, 20, 24); P.text('Quilômetros por dia', 14, y); y += 4;
     const cH = 38, mx = Math.max(1, ...D.porDia.map(d => d.km)), cw = (W - 28) / 7; P.setDrawColor(...LINE); P.line(14, y + cH, W - 14, y + cH);
