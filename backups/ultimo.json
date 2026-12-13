@@ -1509,23 +1509,6 @@
       "_nanoseconds": 402000000
      }
     },
-    "push": {
-     "tokens": [
-      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1795305082503,
-     "enviados": {
-      "2026-12-10": [
-       22
-      ]
-     }
-    },
     "months": [
      {
       "rows": [
@@ -2326,6 +2309,23 @@
         "alt": 31,
         "tiros": null
        }
+      ]
+     }
+    },
+    "push": {
+     "tokens": [
+      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1795305082503,
+     "enviados": {
+      "2026-12-13": [
+       12
       ]
      }
     }
@@ -7049,23 +7049,6 @@
       ]
      }
     ],
-    "push": {
-     "tokens": [
-      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1794590319505,
-     "enviados": {
-      "2026-12-10": [
-       22
-      ]
-     }
-    },
     "pastas": [
      {
       "nome": "MACROCICLO 2 - Bianca",
@@ -20276,6 +20259,23 @@
        }
       ]
      }
+    },
+    "push": {
+     "tokens": [
+      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1794590319505,
+     "enviados": {
+      "2026-12-13": [
+       12
+      ]
+     }
     }
    },
    "sub": {}
@@ -20336,7 +20336,8 @@
       "18w7uxk3u6j": "✓|15|5",
       "1ugq69a9u6j": "✓|6|",
       "xvtb61tcu6j": "✓||",
-      "znw6nhalu6j": "✓|12|3"
+      "znw6nhalu6j": "✓|12|3",
+      "e6udj96ru6j": "✓|16|3"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -20751,10 +20752,11 @@
       "6s52dwg1wka": "✗||",
       "22drfkxdwka": "✓||1",
       "wp20ejjqwka": "✓|13|",
-      "dkwebdp1wka": "✗||"
+      "dkwebdp1wka": "✗||",
+      "3qite5z8wka": "✓||3"
      }
     },
-    "em": "2026-12-12T10:17:12.212Z"
+    "em": "2026-12-13T16:37:09.479Z"
    },
    "sub": {}
   }
@@ -20775,8 +20777,8 @@
       "eFjACMJ2TspTDER3u5e7b0:APA91bHBDYnurRuPuosM1tbINgVewVdqRxwxZM1NhPo5T3bofbC6JAJvng9kWiyi8xMKk980XsmJSpQcLO7h-pGEgEyn2tv7oA4TV4Wjs7hO_Qq5oxRKlfQ"
      ],
      "enviados": {
-      "2026-12-10": [
-       22
+      "2026-12-13": [
+       12
       ]
      }
     }
