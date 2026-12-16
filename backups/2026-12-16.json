@@ -2398,6 +2398,26 @@
       "r": 8,
       "o": "",
       "kmd": ""
+     },
+     "zaaxq4rpu6j": {
+      "s": "✓",
+      "r": 13,
+      "o": "",
+      "kmd": "3",
+      "ext": [
+       {
+        "id": "p1797411546880",
+        "src": "print",
+        "tipo": "Run",
+        "nome": "Print",
+        "km": 3,
+        "min": 0,
+        "fc": null,
+        "kcal": null,
+        "alt": 667,
+        "tiros": null
+       }
+      ]
      }
     }
    },
@@ -20859,7 +20879,9 @@
       "xvtb61tcu6j": "✓||",
       "znw6nhalu6j": "✓|12|3",
       "e6udj96ru6j": "✓|16|3",
-      "dotye2pru6j": "✓|13|3"
+      "dotye2pru6j": "✓|13|3",
+      "c31voybzu6j": "✓|8|",
+      "zaaxq4rpu6j": "✓|13|3"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -21284,10 +21306,11 @@
       "3qite5z8wka": "✓||3",
       "25frx4zxwka": "✓|20|",
       "5ndu6l8cwka": "✓|10|",
-      "7oa5rfs0wka": "✓|13|"
+      "7oa5rfs0wka": "✓|13|",
+      "prkc9sz09k2": "✓||5.05"
      }
     },
-    "em": "2026-12-15T23:45:23.820Z"
+    "em": "2026-12-16T11:41:19.335Z"
    },
    "sub": {}
   }
