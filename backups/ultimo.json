@@ -2083,23 +2083,6 @@
      "_seconds": 1797352576,
      "_nanoseconds": 880000000
     },
-    "push": {
-     "tokens": [
-      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1795305082503,
-     "enviados": {
-      "2026-12-15": [
-       18
-      ]
-     }
-    },
     "fb": {
      "_push": {
       "tokens": [
@@ -2419,6 +2402,23 @@
        }
       ]
      }
+    },
+    "push": {
+     "tokens": [
+      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1795305082503,
+     "enviados": {
+      "2026-12-16": [
+       22
+      ]
+     }
     }
    },
    "sub": {}
@@ -2466,1886 +2466,6 @@
        22
       ]
      }
-    },
-    "hist": {
-     "Bicicleta_ergome_trica": [
-      {
-       "b": ""
-      }
-     ],
-     "Abdominal_canivete__remador_": [
-      {
-       "b": "0"
-      },
-      {
-       "b": "0"
-      },
-      {
-       "b": "0"
-      }
-     ],
-     "Leg_press": [
-      {
-       "b": "70"
-      },
-      {
-       "b": "70"
-      },
-      {
-       "b": "70"
-      },
-      {
-       "b": "70"
-      }
-     ],
-     "Levantamento_terra_com_barra_hexagonal": [
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      }
-     ],
-     "Agachamento": [
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      },
-      {
-       "b": "50"
-      }
-     ],
-     "Extensa_o_de_quadril_com_ela_stico": [
-      {
-       "b": "12"
-      },
-      {
-       "b": "12"
-      },
-      {
-       "b": "12"
-      }
-     ],
-     "Elevac_a_o_pe_lvica_com_barra": [
-      {
-       "b": "30"
-      },
-      {
-       "b": "30"
-      },
-      {
-       "b": "30"
-      }
-     ],
-     "Agachamento_bu_lgaro_com_halteres": [
-      {
-       "b": "16"
-      },
-      {
-       "b": "16"
-      },
-      {
-       "b": "16"
-      }
-     ],
-     "Subida_no_banco_com_halter": [
-      {
-       "b": "12"
-      },
-      {
-       "b": "12"
-      },
-      {
-       "b": "12"
-      },
-      {
-       "b": "12"
-      }
-     ],
-     "Salto_na_caixa_saindo_sentado_com_halter": [
-      {
-       "b": "0"
-      },
-      {
-       "b": "0"
-      },
-      {
-       "b": "0"
-      },
-      {
-       "b": "0"
-      }
-     ],
-     "Arranco__snatch_": [
-      {
-       "b": "20"
-      },
-      {
-       "b": "20"
-      },
-      {
-       "b": "30"
-      },
-      {
-       "b": "30"
-      }
-     ]
-    },
-    "sessions": [
-     {
-      "ficha": "FI1",
-      "data": "2026-12-04T09:30:33.438Z",
-      "min": 47,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Abdominal canivete (remador)",
-        "sets": [
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Levantamento terra com barra hexagonal",
-        "sets": [
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Agachamento",
-        "sets": [
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         },
-         {
-          "a": "6",
-          "b": "50"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Leg press",
-        "sets": [
-         {
-          "a": "8",
-          "b": "70"
-         },
-         {
-          "a": "8",
-          "b": "70"
-         },
-         {
-          "a": "8",
-          "b": "70"
-         },
-         {
-          "a": "8",
-          "b": "70"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Bicicleta ergométrica",
-        "sets": [
-         {
-          "a": "5:00",
-          "b": ""
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "FI2",
-      "data": "2026-12-09T09:27:17.807Z",
-      "min": 25,
-      "rpe": 13,
-      "ex": [
-       {
-        "n": "Abdominal canivete (remador)",
-        "sets": [
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Agachamento búlgaro com halteres",
-        "sets": [
-         {
-          "a": "12",
-          "b": "16"
-         },
-         {
-          "a": "12",
-          "b": "16"
-         },
-         {
-          "a": "12",
-          "b": "16"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Elevação pélvica com barra",
-        "sets": [
-         {
-          "a": "10",
-          "b": "30"
-         },
-         {
-          "a": "10",
-          "b": "30"
-         },
-         {
-          "a": "10",
-          "b": "30"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Extensão de quadril com elástico",
-        "sets": [
-         {
-          "a": "12",
-          "b": "12"
-         },
-         {
-          "a": "12",
-          "b": "12"
-         },
-         {
-          "a": "12",
-          "b": "12"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Bicicleta ergométrica",
-        "sets": [
-         {
-          "a": "6:00",
-          "b": ""
-         }
-        ],
-        "com": ""
-       }
-      ]
-     },
-     {
-      "ficha": "PI2",
-      "data": "2026-12-11T19:11:55.348Z",
-      "min": 56,
-      "rpe": 14,
-      "ex": [
-       {
-        "n": "Abdominal canivete (remador)",
-        "sets": [
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         },
-         {
-          "a": "12",
-          "b": "0"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Arranco (snatch)",
-        "sets": [
-         {
-          "a": "5",
-          "b": "20"
-         },
-         {
-          "a": "5",
-          "b": "20"
-         },
-         {
-          "a": "4",
-          "b": "30"
-         },
-         {
-          "a": "5",
-          "b": "30"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Salto na caixa saindo sentado com halter",
-        "sets": [
-         {
-          "a": "5",
-          "b": "0"
-         },
-         {
-          "a": "5",
-          "b": "0"
-         },
-         {
-          "a": "5",
-          "b": "0"
-         },
-         {
-          "a": "5",
-          "b": "0"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Subida no banco com halter",
-        "sets": [
-         {
-          "a": "10",
-          "b": "12"
-         },
-         {
-          "a": "10",
-          "b": "12"
-         },
-         {
-          "a": "10",
-          "b": "12"
-         },
-         {
-          "a": "10",
-          "b": "12"
-         }
-        ],
-        "com": ""
-       },
-       {
-        "n": "Bicicleta ergométrica",
-        "sets": [
-         {
-          "a": "20:00",
-          "b": ""
-         }
-        ],
-        "com": ""
-       }
-      ]
-     }
-    ],
-    "fb": {
-     "_perfil": {
-      "foto": "data:image/jpeg;base64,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",
-      "nasc": "2005-03-11",
-      "tel": "19988659584",
-      "cidade": "Americana",
-      "altura": "177",
-      "peso": "74",
-      "objetivo": "Performance BMX",
-      "emerg": "19 98721-4674",
-      "atualizado": "2026-11-24T22:34:53.365Z"
-     },
-     "3hwfzdtcbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "Chuva",
-      "kmd": ""
-     },
-     "an9l6rnvbcw": {
-      "s": "✓",
-      "r": "13",
-      "o": "Fazendo com cargas altas e me sentindo bem.",
-      "kmd": ""
-     },
-     "pjsc5cdmbcw": {
-      "s": "",
-      "r": "-",
-      "o": "",
-      "kmd": ""
-     },
-     "wd7nvuqubcw": {
-      "s": "✗",
-      "r": "-",
-      "o": "Chuva impossibilitou a realização",
-      "kmd": ""
-     },
-     "ffwz2cf2bcw": {
-      "s": "✓",
-      "r": "18",
-      "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
-      "kmd": ""
-     },
-     "k6kcos6xbcw": {
-      "s": "",
-      "r": "-",
-      "o": "",
-      "kmd": ""
-     },
-     "wn1wa561bcw": {
-      "s": "✓",
-      "r": "14",
-      "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
-      "kmd": ""
-     },
-     "strz6g64bcw": {
-      "s": "✓",
-      "r": "14",
-      "o": "",
-      "kmd": ""
-     },
-     "93zrr44cbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "4v4vb7iobcw": {
-      "s": "✓",
-      "r": "13",
-      "o": "",
-      "kmd": ""
-     },
-     "d0xjl7sebcw": {
-      "s": "✓",
-      "r": "14",
-      "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
-      "kmd": ""
-     },
-     "ft5a96ydbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "2qkfs3xubcw": {
-      "s": "✓",
-      "r": "12",
-      "o": "",
-      "kmd": ""
-     },
-     "m1dsum8fbcw": {
-      "s": "✓",
-      "r": "-",
-      "o": "",
-      "kmd": ""
-     },
-     "oan65cpobcw": {
-      "s": "✗",
-      "r": "-",
-      "o": "Chuva e preguiça",
-      "kmd": ""
-     },
-     "s1lp2g6nbcw": {
-      "s": "✓",
-      "r": "12",
-      "o": "Por conta da chuva, não rolou treino de pista.",
-      "kmd": ""
-     },
-     "al8jf8bhbcw": {
-      "s": "✓",
-      "r": "11",
-      "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica.",
-      "kmd": ""
-     },
-     "ikarmo07bcw": {
-      "s": "✓",
-      "r": "12",
-      "o": "",
-      "kmd": ""
-     },
-     "dszgronhbcw": {
-      "s": "✓",
-      "r": "11",
-      "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar",
-      "kmd": ""
-     },
-     "1l38zmtibcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "eq9yc9bgbcw": {
-      "s": "✓",
-      "r": "12",
-      "o": "",
-      "kmd": ""
-     },
-     "hj4nuk1qbcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "hfw003tjbcw": {
-      "s": "✓",
-      "r": 13,
-      "o": "",
-      "kmd": ""
-     },
-     "d3d7ptasbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "hdsi67p2bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "pp5h5g67bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "vhmixbunbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "0dcn2hkmbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "r1yn80ebbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "h06rov8zbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "07g44508bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "cwbxuixobcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "1re7x0blbcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "ei7ggvxmbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "efky4x2abcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "gydt0v3vbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "e",
-      "kmd": ""
-     },
-     "tniqpuflbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "j40s4gs5bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "28e6cozxbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "42t6r1fcbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "d5j9r4e8bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "hu3c3mhbbcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "84t9c453bcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "my9gvu8qbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "w9jgiqepbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "j90dnoarbcw": {
-      "s": "",
-      "r": "",
-      "o": " ",
-      "kmd": ""
-     },
-     "azbsscfcbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "gq3tafyjbcw": {
-      "s": "✓",
-      "r": "14",
-      "o": "",
-      "kmd": ""
-     },
-     "ylpc6ls5bcw": {
-      "s": "✓",
-      "r": 13,
-      "o": "",
-      "kmd": ""
-     },
-     "512olna43lo": {
-      "s": "✓",
-      "r": "12",
-      "o": "",
-      "kmd": ""
-     },
-     "g7ujvbnabcw": {
-      "s": "✗",
-      "r": "",
-      "o": "Doente",
-      "kmd": ""
-     },
-     "3t62do86qgk": {
-      "s": "✓",
-      "r": 12,
-      "o": "",
-      "kmd": "4.89",
-      "ext": [
-       {
-        "id": "p1796681107495",
-        "src": "print",
-        "tipo": "Run",
-        "nome": "Print",
-        "km": 4.89,
-        "min": 0,
-        "fc": null,
-        "kcal": null,
-        "alt": null,
-        "tiros": null
-       }
-      ]
-     },
-     "j64lhg8abcw": {
-      "s": "✓",
-      "r": 13,
-      "o": "",
-      "kmd": ""
-     },
-     "_push": {
-      "horas": [
-       12,
-       18,
-       22
-      ],
-      "tz": "America/Sao_Paulo",
-      "em": 1795559296535,
-      "tokens": []
-     },
-     "7tn61iw1bcw": {
-      "s": "✓",
-      "r": 14,
-      "o": "",
-      "kmd": ""
-     },
-     "n80mgbcqbcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "lik4o9dpbcw": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "hkch8j24xch": {
-      "s": "✗",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "3o0gtrxsbcw": {
-      "s": "✓",
-      "r": "",
-      "o": "",
-      "kmd": ""
-     },
-     "rvas7yhmbcw": {
-      "s": "✓",
-      "r": "12",
-      "o": "",
-      "kmd": "5"
-     },
-     "oopo5q36bcw": {
-      "s": "✓",
-      "r": "10",
-      "o": "",
-      "kmd": ""
-     },
-     "l0oc6z9pe36": {
-      "s": "",
-      "r": "\n",
-      "o": "",
-      "kmd": ""
-     }
-    },
-    "months": [
-     {
-      "rows": [
-       {
-        "w": 1
-       },
-       {
-        "c": "",
-        "p": "",
-        "kmd": "",
-        "id": "pjsc5cdmbcw",
-        "ext": null,
-        "s": "",
-        "o": "",
-        "d": "SEGUNDA",
-        "dt": "19/10",
-        "r": "-",
-        "t": "Descanso"
-       },
-       {
-        "c": "Academia - FI1",
-        "p": "12 - 15",
-        "kmd": "",
-        "id": "al8jf8bhbcw",
-        "ext": null,
-        "t": "Força",
-        "r": "11",
-        "d": "Terça\nManhã",
-        "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica.",
-        "s": "✓",
-        "dt": "20/10"
-       },
-       {
-        "dt": "",
-        "c": "Teste Sprints\n5 x 30 M",
-        "p": "13 - 16",
-        "d": "Terça\nTarde",
-        "kmd": "",
-        "ext": null,
-        "o": "",
-        "s": "✓",
-        "t": "Específico",
-        "r": "14",
-        "id": "strz6g64bcw"
-       },
-       {
-        "d": "QUARTA",
-        "ext": null,
-        "dt": "21/10",
-        "o": "Fazendo com cargas altas e me sentindo bem.",
-        "s": "✓",
-        "kmd": "",
-        "t": "Força",
-        "r": "13",
-        "id": "an9l6rnvbcw",
-        "c": "Academia - S1",
-        "p": ""
-       },
-       {
-        "s": "✗",
-        "ext": null,
-        "dt": "22/10",
-        "o": "Chuva impossibilitou a realização",
-        "d": "QUINTA",
-        "kmd": "",
-        "r": "-",
-        "t": "Específico",
-        "id": "wd7nvuqubcw",
-        "c": "Sprint - 16 x 8 metros\n(perna dominante e não dominante)",
-        "p": ""
-       },
-       {
-        "s": "✓",
-        "dt": "23/10",
-        "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar",
-        "d": "SEXTA\nManhã",
-        "r": "11",
-        "t": "Potência",
-        "ext": null,
-        "id": "dszgronhbcw",
-        "kmd": "",
-        "c": "Academia  - PI1",
-        "p": ""
-       },
-       {
-        "c": "Sprint - 10 x 5 metros\n(perna dominante)",
-        "p": "",
-        "dt": "",
-        "t": "Específico",
-        "kmd": "",
-        "r": "12",
-        "ext": null,
-        "d": "SEXTA\nTarde",
-        "id": "s1lp2g6nbcw",
-        "o": "Por conta da chuva, não rolou treino de pista.",
-        "s": "✓"
-       },
-       {
-        "c": "Rodagem Leve\n10 KM apé",
-        "p": "8 - 12",
-        "kmd": "",
-        "id": "wn1wa561bcw",
-        "ext": null,
-        "t": "Recuperação",
-        "r": "14",
-        "d": "SÁBADO",
-        "s": "✓",
-        "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
-        "dt": "24/10"
-       },
-       {
-        "s": "✓",
-        "o": "",
-        "id": "m1dsum8fbcw",
-        "d": "DOMINGO",
-        "r": "-",
-        "t": "Descanso",
-        "dt": "25/10",
-        "ext": null,
-        "c": "-",
-        "p": "",
-        "kmd": ""
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 2
-       },
-       {
-        "kmd": "",
-        "ext": null,
-        "c": "Academia FI2",
-        "id": "2qkfs3xubcw",
-        "p": "14 - 17",
-        "d": "SEGUNDA",
-        "s": "✓",
-        "o": "",
-        "t": "Força",
-        "dt": "26/10",
-        "r": "12"
-       },
-       {
-        "c": "Sprint - 16 x 5 metros\n(perna dominante e não dominante)",
-        "p": "13 - 17",
-        "id": "1l38zmtibcw",
-        "r": "",
-        "t": "Específico",
-        "s": "✗",
-        "kmd": "",
-        "o": "",
-        "dt": "27/10",
-        "d": "Terça\nManhã",
-        "ext": null
-       },
-       {
-        "kmd": "",
-        "ext": null,
-        "dt": "",
-        "c": "Pista BMX, 4 pistas inteiras com Gate, sendo:\n\n1° - Somente 1a reta forte, o resto no embalo \n2° - Somente 1a e 2a reta forte, resto no embalo\n3° - 1a 2a e 3a forte, resto no embalo\n4° - volta completa 100%",
-        "p": "",
-        "d": "Terça\nTarde",
-        "s": "✓",
-        "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
-        "t": "Específico",
-        "r": "18",
-        "id": "ffwz2cf2bcw"
-       },
-       {
-        "d": "QUARTA",
-        "dt": "28/10",
-        "o": "",
-        "s": "✓",
-        "t": "Força",
-        "r": "12",
-        "ext": null,
-        "id": "ikarmo07bcw",
-        "kmd": "",
-        "c": "Academia S2",
-        "p": "12 - 16"
-       },
-       {
-        "c": "Academia PI2",
-        "p": "12 - 16",
-        "id": "ft5a96ydbcw",
-        "kmd": "",
-        "ext": null,
-        "r": "",
-        "t": "Potência",
-        "o": "",
-        "s": "✗",
-        "d": "QUINTA",
-        "dt": "29/10"
-       },
-       {
-        "dt": "30/10",
-        "c": "Academia PI2",
-        "p": "10 - 12",
-        "kmd": "",
-        "d": "Sexta\nManhã",
-        "s": "✓",
-        "ext": null,
-        "o": "",
-        "t": "Potência",
-        "r": "13",
-        "id": "4v4vb7iobcw"
-       },
-       {
-        "s": "✗",
-        "o": "Chuva",
-        "id": "3hwfzdtcbcw",
-        "d": "Sexta\nTarde",
-        "r": "",
-        "t": "Específico",
-        "dt": "",
-        "ext": null,
-        "c": "Pista BMX",
-        "p": "",
-        "kmd": ""
-       },
-       {
-        "ext": null,
-        "d": "SÁBADO",
-        "dt": "31/10",
-        "o": "",
-        "s": "✓",
-        "kmd": "",
-        "t": "Recuperação",
-        "r": "12",
-        "id": "eq9yc9bgbcw",
-        "c": "Corrida 10 Km",
-        "p": "10 - 12"
-       },
-       {
-        "t": "Descanso",
-        "ext": null,
-        "r": "-",
-        "kmd": "",
-        "dt": "01/11",
-        "d": "DOMINGO",
-        "o": "",
-        "s": "",
-        "id": "k6kcos6xbcw",
-        "c": "-",
-        "p": ""
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 3
-       },
-       {
-        "c": "Sprints 15m",
-        "p": "",
-        "dt": "02/11",
-        "r": "-",
-        "kmd": "",
-        "t": "Específico",
-        "ext": null,
-        "o": "Chuva e preguiça",
-        "id": "oan65cpobcw",
-        "s": "✗",
-        "d": "SEGUNDA"
-       },
-       {
-        "c": "PI1",
-        "p": "",
-        "id": "93zrr44cbcw",
-        "o": "",
-        "s": "✗",
-        "d": "Terça\nManhã",
-        "r": "",
-        "dt": "03/11",
-        "kmd": "",
-        "t": "Potência",
-        "ext": null
-       },
-       {
-        "ext": null,
-        "d": "Terça\nTarde",
-        "dt": "",
-        "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
-        "s": "✓",
-        "kmd": "",
-        "t": "Específico",
-        "r": "14",
-        "id": "d0xjl7sebcw",
-        "c": "Pista",
-        "p": ""
-       },
-       {
-        "kmd": "",
-        "ext": null,
-        "c": "S1",
-        "p": "",
-        "dt": "04/11",
-        "t": "Força",
-        "r": "",
-        "d": "QUARTA",
-        "id": "j40s4gs5bcw",
-        "s": "✗",
-        "o": ""
-       },
-       {
-        "d": "QUINTA",
-        "o": "e",
-        "s": "✗",
-        "id": "gydt0v3vbcw",
-        "t": "Força",
-        "r": "",
-        "dt": "05/11",
-        "ext": null,
-        "c": "FI1",
-        "p": "",
-        "kmd": ""
-       },
-       {
-        "c": "GIRO BIKE - 15 / 20km",
-        "p": "",
-        "id": "tniqpuflbcw",
-        "kmd": "",
-        "ext": null,
-        "r": "",
-        "t": "Recuperação",
-        "s": "✗",
-        "o": "",
-        "dt": "06/11",
-        "d": "Sexta\nManhã"
-       },
-       {
-        "d": "Sexta\nTarde",
-        "dt": "",
-        "o": "",
-        "s": "✓",
-        "t": "Específico",
-        "r": "",
-        "ext": null,
-        "id": "efky4x2abcw",
-        "kmd": "",
-        "c": "Pista",
-        "p": ""
-       },
-       {
-        "c": "Rodagem apé 5km",
-        "kmd": "",
-        "p": "",
-        "ext": null,
-        "id": "1re7x0blbcw",
-        "s": "✓",
-        "o": "",
-        "d": "SÁBADO",
-        "dt": "07/11",
-        "r": "",
-        "t": "Recuperação"
-       },
-       {
-        "d": "DOMINGO",
-        "dt": "08/11",
-        "o": "",
-        "s": "✗",
-        "t": "Descanso",
-        "r": "",
-        "ext": null,
-        "id": "ei7ggvxmbcw",
-        "kmd": "",
-        "c": "",
-        "p": ""
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 4
-       },
-       {
-        "kmd": "",
-        "c": "",
-        "p": "",
-        "ext": null,
-        "dt": "09/11",
-        "t": "",
-        "r": "",
-        "id": "hdsi67p2bcw",
-        "d": "SEGUNDA",
-        "s": "✗",
-        "o": ""
-       },
-       {
-        "c": "",
-        "p": "",
-        "dt": "10/11",
-        "kmd": "",
-        "r": "",
-        "t": "",
-        "ext": null,
-        "s": "✗",
-        "id": "d3d7ptasbcw",
-        "o": "",
-        "d": "Terça\nManhã"
-       },
-       {
-        "o": "",
-        "s": "✗",
-        "id": "pp5h5g67bcw",
-        "d": "Terça\nTarde",
-        "r": "",
-        "t": "",
-        "dt": "",
-        "c": "",
-        "p": "",
-        "ext": null,
-        "kmd": ""
-       },
-       {
-        "t": "",
-        "id": "vhmixbunbcw",
-        "r": "",
-        "d": "QUARTA",
-        "s": "✗",
-        "o": "",
-        "dt": "11/11",
-        "c": "",
-        "p": "",
-        "ext": null,
-        "kmd": ""
-       },
-       {
-        "t": "",
-        "ext": null,
-        "kmd": "",
-        "r": "",
-        "dt": "12/11",
-        "d": "QUINTA",
-        "s": "✗",
-        "o": "",
-        "id": "0dcn2hkmbcw",
-        "c": "",
-        "p": ""
-       },
-       {
-        "r": "",
-        "id": "r1yn80ebbcw",
-        "t": "",
-        "o": "",
-        "s": "✗",
-        "ext": null,
-        "d": "Sexta\nManhã",
-        "kmd": "",
-        "c": "",
-        "p": "",
-        "dt": "13/11"
-       },
-       {
-        "dt": "",
-        "c": "",
-        "p": "",
-        "s": "✗",
-        "kmd": "",
-        "o": "",
-        "ext": null,
-        "d": "Sexta\nTarde",
-        "r": "",
-        "id": "h06rov8zbcw",
-        "t": ""
-       },
-       {
-        "c": "",
-        "p": "",
-        "id": "07g44508bcw",
-        "s": "✗",
-        "o": "",
-        "d": "SÁBADO",
-        "dt": "14/11",
-        "r": "",
-        "kmd": "",
-        "ext": null,
-        "t": ""
-       },
-       {
-        "c": "",
-        "p": "",
-        "id": "cwbxuixobcw",
-        "d": "DOMINGO",
-        "s": "✗",
-        "o": "",
-        "t": "Prova",
-        "kmd": "",
-        "dt": "15/11",
-        "ext": null,
-        "r": ""
-       },
-       {
-        "sum": 1,
-        "km": ""
-       }
-      ],
-      "cols": [
-       {
-        "l": "✔/❌",
-        "id": "s"
-       },
-       {
-        "id": "d",
-        "l": "DIA"
-       },
-       {
-        "id": "dt",
-        "l": "DATA"
-       },
-       {
-        "id": "t",
-        "l": "TREINO"
-       },
-       {
-        "id": "c",
-        "l": "CONTEÚDO"
-       },
-       {
-        "l": "PREVISTO",
-        "id": "p"
-       },
-       {
-        "id": "r",
-        "l": "(6-20)"
-       },
-       {
-        "l": "OBSERVAÇÃO",
-        "id": "o"
-       },
-       {
-        "id": "kmd",
-        "l": "KM"
-       }
-      ],
-      "nome": "MÊS 1"
-     },
-     {
-      "rows": [
-       {
-        "w": 1
-       },
-       {
-        "id": "hj4nuk1qbcw",
-        "r": "",
-        "t": "Descanso",
-        "s": "✓",
-        "o": "",
-        "d": "SEGUNDA",
-        "c": "",
-        "p": "",
-        "dt": "23/11",
-        "ext": null,
-        "kmd": ""
-       },
-       {
-        "t": "Específico",
-        "r": 13,
-        "dt": "24/11",
-        "d": "TERÇA",
-        "s": "✓",
-        "o": "",
-        "ext": null,
-        "id": "hfw003tjbcw",
-        "kmd": "",
-        "c": "PISTA BMX",
-        "p": ""
-       },
-       {
-        "c": "PI1",
-        "p": "14",
-        "kmd": "",
-        "id": "28e6cozxbcw",
-        "ext": null,
-        "t": "Potência",
-        "r": "",
-        "d": "QUARTA",
-        "s": "✗",
-        "o": "",
-        "dt": "25/11"
-       },
-       {
-        "c": "",
-        "p": "15",
-        "dt": "26/11",
-        "kmd": "",
-        "r": "",
-        "t": "Força",
-        "ext": null,
-        "s": "✗",
-        "id": "42t6r1fcbcw",
-        "o": "",
-        "d": "QUINTA"
-       },
-       {
-        "c": "SUPERIOR",
-        "p": "10",
-        "dt": "27/11",
-        "kmd": "",
-        "r": "",
-        "t": "Força",
-        "ext": null,
-        "s": "✗",
-        "id": "d5j9r4e8bcw",
-        "o": "",
-        "d": "SEXTA"
-       },
-       {
-        "c": "Rodagem - Corrida 10KM",
-        "p": "13",
-        "id": "84t9c453bcw",
-        "kmd": "",
-        "ext": null,
-        "r": "",
-        "t": "Rodagem",
-        "s": "✗",
-        "o": "",
-        "dt": "28/11",
-        "d": "SÁBADO"
-       },
-       {
-        "c": "",
-        "p": "",
-        "kmd": "",
-        "id": "hu3c3mhbbcw",
-        "ext": null,
-        "s": "✓",
-        "o": "",
-        "d": "DOMINGO",
-        "dt": "29/11",
-        "r": "",
-        "t": "Descanso"
-       },
-       {
-        "km": "",
-        "sum": 1
-       },
-       {
-        "w": 2
-       },
-       {
-        "t": "",
-        "r": "",
-        "dt": "30/11",
-        "d": "SEGUNDA",
-        "s": "✗",
-        "o": "",
-        "ext": null,
-        "id": "my9gvu8qbcw",
-        "kmd": "",
-        "c": "",
-        "p": ""
-       },
-       {
-        "t": "Específico",
-        "id": "gq3tafyjbcw",
-        "r": "14",
-        "d": "TERÇA",
-        "ext": null,
-        "s": "✓",
-        "kmd": "",
-        "o": "",
-        "dt": "01/12",
-        "c": "Pista",
-        "p": ""
-       },
-       {
-        "id": "w9jgiqepbcw",
-        "r": "",
-        "t": "Força",
-        "s": "✗",
-        "ext": null,
-        "o": "",
-        "kmd": "",
-        "d": "QUARTA",
-        "c": "INF",
-        "p": "",
-        "dt": "02/12"
-       },
-       {
-        "t": "Força",
-        "id": "azbsscfcbcw",
-        "r": "",
-        "d": "QUINTA",
-        "ext": null,
-        "kmd": "",
-        "o": "",
-        "s": "✗",
-        "c": "FI1",
-        "p": "",
-        "dt": "03/12"
-       },
-       {
-        "o": "",
-        "dt": "04/12",
-        "s": "✓",
-        "d": "SEXTA Manhã",
-        "r": 13,
-        "t": "Força",
-        "ext": null,
-        "id": "ylpc6ls5bcw",
-        "kmd": "",
-        "c": "FI1",
-        "p": ""
-       },
-       {
-        "t": "Específico",
-        "id": "512olna43lo",
-        "r": "12",
-        "d": "SEXTA Tarde",
-        "ext": null,
-        "s": "✓",
-        "kmd": "",
-        "o": "",
-        "dt": "04/12",
-        "c": "Pista",
-        "p": ""
-       },
-       {
-        "kmd": "",
-        "ext": null,
-        "c": "Bicicleta.",
-        "p": "",
-        "dt": "05/12",
-        "o": " ",
-        "s": "",
-        "d": "SÁBADO",
-        "r": "",
-        "t": "Rodagem",
-        "id": "j90dnoarbcw"
-       },
-       {
-        "dt": "06/12",
-        "c": "Rodagem Livre Corrida.",
-        "p": "",
-        "s": "",
-        "o": "",
-        "d": "DOMINGO",
-        "r": "",
-        "id": "um6v05t2bcw",
-        "t": "Rodagem"
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 3
-       },
-       {
-        "r": "",
-        "id": "g7ujvbnabcw",
-        "t": "Res. de Força",
-        "o": "Doente",
-        "s": "✗",
-        "d": "SEGUNDA Manhã\n",
-        "c": "S1",
-        "p": "",
-        "dt": "07/12",
-        "ext": null,
-        "kmd": ""
-       },
-       {
-        "c": "Corrida 3 km leve",
-        "p": "10",
-        "dt": "",
-        "r": 12,
-        "kmd": "4.89",
-        "t": "Recuperação",
-        "ext": [
-         {
-          "kcal": null,
-          "min": 0,
-          "id": "p1796681107495",
-          "fc": null,
-          "nome": "Print",
-          "tipo": "Run",
-          "alt": null,
-          "tiros": null,
-          "km": 4.89,
-          "src": "print"
-         }
-        ],
-        "id": "3t62do86qgk",
-        "o": "",
-        "s": "✓",
-        "d": "Segunda Tarde"
-       },
-       {
-        "c": "PI1",
-        "p": "",
-        "dt": "08/12",
-        "kmd": "",
-        "r": "",
-        "t": "Potência",
-        "ext": null,
-        "s": "✓",
-        "id": "3o0gtrxsbcw",
-        "o": "",
-        "d": "TERÇA Manhã"
-       },
-       {
-        "t": "Específico",
-        "id": "hkch8j24xch",
-        "r": "",
-        "ext": null,
-        "d": "TERÇA Tarde",
-        "s": "✗",
-        "kmd": "",
-        "o": "",
-        "c": "Pista",
-        "p": "",
-        "dt": "\n"
-       },
-       {
-        "dt": "09/12",
-        "c": "FI2",
-        "p": "",
-        "kmd": "",
-        "d": "QUARTA",
-        "s": "✓",
-        "ext": null,
-        "o": "",
-        "t": "Força",
-        "r": 13,
-        "id": "j64lhg8abcw"
-       },
-       {
-        "c": "Bicicleta",
-        "p": "",
-        "kmd": "",
-        "id": "lik4o9dpbcw",
-        "ext": null,
-        "t": "Rodagem",
-        "r": "",
-        "d": "QUINTA",
-        "o": "",
-        "s": "✗",
-        "dt": "10/12"
-       },
-       {
-        "id": "7tn61iw1bcw",
-        "r": 14,
-        "t": "Potência",
-        "s": "✓",
-        "o": "",
-        "ext": null,
-        "kmd": "",
-        "d": "SEXTA Manhã",
-        "c": "PI2",
-        "p": "",
-        "dt": "11/12"
-       },
-       {
-        "r": "",
-        "ext": null,
-        "t": "Descanso",
-        "dt": "12/12",
-        "kmd": "",
-        "o": "",
-        "s": "",
-        "d": "SÁBADO",
-        "c": "-",
-        "p": "",
-        "id": "88cxmqzrbcw"
-       },
-       {
-        "r": "12",
-        "dt": "13/12",
-        "t": "Prova",
-        "s": "✓",
-        "o": "",
-        "d": "DOMINGO",
-        "id": "rvas7yhmbcw",
-        "c": "5 KM ",
-        "p": "",
-        "ext": null,
-        "kmd": "5"
-       },
-       {
-        "sum": 1,
-        "km": ""
-       },
-       {
-        "w": 4
-       },
-       {
-        "c": "40 Min - Bike",
-        "id": "oopo5q36bcw",
-        "p": "",
-        "d": "SEGUNDA",
-        "s": "✓",
-        "o": "",
-        "t": "Recuperação",
-        "dt": "14/12",
-        "kmd": "",
-        "ext": null,
-        "r": "10"
-       },
-       {
-        "d": "TERÇA Tarde",
-        "o": "",
-        "s": "✓",
-        "id": "n80mgbcqbcw",
-        "t": "Específico",
-        "r": "",
-        "dt": "15/12",
-        "ext": null,
-        "c": "Pista",
-        "p": "",
-        "kmd": ""
-       },
-       {
-        "dt": "",
-        "o": "",
-        "s": "",
-        "d": "TERÇA Noite",
-        "r": "\n",
-        "t": "Rodagem",
-        "ext": null,
-        "id": "l0oc6z9pe36",
-        "kmd": "",
-        "c": "5km - Leve",
-        "p": "12"
-       },
-       {
-        "dt": "16/12",
-        "c": "S1",
-        "p": "10",
-        "s": "",
-        "kmd": "",
-        "o": "",
-        "ext": null,
-        "d": "QUARTA",
-        "r": "",
-        "id": "ndzl2zgpbcw",
-        "t": "Força"
-       },
-       {
-        "c": "FI1",
-        "p": "14",
-        "id": "infraqd8bcw",
-        "o": "",
-        "s": "",
-        "d": "QUINTA",
-        "dt": "17/12",
-        "r": "",
-        "t": "Força"
-       },
-       {
-        "t": "Potência",
-        "r": "",
-        "dt": "18/12",
-        "d": "SEXTA Manhã",
-        "s": "",
-        "o": "",
-        "id": "8xvhuds9bcw",
-        "c": "PI1",
-        "p": "14"
-       },
-       {
-        "c": "Pista",
-        "p": "",
-        "id": "tjxg9ke9bqz",
-        "t": "Específico",
-        "r": "",
-        "d": "SEXTA Tarde",
-        "s": "",
-        "o": "",
-        "dt": ""
-       },
-       {
-        "t": "Rodagem",
-        "r": "",
-        "dt": "19/12",
-        "d": "SÁBADO",
-        "o": "",
-        "s": "",
-        "id": "xgcuqd4nbcx",
-        "c": "Rodagem - 10 Km Leve",
-        "p": "12"
-       },
-       {
-        "r": "",
-        "id": "2amn821fbcx",
-        "t": "Descanso",
-        "o": "",
-        "s": "",
-        "d": "DOMINGO",
-        "c": "",
-        "p": "",
-        "dt": "20/12"
-       },
-       {
-        "sum": 1,
-        "km": ""
-       }
-      ],
-      "nome": "MÊS 2",
-      "cols": [
-       {
-        "l": "✔/❌",
-        "id": "s"
-       },
-       {
-        "id": "d",
-        "l": "DIA"
-       },
-       {
-        "id": "dt",
-        "l": "DATA"
-       },
-       {
-        "l": "TREINO",
-        "id": "t"
-       },
-       {
-        "id": "c",
-        "l": "CONTEÚDO"
-       },
-       {
-        "id": "p",
-        "l": "PREVISTO"
-       },
-       {
-        "l": "(6-20)",
-        "id": "r"
-       },
-       {
-        "l": "OBSERVAÇÃO",
-        "id": "o"
-       },
-       {
-        "l": "KM",
-        "id": "kmd"
-       }
-      ]
-     }
-    ],
-    "atualizado": {
-     "_seconds": 1797353080,
-     "_nanoseconds": 328000000
     },
     "pastas": [
      {
@@ -5045,6 +3165,2188 @@
          }
         ],
         "nome": "S2"
+       }
+      ]
+     }
+    ],
+    "months": [
+     {
+      "rows": [
+       {
+        "w": 1
+       },
+       {
+        "d": "SEGUNDA",
+        "p": "",
+        "t": "Descanso",
+        "s": "",
+        "c": "",
+        "id": "pjsc5cdmbcw",
+        "dt": "19/10",
+        "o": "",
+        "ext": null,
+        "r": "-",
+        "kmd": ""
+       },
+       {
+        "dt": "20/10",
+        "d": "Terça\nManhã",
+        "p": "12 - 15",
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia - FI1",
+        "ext": null,
+        "kmd": "",
+        "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica.",
+        "r": "11",
+        "id": "al8jf8bhbcw"
+       },
+       {
+        "kmd": "",
+        "o": "",
+        "ext": null,
+        "r": "14",
+        "dt": "",
+        "p": "13 - 16",
+        "d": "Terça\nTarde",
+        "id": "strz6g64bcw",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Teste Sprints\n5 x 30 M"
+       },
+       {
+        "p": "",
+        "d": "QUARTA",
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia - S1",
+        "id": "an9l6rnvbcw",
+        "o": "Fazendo com cargas altas e me sentindo bem.",
+        "dt": "21/10",
+        "r": "13",
+        "ext": null,
+        "kmd": ""
+       },
+       {
+        "ext": null,
+        "t": "Específico",
+        "s": "✗",
+        "c": "Sprint - 16 x 8 metros\n(perna dominante e não dominante)",
+        "dt": "22/10",
+        "kmd": "",
+        "d": "QUINTA",
+        "p": "",
+        "r": "-",
+        "id": "wd7nvuqubcw",
+        "o": "Chuva impossibilitou a realização"
+       },
+       {
+        "r": "11",
+        "id": "dszgronhbcw",
+        "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar",
+        "t": "Potência",
+        "s": "✓",
+        "c": "Academia  - PI1",
+        "p": "",
+        "kmd": "",
+        "d": "SEXTA\nManhã",
+        "dt": "23/10",
+        "ext": null
+       },
+       {
+        "ext": null,
+        "dt": "",
+        "p": "",
+        "kmd": "",
+        "d": "SEXTA\nTarde",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Sprint - 10 x 5 metros\n(perna dominante)",
+        "o": "Por conta da chuva, não rolou treino de pista.",
+        "r": "12",
+        "id": "s1lp2g6nbcw"
+       },
+       {
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Rodagem Leve\n10 KM apé",
+        "id": "wn1wa561bcw",
+        "d": "SÁBADO",
+        "p": "8 - 12",
+        "r": "14",
+        "dt": "24/10",
+        "ext": null,
+        "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
+        "kmd": ""
+       },
+       {
+        "kmd": "",
+        "o": "",
+        "ext": null,
+        "dt": "25/10",
+        "r": "-",
+        "d": "DOMINGO",
+        "p": "",
+        "id": "m1dsum8fbcw",
+        "t": "Descanso",
+        "s": "✓",
+        "c": "-"
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 2
+       },
+       {
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia FI2",
+        "dt": "26/10",
+        "d": "SEGUNDA",
+        "p": "14 - 17",
+        "ext": null,
+        "r": "12",
+        "kmd": "",
+        "id": "2qkfs3xubcw",
+        "o": ""
+       },
+       {
+        "o": "",
+        "r": "",
+        "dt": "27/10",
+        "p": "13 - 17",
+        "kmd": "",
+        "d": "Terça\nManhã",
+        "id": "1l38zmtibcw",
+        "ext": null,
+        "t": "Específico",
+        "s": "✗",
+        "c": "Sprint - 16 x 5 metros\n(perna dominante e não dominante)"
+       },
+       {
+        "r": "18",
+        "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
+        "dt": "",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista BMX, 4 pistas inteiras com Gate, sendo:\n\n1° - Somente 1a reta forte, o resto no embalo \n2° - Somente 1a e 2a reta forte, resto no embalo\n3° - 1a 2a e 3a forte, resto no embalo\n4° - volta completa 100%",
+        "id": "ffwz2cf2bcw",
+        "kmd": "",
+        "ext": null,
+        "d": "Terça\nTarde",
+        "p": ""
+       },
+       {
+        "ext": null,
+        "t": "Força",
+        "s": "✓",
+        "c": "Academia S2",
+        "dt": "28/10",
+        "kmd": "",
+        "d": "QUARTA",
+        "p": "12 - 16",
+        "r": "12",
+        "id": "ikarmo07bcw",
+        "o": ""
+       },
+       {
+        "t": "Potência",
+        "s": "✗",
+        "c": "Academia PI2",
+        "ext": null,
+        "id": "ft5a96ydbcw",
+        "d": "QUINTA",
+        "kmd": "",
+        "p": "12 - 16",
+        "r": "",
+        "dt": "29/10",
+        "o": ""
+       },
+       {
+        "t": "Potência",
+        "s": "✓",
+        "c": "Academia PI2",
+        "dt": "30/10",
+        "p": "10 - 12",
+        "d": "Sexta\nManhã",
+        "r": "13",
+        "ext": null,
+        "kmd": "",
+        "id": "4v4vb7iobcw",
+        "o": ""
+       },
+       {
+        "r": "",
+        "o": "Chuva",
+        "dt": "",
+        "id": "3hwfzdtcbcw",
+        "t": "Específico",
+        "s": "✗",
+        "kmd": "",
+        "c": "Pista BMX",
+        "ext": null,
+        "p": "",
+        "d": "Sexta\nTarde"
+       },
+       {
+        "p": "10 - 12",
+        "d": "SÁBADO",
+        "ext": null,
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Corrida 10 Km",
+        "id": "eq9yc9bgbcw",
+        "kmd": "",
+        "dt": "31/10",
+        "o": "",
+        "r": "12"
+       },
+       {
+        "o": "",
+        "dt": "01/11",
+        "r": "-",
+        "kmd": "",
+        "ext": null,
+        "p": "",
+        "id": "k6kcos6xbcw",
+        "d": "DOMINGO",
+        "t": "Descanso",
+        "s": "",
+        "c": "-"
+       },
+       {
+        "km": "",
+        "sum": 1
+       },
+       {
+        "w": 3
+       },
+       {
+        "p": "",
+        "dt": "02/11",
+        "d": "SEGUNDA",
+        "t": "Específico",
+        "s": "✗",
+        "c": "Sprints 15m",
+        "o": "Chuva e preguiça",
+        "ext": null,
+        "kmd": "",
+        "r": "-",
+        "id": "oan65cpobcw"
+       },
+       {
+        "d": "Terça\nManhã",
+        "p": "",
+        "t": "Potência",
+        "s": "✗",
+        "ext": null,
+        "c": "PI1",
+        "id": "93zrr44cbcw",
+        "kmd": "",
+        "dt": "03/11",
+        "o": "",
+        "r": ""
+       },
+       {
+        "kmd": "",
+        "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
+        "ext": null,
+        "dt": "",
+        "r": "14",
+        "d": "Terça\nTarde",
+        "p": "",
+        "id": "d0xjl7sebcw",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista"
+       },
+       {
+        "t": "Força",
+        "s": "✗",
+        "c": "S1",
+        "id": "j40s4gs5bcw",
+        "p": "",
+        "ext": null,
+        "d": "QUARTA",
+        "kmd": "",
+        "r": "",
+        "dt": "04/11",
+        "o": ""
+       },
+       {
+        "id": "gydt0v3vbcw",
+        "r": "",
+        "o": "e",
+        "t": "Força",
+        "s": "✗",
+        "c": "FI1",
+        "kmd": "",
+        "p": "",
+        "dt": "05/11",
+        "d": "QUINTA",
+        "ext": null
+       },
+       {
+        "t": "Recuperação",
+        "s": "✗",
+        "c": "GIRO BIKE - 15 / 20km",
+        "dt": "06/11",
+        "d": "Sexta\nManhã",
+        "p": "",
+        "ext": null,
+        "r": "",
+        "kmd": "",
+        "id": "tniqpuflbcw",
+        "o": ""
+       },
+       {
+        "ext": null,
+        "dt": "",
+        "kmd": "",
+        "p": "",
+        "d": "Sexta\nTarde",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista",
+        "o": "",
+        "r": "",
+        "id": "efky4x2abcw"
+       },
+       {
+        "dt": "07/11",
+        "p": "",
+        "d": "SÁBADO",
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Rodagem apé 5km",
+        "ext": null,
+        "kmd": "",
+        "o": "",
+        "r": "",
+        "id": "1re7x0blbcw"
+       },
+       {
+        "t": "Descanso",
+        "s": "✗",
+        "c": "",
+        "d": "DOMINGO",
+        "id": "ei7ggvxmbcw",
+        "ext": null,
+        "p": "",
+        "kmd": "",
+        "r": "",
+        "dt": "08/11",
+        "o": ""
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 4
+       },
+       {
+        "o": "",
+        "id": "hdsi67p2bcw",
+        "r": "",
+        "p": "",
+        "d": "SEGUNDA",
+        "dt": "09/11",
+        "kmd": "",
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "ext": null
+       },
+       {
+        "o": "",
+        "id": "d3d7ptasbcw",
+        "kmd": "",
+        "ext": null,
+        "r": "",
+        "d": "Terça\nManhã",
+        "p": "",
+        "dt": "10/11",
+        "t": "",
+        "s": "✗",
+        "c": ""
+       },
+       {
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "id": "pp5h5g67bcw",
+        "d": "Terça\nTarde",
+        "p": "",
+        "r": "",
+        "dt": "",
+        "ext": null,
+        "kmd": "",
+        "o": ""
+       },
+       {
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "id": "vhmixbunbcw",
+        "d": "QUARTA",
+        "p": "",
+        "r": "",
+        "dt": "11/11",
+        "ext": null,
+        "o": "",
+        "kmd": ""
+       },
+       {
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "id": "0dcn2hkmbcw",
+        "p": "",
+        "d": "QUINTA",
+        "r": "",
+        "dt": "12/11",
+        "ext": null,
+        "o": "",
+        "kmd": ""
+       },
+       {
+        "t": "",
+        "s": "✗",
+        "ext": null,
+        "c": "",
+        "dt": "13/11",
+        "kmd": "",
+        "p": "",
+        "d": "Sexta\nManhã",
+        "r": "",
+        "o": "",
+        "id": "r1yn80ebbcw"
+       },
+       {
+        "o": "",
+        "dt": "",
+        "r": "",
+        "kmd": "",
+        "ext": null,
+        "p": "",
+        "d": "Sexta\nTarde",
+        "id": "h06rov8zbcw",
+        "t": "",
+        "s": "✗",
+        "c": ""
+       },
+       {
+        "o": "",
+        "id": "07g44508bcw",
+        "r": "",
+        "p": "",
+        "d": "SÁBADO",
+        "kmd": "",
+        "dt": "14/11",
+        "ext": null,
+        "t": "",
+        "s": "✗",
+        "c": ""
+       },
+       {
+        "dt": "15/11",
+        "p": "",
+        "d": "DOMINGO",
+        "t": "Prova",
+        "s": "✗",
+        "c": "",
+        "ext": null,
+        "kmd": "",
+        "o": "",
+        "r": "",
+        "id": "cwbxuixobcw"
+       },
+       {
+        "km": "",
+        "sum": 1
+       }
+      ],
+      "nome": "MÊS 1",
+      "cols": [
+       {
+        "id": "s",
+        "l": "✔/❌"
+       },
+       {
+        "id": "d",
+        "l": "DIA"
+       },
+       {
+        "l": "DATA",
+        "id": "dt"
+       },
+       {
+        "id": "t",
+        "l": "TREINO"
+       },
+       {
+        "id": "c",
+        "l": "CONTEÚDO"
+       },
+       {
+        "l": "PREVISTO",
+        "id": "p"
+       },
+       {
+        "l": "(6-20)",
+        "id": "r"
+       },
+       {
+        "l": "OBSERVAÇÃO",
+        "id": "o"
+       },
+       {
+        "id": "kmd",
+        "l": "KM"
+       }
+      ]
+     },
+     {
+      "rows": [
+       {
+        "w": 1
+       },
+       {
+        "t": "Descanso",
+        "s": "✓",
+        "c": "",
+        "dt": "23/11",
+        "d": "SEGUNDA",
+        "p": "",
+        "r": "",
+        "ext": null,
+        "kmd": "",
+        "id": "hj4nuk1qbcw",
+        "o": ""
+       },
+       {
+        "d": "TERÇA",
+        "p": "",
+        "ext": null,
+        "t": "Específico",
+        "s": "✓",
+        "kmd": "",
+        "c": "PISTA BMX",
+        "id": "hfw003tjbcw",
+        "dt": "24/11",
+        "o": "",
+        "r": 13
+       },
+       {
+        "id": "28e6cozxbcw",
+        "r": "",
+        "o": "",
+        "t": "Potência",
+        "s": "✗",
+        "c": "PI1",
+        "kmd": "",
+        "d": "QUARTA",
+        "p": "14",
+        "ext": null,
+        "dt": "25/11"
+       },
+       {
+        "dt": "26/11",
+        "p": "15",
+        "d": "QUINTA",
+        "t": "Força",
+        "s": "✗",
+        "c": "",
+        "ext": null,
+        "o": "",
+        "kmd": "",
+        "r": "",
+        "id": "42t6r1fcbcw"
+       },
+       {
+        "ext": null,
+        "t": "Força",
+        "s": "✗",
+        "kmd": "",
+        "dt": "27/11",
+        "c": "SUPERIOR",
+        "p": "10",
+        "d": "SEXTA",
+        "r": "",
+        "id": "d5j9r4e8bcw",
+        "o": ""
+       },
+       {
+        "dt": "28/11",
+        "d": "SÁBADO",
+        "p": "13",
+        "t": "Rodagem",
+        "s": "✗",
+        "c": "Rodagem - Corrida 10KM",
+        "ext": null,
+        "kmd": "",
+        "o": "",
+        "r": "",
+        "id": "84t9c453bcw"
+       },
+       {
+        "o": "",
+        "id": "hu3c3mhbbcw",
+        "r": "",
+        "p": "",
+        "d": "DOMINGO",
+        "kmd": "",
+        "dt": "29/11",
+        "t": "Descanso",
+        "s": "✓",
+        "c": "",
+        "ext": null
+       },
+       {
+        "sum": 1,
+        "km": ""
+       },
+       {
+        "w": 2
+       },
+       {
+        "r": "",
+        "kmd": "",
+        "ext": null,
+        "o": "",
+        "dt": "30/11",
+        "id": "my9gvu8qbcw",
+        "t": "",
+        "s": "✗",
+        "c": "",
+        "p": "",
+        "d": "SEGUNDA"
+       },
+       {
+        "r": "14",
+        "dt": "01/12",
+        "o": "",
+        "id": "gq3tafyjbcw",
+        "kmd": "",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista",
+        "ext": null,
+        "d": "TERÇA",
+        "p": ""
+       },
+       {
+        "p": "",
+        "d": "QUARTA",
+        "t": "Força",
+        "s": "✗",
+        "id": "w9jgiqepbcw",
+        "c": "INF",
+        "dt": "02/12",
+        "o": "",
+        "ext": null,
+        "r": "",
+        "kmd": ""
+       },
+       {
+        "d": "QUINTA",
+        "p": "",
+        "ext": null,
+        "t": "Força",
+        "s": "✗",
+        "c": "FI1",
+        "kmd": "",
+        "id": "azbsscfcbcw",
+        "dt": "03/12",
+        "o": "",
+        "r": ""
+       },
+       {
+        "o": "",
+        "id": "ylpc6ls5bcw",
+        "r": 13,
+        "p": "",
+        "d": "SEXTA Manhã",
+        "dt": "04/12",
+        "kmd": "",
+        "t": "Força",
+        "s": "✓",
+        "c": "FI1",
+        "ext": null
+       },
+       {
+        "o": "",
+        "id": "512olna43lo",
+        "kmd": "",
+        "r": "12",
+        "ext": null,
+        "p": "",
+        "d": "SEXTA Tarde",
+        "dt": "04/12",
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista"
+       },
+       {
+        "o": " ",
+        "id": "j90dnoarbcw",
+        "r": "",
+        "kmd": "",
+        "ext": null,
+        "p": "",
+        "d": "SÁBADO",
+        "dt": "05/12",
+        "t": "Rodagem",
+        "s": "",
+        "c": "Bicicleta."
+       },
+       {
+        "id": "um6v05t2bcw",
+        "r": "",
+        "o": "",
+        "t": "Rodagem",
+        "c": "Rodagem Livre Corrida.",
+        "s": "",
+        "p": "",
+        "d": "DOMINGO",
+        "dt": "06/12"
+       },
+       {
+        "km": "",
+        "sum": 1
+       },
+       {
+        "w": 3
+       },
+       {
+        "d": "SEGUNDA Manhã\n",
+        "p": "",
+        "t": "Res. de Força",
+        "s": "✗",
+        "c": "S1",
+        "id": "g7ujvbnabcw",
+        "dt": "07/12",
+        "o": "Doente",
+        "ext": null,
+        "kmd": "",
+        "r": ""
+       },
+       {
+        "kmd": "4.89",
+        "o": "",
+        "ext": [
+         {
+          "nome": "Print",
+          "src": "print",
+          "id": "p1796681107495",
+          "fc": null,
+          "km": 4.89,
+          "tiros": null,
+          "kcal": null,
+          "tipo": "Run",
+          "alt": null,
+          "min": 0
+         }
+        ],
+        "dt": "",
+        "r": 12,
+        "p": "10",
+        "d": "Segunda Tarde",
+        "id": "3t62do86qgk",
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "Corrida 3 km leve"
+       },
+       {
+        "id": "3o0gtrxsbcw",
+        "o": "",
+        "r": "",
+        "d": "TERÇA Manhã",
+        "p": "",
+        "kmd": "",
+        "dt": "08/12",
+        "t": "Potência",
+        "s": "✓",
+        "c": "PI1",
+        "ext": null
+       },
+       {
+        "o": "",
+        "id": "hkch8j24xch",
+        "r": "",
+        "p": "",
+        "d": "TERÇA Tarde",
+        "kmd": "",
+        "dt": "\n",
+        "t": "Específico",
+        "s": "✗",
+        "c": "Pista",
+        "ext": null
+       },
+       {
+        "d": "QUARTA",
+        "p": "",
+        "t": "Força",
+        "s": "✓",
+        "c": "FI2",
+        "ext": null,
+        "id": "j64lhg8abcw",
+        "kmd": "",
+        "dt": "09/12",
+        "o": "",
+        "r": 13
+       },
+       {
+        "id": "lik4o9dpbcw",
+        "r": "",
+        "o": "",
+        "t": "Rodagem",
+        "s": "✗",
+        "c": "Bicicleta",
+        "d": "QUINTA",
+        "p": "",
+        "kmd": "",
+        "dt": "10/12",
+        "ext": null
+       },
+       {
+        "o": "",
+        "id": "7tn61iw1bcw",
+        "r": 14,
+        "d": "SEXTA Manhã",
+        "p": "",
+        "kmd": "",
+        "dt": "11/12",
+        "t": "Potência",
+        "s": "✓",
+        "ext": null,
+        "c": "PI2"
+       },
+       {
+        "ext": null,
+        "dt": "12/12",
+        "kmd": "",
+        "d": "SÁBADO",
+        "p": "",
+        "t": "Descanso",
+        "s": "",
+        "c": "-",
+        "o": "",
+        "r": "",
+        "id": "88cxmqzrbcw"
+       },
+       {
+        "o": "",
+        "dt": "13/12",
+        "r": "12",
+        "kmd": "5",
+        "ext": null,
+        "p": "",
+        "id": "rvas7yhmbcw",
+        "d": "DOMINGO",
+        "t": "Prova",
+        "s": "✓",
+        "c": "5 KM "
+       },
+       {
+        "km": "",
+        "sum": 1
+       },
+       {
+        "w": 4
+       },
+       {
+        "dt": "14/12",
+        "p": "",
+        "d": "SEGUNDA",
+        "t": "Recuperação",
+        "s": "✓",
+        "c": "40 Min - Bike",
+        "ext": null,
+        "kmd": "",
+        "o": "",
+        "r": "10",
+        "id": "oopo5q36bcw"
+       },
+       {
+        "t": "Específico",
+        "s": "✓",
+        "c": "Pista",
+        "id": "n80mgbcqbcw",
+        "p": "",
+        "d": "TERÇA Tarde",
+        "r": "",
+        "dt": "15/12",
+        "ext": null,
+        "o": "",
+        "kmd": ""
+       },
+       {
+        "kmd": "",
+        "o": "",
+        "ext": null,
+        "dt": "",
+        "r": "11",
+        "d": "TERÇA Noite",
+        "p": "12",
+        "id": "l0oc6z9pe36",
+        "t": "Rodagem",
+        "s": "✓",
+        "c": "5km - Leve"
+       },
+       {
+        "r": 14,
+        "id": "ndzl2zgpbcw",
+        "o": "",
+        "kmd": "",
+        "ext": null,
+        "t": "Força",
+        "s": "✓",
+        "c": "S1",
+        "p": "10",
+        "d": "QUARTA",
+        "dt": "16/12"
+       },
+       {
+        "id": "infraqd8bcw",
+        "r": "",
+        "o": "",
+        "t": "Força",
+        "c": "FI1",
+        "s": "",
+        "d": "QUINTA",
+        "p": "14",
+        "dt": "17/12"
+       },
+       {
+        "id": "8xvhuds9bcw",
+        "r": "",
+        "o": "",
+        "t": "Potência",
+        "c": "PI1",
+        "s": "",
+        "d": "SEXTA Manhã",
+        "p": "14",
+        "dt": "18/12"
+       },
+       {
+        "p": "",
+        "dt": "",
+        "d": "SEXTA Tarde",
+        "t": "Específico",
+        "c": "Pista",
+        "s": "",
+        "o": "",
+        "r": "",
+        "id": "tjxg9ke9bqz"
+       },
+       {
+        "o": "",
+        "r": "",
+        "dt": "19/12",
+        "p": "12",
+        "d": "SÁBADO",
+        "id": "xgcuqd4nbcx",
+        "t": "Rodagem",
+        "c": "Rodagem - 10 Km Leve",
+        "s": ""
+       },
+       {
+        "r": "",
+        "o": "",
+        "dt": "20/12",
+        "id": "2amn821fbcx",
+        "t": "Descanso",
+        "c": "",
+        "s": "",
+        "p": "",
+        "d": "DOMINGO"
+       },
+       {
+        "km": "",
+        "sum": 1
+       }
+      ],
+      "nome": "MÊS 2",
+      "cols": [
+       {
+        "id": "s",
+        "l": "✔/❌"
+       },
+       {
+        "l": "DIA",
+        "id": "d"
+       },
+       {
+        "l": "DATA",
+        "id": "dt"
+       },
+       {
+        "id": "t",
+        "l": "TREINO"
+       },
+       {
+        "l": "CONTEÚDO",
+        "id": "c"
+       },
+       {
+        "id": "p",
+        "l": "PREVISTO"
+       },
+       {
+        "l": "(6-20)",
+        "id": "r"
+       },
+       {
+        "id": "o",
+        "l": "OBSERVAÇÃO"
+       },
+       {
+        "id": "kmd",
+        "l": "KM"
+       }
+      ]
+     }
+    ],
+    "atualizado": {
+     "_seconds": 1797463113,
+     "_nanoseconds": 53000000
+    },
+    "fb": {
+     "_perfil": {
+      "foto": "data:image/jpeg;base64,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",
+      "nasc": "2005-03-11",
+      "tel": "19988659584",
+      "cidade": "Americana",
+      "altura": "177",
+      "peso": "74",
+      "objetivo": "Performance BMX",
+      "emerg": "19 98721-4674",
+      "atualizado": "2026-11-24T22:34:53.365Z"
+     },
+     "3hwfzdtcbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "Chuva",
+      "kmd": ""
+     },
+     "an9l6rnvbcw": {
+      "s": "✓",
+      "r": "13",
+      "o": "Fazendo com cargas altas e me sentindo bem.",
+      "kmd": ""
+     },
+     "pjsc5cdmbcw": {
+      "s": "",
+      "r": "-",
+      "o": "",
+      "kmd": ""
+     },
+     "wd7nvuqubcw": {
+      "s": "✗",
+      "r": "-",
+      "o": "Chuva impossibilitou a realização",
+      "kmd": ""
+     },
+     "ffwz2cf2bcw": {
+      "s": "✓",
+      "r": "18",
+      "o": "Ótimo treino, me senti leve na pista e consegui fazer largadas boas, elogiado pelo treinador justamente na parte que estamos treinando, que é a potência e explosão da pedalada para entrar no grio rápido, feedback muito positivo",
+      "kmd": ""
+     },
+     "k6kcos6xbcw": {
+      "s": "",
+      "r": "-",
+      "o": "",
+      "kmd": ""
+     },
+     "wn1wa561bcw": {
+      "s": "✓",
+      "r": "14",
+      "o": "Por conta do calor e horário que fomos estava bem calor e acabou exigindo mais, porém um bom treino, confortável",
+      "kmd": ""
+     },
+     "strz6g64bcw": {
+      "s": "✓",
+      "r": "14",
+      "o": "",
+      "kmd": ""
+     },
+     "93zrr44cbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "4v4vb7iobcw": {
+      "s": "✓",
+      "r": "13",
+      "o": "",
+      "kmd": ""
+     },
+     "d0xjl7sebcw": {
+      "s": "✓",
+      "r": "14",
+      "o": "Treino técnico de retas separadas com saltos e passagens específicas.",
+      "kmd": ""
+     },
+     "ft5a96ydbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "2qkfs3xubcw": {
+      "s": "✓",
+      "r": "12",
+      "o": "",
+      "kmd": ""
+     },
+     "m1dsum8fbcw": {
+      "s": "✓",
+      "r": "-",
+      "o": "",
+      "kmd": ""
+     },
+     "oan65cpobcw": {
+      "s": "✗",
+      "r": "-",
+      "o": "Chuva e preguiça",
+      "kmd": ""
+     },
+     "s1lp2g6nbcw": {
+      "s": "✓",
+      "r": "12",
+      "o": "Por conta da chuva, não rolou treino de pista.",
+      "kmd": ""
+     },
+     "al8jf8bhbcw": {
+      "s": "✓",
+      "r": "11",
+      "o": "Me senti bem e com uma percepção legal do esforço, fiz com cargas altas e me senti confortável na realização da explosão concêntrica.",
+      "kmd": ""
+     },
+     "ikarmo07bcw": {
+      "s": "✓",
+      "r": "12",
+      "o": "",
+      "kmd": ""
+     },
+     "dszgronhbcw": {
+      "s": "✓",
+      "r": "11",
+      "o": "Novos exercícios, carga bem baixa para criar memória motora de como realizar",
+      "kmd": ""
+     },
+     "1l38zmtibcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "eq9yc9bgbcw": {
+      "s": "✓",
+      "r": "12",
+      "o": "",
+      "kmd": ""
+     },
+     "hj4nuk1qbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "hfw003tjbcw": {
+      "s": "✓",
+      "r": 13,
+      "o": "",
+      "kmd": ""
+     },
+     "d3d7ptasbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "hdsi67p2bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "pp5h5g67bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "vhmixbunbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "0dcn2hkmbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "r1yn80ebbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "h06rov8zbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "07g44508bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "cwbxuixobcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "1re7x0blbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "ei7ggvxmbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "efky4x2abcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "gydt0v3vbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "e",
+      "kmd": ""
+     },
+     "tniqpuflbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "j40s4gs5bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "28e6cozxbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "42t6r1fcbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "d5j9r4e8bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "hu3c3mhbbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "84t9c453bcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "my9gvu8qbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "w9jgiqepbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "j90dnoarbcw": {
+      "s": "",
+      "r": "",
+      "o": " ",
+      "kmd": ""
+     },
+     "azbsscfcbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "gq3tafyjbcw": {
+      "s": "✓",
+      "r": "14",
+      "o": "",
+      "kmd": ""
+     },
+     "ylpc6ls5bcw": {
+      "s": "✓",
+      "r": 13,
+      "o": "",
+      "kmd": ""
+     },
+     "512olna43lo": {
+      "s": "✓",
+      "r": "12",
+      "o": "",
+      "kmd": ""
+     },
+     "g7ujvbnabcw": {
+      "s": "✗",
+      "r": "",
+      "o": "Doente",
+      "kmd": ""
+     },
+     "3t62do86qgk": {
+      "s": "✓",
+      "r": 12,
+      "o": "",
+      "kmd": "4.89",
+      "ext": [
+       {
+        "id": "p1796681107495",
+        "src": "print",
+        "tipo": "Run",
+        "nome": "Print",
+        "km": 4.89,
+        "min": 0,
+        "fc": null,
+        "kcal": null,
+        "alt": null,
+        "tiros": null
+       }
+      ]
+     },
+     "j64lhg8abcw": {
+      "s": "✓",
+      "r": 13,
+      "o": "",
+      "kmd": ""
+     },
+     "_push": {
+      "horas": [
+       12,
+       18,
+       22
+      ],
+      "tz": "America/Sao_Paulo",
+      "em": 1795559296535,
+      "tokens": []
+     },
+     "7tn61iw1bcw": {
+      "s": "✓",
+      "r": 14,
+      "o": "",
+      "kmd": ""
+     },
+     "n80mgbcqbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "lik4o9dpbcw": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "hkch8j24xch": {
+      "s": "✗",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "3o0gtrxsbcw": {
+      "s": "✓",
+      "r": "",
+      "o": "",
+      "kmd": ""
+     },
+     "rvas7yhmbcw": {
+      "s": "✓",
+      "r": "12",
+      "o": "",
+      "kmd": "5"
+     },
+     "oopo5q36bcw": {
+      "s": "✓",
+      "r": "10",
+      "o": "",
+      "kmd": ""
+     },
+     "ndzl2zgpbcw": {
+      "s": "✓",
+      "r": 14,
+      "o": "",
+      "kmd": ""
+     },
+     "l0oc6z9pe36": {
+      "s": "✓",
+      "r": "11",
+      "o": "",
+      "kmd": ""
+     },
+     "infraqd8bcw": {
+      "s": "✓",
+      "r": 14,
+      "o": "",
+      "kmd": ""
+     }
+    },
+    "hist": {
+     "Abdominal_canivete__remador_": [
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      }
+     ],
+     "Levantamento_terra_com_barra_hexagonal": [
+      {
+       "b": "50"
+      },
+      {
+       "b": "50"
+      },
+      {
+       "b": "50"
+      },
+      {
+       "b": "50"
+      }
+     ],
+     "Extensa_o_de_quadril_com_ela_stico": [
+      {
+       "b": "12"
+      },
+      {
+       "b": "12"
+      },
+      {
+       "b": "12"
+      }
+     ],
+     "Elevac_a_o_pe_lvica_com_barra": [
+      {
+       "b": "30"
+      },
+      {
+       "b": "30"
+      },
+      {
+       "b": "30"
+      }
+     ],
+     "Agachamento_bu_lgaro_com_halteres": [
+      {
+       "b": "16"
+      },
+      {
+       "b": "16"
+      },
+      {
+       "b": "16"
+      }
+     ],
+     "Subida_no_banco_com_halter": [
+      {
+       "b": "12"
+      },
+      {
+       "b": "12"
+      },
+      {
+       "b": "12"
+      },
+      {
+       "b": "12"
+      }
+     ],
+     "Salto_na_caixa_saindo_sentado_com_halter": [
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      }
+     ],
+     "Arranco__snatch_": [
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      },
+      {
+       "b": "30"
+      },
+      {
+       "b": "30"
+      }
+     ],
+     "Remada_curvada_com_pegada_supinada": [
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      }
+     ],
+     "Pallof_press__antirrotac_a_o_": [
+      {
+       "b": "3"
+      },
+      {
+       "b": "3"
+      },
+      {
+       "b": "3"
+      },
+      {
+       "b": "3"
+      }
+     ],
+     "Supino_reto_com_pegada_aberta": [
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      },
+      {
+       "b": "20"
+      }
+     ],
+     "Remada_unilateral_com_halter": [
+      {
+       "b": "10"
+      },
+      {
+       "b": "10"
+      },
+      {
+       "b": "10"
+      },
+      {
+       "b": "10"
+      }
+     ],
+     "Flexa_o_de_brac_os": [
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      },
+      {
+       "b": "0"
+      }
+     ],
+     "Leg_press": [
+      {
+       "b": "80"
+      },
+      {
+       "b": "80"
+      },
+      {
+       "b": "80"
+      },
+      {
+       "b": "80"
+      }
+     ],
+     "Agachamento": [
+      {
+       "b": "40"
+      },
+      {
+       "b": "60"
+      },
+      {
+       "b": "60"
+      },
+      {
+       "b": "60"
+      }
+     ],
+     "Bicicleta_ergome_trica": [
+      {
+       "b": "0"
+      }
+     ]
+    },
+    "sessions": [
+     {
+      "ficha": "FI1",
+      "data": "2026-12-04T09:30:33.438Z",
+      "min": 47,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Abdominal canivete (remador)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Levantamento terra com barra hexagonal",
+        "sets": [
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Agachamento",
+        "sets": [
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         },
+         {
+          "a": "6",
+          "b": "50"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Leg press",
+        "sets": [
+         {
+          "a": "8",
+          "b": "70"
+         },
+         {
+          "a": "8",
+          "b": "70"
+         },
+         {
+          "a": "8",
+          "b": "70"
+         },
+         {
+          "a": "8",
+          "b": "70"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bicicleta ergométrica",
+        "sets": [
+         {
+          "a": "5:00",
+          "b": ""
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "FI2",
+      "data": "2026-12-09T09:27:17.807Z",
+      "min": 25,
+      "rpe": 13,
+      "ex": [
+       {
+        "n": "Abdominal canivete (remador)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Agachamento búlgaro com halteres",
+        "sets": [
+         {
+          "a": "12",
+          "b": "16"
+         },
+         {
+          "a": "12",
+          "b": "16"
+         },
+         {
+          "a": "12",
+          "b": "16"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Elevação pélvica com barra",
+        "sets": [
+         {
+          "a": "10",
+          "b": "30"
+         },
+         {
+          "a": "10",
+          "b": "30"
+         },
+         {
+          "a": "10",
+          "b": "30"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Extensão de quadril com elástico",
+        "sets": [
+         {
+          "a": "12",
+          "b": "12"
+         },
+         {
+          "a": "12",
+          "b": "12"
+         },
+         {
+          "a": "12",
+          "b": "12"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bicicleta ergométrica",
+        "sets": [
+         {
+          "a": "6:00",
+          "b": ""
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "PI2",
+      "data": "2026-12-11T19:11:55.348Z",
+      "min": 56,
+      "rpe": 14,
+      "ex": [
+       {
+        "n": "Abdominal canivete (remador)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Arranco (snatch)",
+        "sets": [
+         {
+          "a": "5",
+          "b": "20"
+         },
+         {
+          "a": "5",
+          "b": "20"
+         },
+         {
+          "a": "4",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Salto na caixa saindo sentado com halter",
+        "sets": [
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Subida no banco com halter",
+        "sets": [
+         {
+          "a": "10",
+          "b": "12"
+         },
+         {
+          "a": "10",
+          "b": "12"
+         },
+         {
+          "a": "10",
+          "b": "12"
+         },
+         {
+          "a": "10",
+          "b": "12"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bicicleta ergométrica",
+        "sets": [
+         {
+          "a": "20:00",
+          "b": ""
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "S1",
+      "data": "2026-12-16T19:16:37.918Z",
+      "min": 47,
+      "rpe": 14,
+      "ex": [
+       {
+        "n": "Remada curvada com pegada supinada",
+        "sets": [
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Supino reto com pegada aberta",
+        "sets": [
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         },
+         {
+          "a": "8",
+          "b": "20"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Remada unilateral com halter",
+        "sets": [
+         {
+          "a": "16",
+          "b": "10"
+         },
+         {
+          "a": "16",
+          "b": "10"
+         },
+         {
+          "a": "16",
+          "b": "10"
+         },
+         {
+          "a": "16",
+          "b": "10"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Flexão de braços",
+        "sets": [
+         {
+          "a": "8",
+          "b": "0"
+         },
+         {
+          "a": "8",
+          "b": "0"
+         },
+         {
+          "a": "8",
+          "b": "0"
+         },
+         {
+          "a": "8",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Pallof press (antirrotação)",
+        "sets": [
+         {
+          "a": "16",
+          "b": "3"
+         },
+         {
+          "a": "16",
+          "b": "3"
+         },
+         {
+          "a": "16",
+          "b": "3"
+         },
+         {
+          "a": "16",
+          "b": "3"
+         }
+        ],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "FI1",
+      "data": "2026-12-17T09:32:02.194Z",
+      "min": 48,
+      "rpe": 14,
+      "ex": [
+       {
+        "n": "Abdominal canivete (remador)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Levantamento terra com barra hexagonal",
+        "sets": [
+         {
+          "a": "5",
+          "b": "50"
+         },
+         {
+          "a": "5",
+          "b": "50"
+         },
+         {
+          "a": "5",
+          "b": "50"
+         },
+         {
+          "a": "5",
+          "b": "50"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Agachamento",
+        "sets": [
+         {
+          "a": "5",
+          "b": "40"
+         },
+         {
+          "a": "5",
+          "b": "60"
+         },
+         {
+          "a": "5",
+          "b": "60"
+         },
+         {
+          "a": "5",
+          "b": "60"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Leg press",
+        "sets": [
+         {
+          "a": "5",
+          "b": "80"
+         },
+         {
+          "a": "5",
+          "b": "80"
+         },
+         {
+          "a": "5",
+          "b": "80"
+         },
+         {
+          "a": "5",
+          "b": "80"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bicicleta ergométrica",
+        "sets": [
+         {
+          "a": "8:00",
+          "b": "0"
+         }
+        ],
+        "com": ""
        }
       ]
      }
@@ -18319,23 +18621,6 @@
       ]
      }
     ],
-    "push": {
-     "tokens": [
-      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1794590319505,
-     "enviados": {
-      "2026-12-15": [
-       18
-      ]
-     }
-    },
     "fb": {
      "gdqyg4egf1q": {
       "s": "✗",
@@ -20817,6 +21102,23 @@
        }
       ]
      }
+    },
+    "push": {
+     "tokens": [
+      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1794590319505,
+     "enviados": {
+      "2026-12-16": [
+       22
+      ]
+     }
     }
    },
    "sub": {}
@@ -20940,7 +21242,9 @@
       "hkch8j24xch": "✗||",
       "3o0gtrxsbcw": "✓||",
       "rvas7yhmbcw": "✓|12|5",
-      "oopo5q36bcw": "✓|10|"
+      "oopo5q36bcw": "✓|10|",
+      "ndzl2zgpbcw": "✓|14|",
+      "l0oc6z9pe36": "✓|11|"
      },
      "sosjXORp3QIuJsWhfRjv": {
       "gdqyg4egf1q": "✗|-|",
@@ -21310,7 +21614,7 @@
       "prkc9sz09k2": "✓||5.05"
      }
     },
-    "em": "2026-12-16T11:41:19.335Z"
+    "em": "2026-12-17T08:19:47.676Z"
    },
    "sub": {}
   }
@@ -21331,8 +21635,8 @@
       "eFjACMJ2TspTDER3u5e7b0:APA91bHBDYnurRuPuosM1tbINgVewVdqRxwxZM1NhPo5T3bofbC6JAJvng9kWiyi8xMKk980XsmJSpQcLO7h-pGEgEyn2tv7oA4TV4Wjs7hO_Qq5oxRKlfQ"
      ],
      "enviados": {
-      "2026-12-13": [
-       12
+      "2026-12-16": [
+       22
       ]
      }
     }
