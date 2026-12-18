@@ -2415,7 +2415,9 @@
      "tz": "America/Sao_Paulo",
      "em": 1795305082503,
      "enviados": {
-      "2026-12-16": [
+      "2026-12-17": [
+       12,
+       18,
        22
       ]
      }
@@ -21115,7 +21117,9 @@
      "tz": "America/Sao_Paulo",
      "em": 1794590319505,
      "enviados": {
-      "2026-12-16": [
+      "2026-12-17": [
+       12,
+       18,
        22
       ]
      }
@@ -21244,7 +21248,8 @@
       "rvas7yhmbcw": "✓|12|5",
       "oopo5q36bcw": "✓|10|",
       "ndzl2zgpbcw": "✓|14|",
-      "l0oc6z9pe36": "✓|11|"
+      "l0oc6z9pe36": "✓|11|",
+      "infraqd8bcw": "✓|14|"
      },
      "sosjXORp3QIuJsWhfRjv": {
       "gdqyg4egf1q": "✗|-|",
@@ -21614,7 +21619,7 @@
       "prkc9sz09k2": "✓||5.05"
      }
     },
-    "em": "2026-12-17T08:19:47.676Z"
+    "em": "2026-12-18T09:26:29.884Z"
    },
    "sub": {}
   }
@@ -21635,7 +21640,8 @@
       "eFjACMJ2TspTDER3u5e7b0:APA91bHBDYnurRuPuosM1tbINgVewVdqRxwxZM1NhPo5T3bofbC6JAJvng9kWiyi8xMKk980XsmJSpQcLO7h-pGEgEyn2tv7oA4TV4Wjs7hO_Qq5oxRKlfQ"
      ],
      "enviados": {
-      "2026-12-16": [
+      "2026-12-17": [
+       12,
        22
       ]
      }
