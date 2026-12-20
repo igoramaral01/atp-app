@@ -2407,6 +2407,26 @@
       "r": 8,
       "o": "",
       "kmd": ""
+     },
+     "h30qpqchu6j": {
+      "s": "✓",
+      "r": 17,
+      "o": "demorou para iniciar, mas mesmo percurso de 5km",
+      "kmd": "4.7",
+      "ext": [
+       {
+        "id": "p1797685785647",
+        "src": "print",
+        "tipo": "Run",
+        "nome": "Print",
+        "km": 4.7,
+        "min": 0,
+        "fc": null,
+        "kcal": null,
+        "alt": null,
+        "tiros": null
+       }
+      ]
      }
     },
     "push": {
@@ -2421,9 +2441,10 @@
      "tz": "America/Sao_Paulo",
      "em": 1795305082503,
      "enviados": {
-      "2026-12-18": [
+      "2026-12-19": [
        12,
-       18
+       18,
+       22
       ]
      }
     }
@@ -4654,7 +4675,7 @@
      },
      "xgcuqd4nbcx": {
       "s": "✓",
-      "r": 13,
+      "r": 14,
       "o": "",
       "kmd": ""
      }
@@ -4892,6 +4913,20 @@
       },
       {
        "b": "0"
+      }
+     ],
+     "Descida_controlada_unilateral_com_anilha_no_caixote": [
+      {
+       "b": "15"
+      },
+      {
+       "b": "15"
+      },
+      {
+       "b": "15"
+      },
+      {
+       "b": "15"
       }
      ]
     },
@@ -5474,6 +5509,112 @@
        {
         "n": "Bicicleta ergométrica",
         "sets": [],
+        "com": ""
+       }
+      ]
+     },
+     {
+      "ficha": "PI1",
+      "data": "2026-12-19T12:12:48.272Z",
+      "min": 30,
+      "rpe": 14,
+      "ex": [
+       {
+        "n": "Abdominal canivete (remador)",
+        "sets": [
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         },
+         {
+          "a": "12",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Salto em profundidade para caixa alta",
+        "sets": [
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         },
+         {
+          "a": "5",
+          "b": "0"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Clean (arremesso ao peito)",
+        "sets": [
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         },
+         {
+          "a": "5",
+          "b": "30"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Descida controlada unilateral com anilha no caixote",
+        "sets": [
+         {
+          "a": "6",
+          "b": "15"
+         },
+         {
+          "a": "6",
+          "b": "15"
+         },
+         {
+          "a": "6",
+          "b": "15"
+         },
+         {
+          "a": "6",
+          "b": "15"
+         }
+        ],
+        "com": ""
+       },
+       {
+        "n": "Bicicleta ergométrica",
+        "sets": [
+         {
+          "a": "6:00",
+          "b": "0"
+         }
+        ],
         "com": ""
        }
       ]
@@ -21297,9 +21438,10 @@
      "tz": "America/Sao_Paulo",
      "em": 1794590319505,
      "enviados": {
-      "2026-12-18": [
+      "2026-12-19": [
        12,
-       18
+       18,
+       22
       ]
      }
     }
@@ -21367,7 +21509,8 @@
       "dotye2pru6j": "✓|13|3",
       "c31voybzu6j": "✓|8|",
       "zaaxq4rpu6j": "✓|13|3",
-      "syfxwtqnu6j": "✓|8|"
+      "syfxwtqnu6j": "✓|8|",
+      "h30qpqchu6j": "✓|17|4.7"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -21430,7 +21573,9 @@
       "ndzl2zgpbcw": "✓|14|",
       "l0oc6z9pe36": "✓|11|",
       "infraqd8bcw": "✓|14|",
-      "8xvhuds9bcw": "✗||"
+      "8xvhuds9bcw": "✗||",
+      "tjxg9ke9bqz": "✓||",
+      "xgcuqd4nbcx": "✓|14|"
      },
      "sosjXORp3QIuJsWhfRjv": {
       "gdqyg4egf1q": "✗|-|",
@@ -21803,7 +21948,7 @@
       "tkqppcgbwka": "✓||"
      }
     },
-    "em": "2026-12-19T10:40:51.310Z"
+    "em": "2026-12-20T07:57:24.921Z"
    },
    "sub": {}
   }
@@ -21824,8 +21969,9 @@
       "eFjACMJ2TspTDER3u5e7b0:APA91bHBDYnurRuPuosM1tbINgVewVdqRxwxZM1NhPo5T3bofbC6JAJvng9kWiyi8xMKk980XsmJSpQcLO7h-pGEgEyn2tv7oA4TV4Wjs7hO_Qq5oxRKlfQ"
      ],
      "enviados": {
-      "2026-12-18": [
-       12
+      "2026-12-19": [
+       12,
+       22
       ]
      }
     }
