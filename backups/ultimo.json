@@ -2918,7 +2918,7 @@
      "tz": "America/Sao_Paulo",
      "em": 1795305082503,
      "enviados": {
-      "2026-12-23": [
+      "2026-12-24": [
        12,
        18,
        22
@@ -20056,25 +20056,6 @@
       ]
      }
     ],
-    "push": {
-     "tokens": [
-      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1794590319505,
-     "enviados": {
-      "2026-12-23": [
-       12,
-       18,
-       22
-      ]
-     }
-    },
     "fb": {
      "gdqyg4egf1q": {
       "s": "✗",
@@ -22644,6 +22625,25 @@
        }
       ]
      }
+    },
+    "push": {
+     "tokens": [
+      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1794590319505,
+     "enviados": {
+      "2026-12-24": [
+       12,
+       18,
+       22
+      ]
+     }
     }
    },
    "sub": {}
@@ -23158,10 +23158,11 @@
       "11uujk6sqg6": "✗||",
       "ppfixpi8wka": "✗||",
       "ko34lynwxoe": "✓||31",
-      "gzej446awka": "✓|13|"
+      "gzej446awka": "✓|13|",
+      "shthhkpowka": "✓||5"
      }
     },
-    "em": "2026-12-24T08:43:45.877Z"
+    "em": "2026-12-25T08:54:41.609Z"
    },
    "sub": {}
   }
@@ -23182,7 +23183,7 @@
       "eFjACMJ2TspTDER3u5e7b0:APA91bHBDYnurRuPuosM1tbINgVewVdqRxwxZM1NhPo5T3bofbC6JAJvng9kWiyi8xMKk980XsmJSpQcLO7h-pGEgEyn2tv7oA4TV4Wjs7hO_Qq5oxRKlfQ"
      ],
      "enviados": {
-      "2026-12-23": [
+      "2026-12-24": [
        12,
        22
       ]
