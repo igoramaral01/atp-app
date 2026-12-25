@@ -1059,7 +1059,7 @@ function draw(){const R=RUN;if(!R)return;const f=R.f;saveRun();
   ${f.ex.map((x,i)=>`<div class="r-ex"><div class="vid">${anim(x)}</div><div style="min-width:0"><b>${esc(x.n)}</b><small style="color:var(--mute)">Séries x reps · descanso ${esc(x.desc??60)}s</small><div class="num" style="margin-top:4px;background:var(--panel2);border-radius:6px;padding:6px 10px;display:inline-block">${esc(x.pres)}${x.kg?' · '+esc(x.kg)+' kg':''}</div></div></div>`).join('')}
  </div></div><div class="r-foot"><div class="in"><button class="big" data-r="go">Iniciar treino</button></div></div>`;return}
  if(R.stage==='end'){const sets=R.data.reduce((s,d)=>s+d.sets.filter(x=>x.done).length,0),exs=R.data.filter(d=>d.sets.some(x=>x.done)).length,dur=R.dur??Math.round((Date.now()-R.t0)/60000);R.dur=dur;
-  runner.innerHTML=`<div class="r-top"><span></span><b>ATP</b><span></span></div><div class="r-body"><div class="r-wrap"><div class="done-ic${R.popped?'':' pop'}">✓</div><div class="r-h">Treino concluído</div>
+  runner.innerHTML=`<div class="r-top"><button data-r="volta" aria-label="Voltar ao treino">← Voltar ao treino</button><b>ATP</b></div><div class="r-body"><div class="r-wrap"><div class="done-ic${R.popped?'':' pop'}">✓</div><div class="r-h">Treino concluído</div>
   <div class="r-stats"><div><b>${dur}min</b><span>Duração</span></div><div><b>${exs}</b><span>Exercícios</span></div><div><b>${sets}</b><span>Séries</span></div></div>
   <div class="card"><div style="font-weight:600;margin-bottom:6px">Como foi o seu treino? (escala de Borg)</div><div class="borgval" id="bv">${R.rpe||13}<small id="bl"></small></div>
   <input type="range" class="borgr" id="br" min="6" max="20" step="1" value="${R.rpe||13}" aria-label="Esforço de 6 a 20"><div class="ticks">${[6,8,10,12,14,16,18,20].map(v=>`<span>${v}</span>`).join('')}</div>
@@ -1070,6 +1070,12 @@ function draw(){const R=RUN;if(!R)return;const f=R.f;saveRun();
   R.popped=1;const BL={6:'Nenhum esforço',7:'Extremamente leve',9:'Muito leve',11:'Leve',13:'Um pouco intenso',15:'Intenso',17:'Muito intenso',19:'Extremamente intenso',20:'Esforço máximo'};
   const br=runner.querySelector('#br'),upd=()=>{R.rpe=+br.value;runner.querySelector('#bv').firstChild.textContent=br.value;let l='';for(const k in BL)if(+br.value>=+k)l=BL[k];runner.querySelector('#bl').textContent=l};br.oninput=upd;upd();runner.querySelector('#bc').oninput=e=>R.fim=e.target.value;return}
  if(R.circ&&R.data[R.i].sets[R.rnd]&&!R.data[R.i].sets[R.rnd].done)R.data[R.i].cur=R.rnd;
+ if(R.askFim){const T=R.data.reduce((t,q)=>t+q.sets.length,0),F=R.data.reduce((t,q)=>t+q.sets.filter(k=>k.done).length,0),falta=T-F;
+  runner.innerHTML=`<div class="r-top"><button data-r="fim-nao">← Voltar</button><b>Finalizar treino</b><span class="timer-el">${mmss((Date.now()-R.t0)/1000)}</span></div>
+  <div class="r-body"><div class="r-wrap" style="text-align:center;padding-top:8vh"><div class="r-h">Finalizar o treino?</div>
+  <p style="color:var(--mute);margin:0">Você fez <b style="color:var(--fg)">${F} de ${T} séries</b>.${falta?` ${falta===1?'Falta 1 série':'Faltam '+falta+' séries'}.`:''}<br>O cronômetro do treino continua rodando.</p>
+  <button class="btn" data-r="fim-sim" style="border:1px solid var(--line);margin-top:14px">Sim, finalizar treino</button></div></div>
+  <div class="r-foot"><div class="in"><button class="big" data-r="fim-nao">Não, continuar treinando</button></div></div>`;return}
  const x=f.ex[R.i],d=R.data[R.i],all=R.circ?!!R.allDone:d.sets.every(s=>s.done),last=R.circ?true:!R.data.some((q,j)=>j!==R.i&&q.sets.some(s=>!s.done)),NV=R.circ?Math.max(...R.data.map(q=>q.sets.length)):0;
  runner.innerHTML=`<div class="r-top"><button data-r="quit">✕ Sair</button><button data-r="list" aria-expanded="${!!R.showList}" style="all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-radius:8px">☰ ${R.i+1}/${f.ex.length}</button><b>${R.circ?`Circuito · volta ${Math.min(R.rnd+1,NV)} de ${NV}`:'Executando treino'}</b><span class="timer-el">${mmss((Date.now()-R.t0)/1000)}</span></div>
  <div class="r-body"><div class="r-wrap">
@@ -1091,6 +1097,10 @@ function draw(){const R=RUN;if(!R)return;const f=R.f;saveRun();
 runner.addEventListener('input',e=>{const R=RUN,t=e.target;if(!R)return;if(t.dataset.s!=null)R.data[R.i].sets[+t.dataset.s][t.dataset.f]=t.value;if(t.id==='rc')R.data[R.i].com=t.value;if(t.id==='bc')R.fim=t.value;if(t.id==='br')R.rpe=+t.value;saveRun()});
 runner.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b||!RUN)return;const R=RUN,a=b.dataset.r,d=R.data[R.i];
  if(a==='close')return closeRunner();
+ if(a==='next'&&b.dataset.fim){R.askFim=true;return draw()}
+ if(a==='fim-nao'){R.askFim=false;return draw()}
+ if(a==='fim-sim'){R.askFim=false;R.rest=null;R.work=null;R.tab='s';R.showList=false;R.stage='end';clearInterval(R.tick);return draw()}
+ if(a==='volta'){R.stage='run';R.dur=null;if(R.circ)R.allDone=!R.data.some(q=>q.sets.some(k=>!k.done));clearInterval(R.tick);R.tick=setInterval(tickRest,250);return draw()}
  if(a==='list'){R.showList=!R.showList;return draw()}
  if(a==='goto'){const j=+b.dataset.j;R.pend=(R.pend||[]).filter(x=>x!==j);if(!R.circ&&j!==R.i&&R.data[R.i].sets.some(s=>!s.done)&&!R.pend.includes(R.i))R.pend.unshift(R.i);R.i=j;const D=R.data[j],nx=D.sets.findIndex(s=>!s.done);D.cur=nx<0?D.sets.length:nx;if(R.circ){R.allDone=false;if(nx>=0)R.rnd=nx}R.showList=false;R.tab='s';return draw()}
  if(a==='sh-prev'||a==='sh-next'){R.shIdx=((R.shIdx||0)+(a==='sh-next'?1:2))%3;return draw()}
@@ -1101,15 +1111,14 @@ runner.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');i
  if(a==='tab-s'||a==='tab-c'){R.tab=a.slice(-1);return draw()}
  if(a==='info'){const x=R.f.ex[R.i];modal.style.zIndex=80;return showGif(x)}
  if(a==='rmset'){if(d.sets.length>1&&!d.sets[d.sets.length-1].done){d.sets.pop();const nx=d.sets.findIndex(s=>!s.done);d.cur=nx<0?d.sets.length:nx}return draw()}
- if(a==='addset'){d.sets.push({a:d.pr.val,b:(d.sets[d.sets.length-1]||{}).b||'',done:false});if(d.sets.every((s,k)=>k<d.sets.length-1?s.done:true))d.cur=d.sets.length-1;return draw()}
+ if(a==='addset'){d.sets.push({a:d.pr.val,b:(d.sets[d.sets.length-1]||{}).b||'',done:false});if(d.sets.every((s,k)=>k<d.sets.length-1?s.done:true))d.cur=d.sets.length-1;if(R.circ&&R.allDone){R.allDone=false;R.rnd=d.sets.length-1}return draw()}
  if(a==='wgo')return startWork(R);
  if(a==='wstop')return endWork(R);
  if(a==='reg'){if(!d.sets[d.cur])return draw();d.sets[d.cur].done=true;afterSet(R);return draw()}
  if(a==='m10'||a==='p10'){if(R.rest){R.rest.end+=a==='m10'?-10000:10000;R.rest.total=Math.max(R.rest.total,(R.rest.end-Date.now())/1000);R.rest.fired=false}return tickRest()}
  if(a==='skip'){R.rest=null;return draw()}
- if(a==='next'&&R.circ){R.work=null;R.tab='s';if(R.allDone||b.dataset.fim){R.rest=null;R.stage='end';clearInterval(R.tick);return draw()}circAdvance(R);return draw()}
- if(a==='next'&&!R.circ){R.rest=null;R.work=null;R.tab='s';R.showList=false;const L=R.data,undone=j=>L[j].sets.some(s=>!s.done),cur=R.i,skip=!L[cur].sets.every(s=>s.done)&&!b.dataset.fim;R.pend=(R.pend||[]).filter(j=>j!==cur&&undone(j));
-  if(b.dataset.fim){R.stage='end';clearInterval(R.tick);return draw()}
+ if(a==='next'&&R.circ){R.work=null;R.tab='s';if(R.allDone){R.rest=null;R.stage='end';clearInterval(R.tick);return draw()}circAdvance(R);return draw()}
+ if(a==='next'&&!R.circ){R.rest=null;R.work=null;R.tab='s';R.showList=false;const L=R.data,undone=j=>L[j].sets.some(s=>!s.done),cur=R.i,skip=!L[cur].sets.every(s=>s.done);R.pend=(R.pend||[]).filter(j=>j!==cur&&undone(j));
   let nx=R.pend.find(j=>j!==cur);if(nx!=null&&!skip)R.pend=R.pend.filter(j=>j!==nx);
   if(skip){R.pend.push(cur);nx=null;for(let j=cur+1;j<L.length&&nx==null;j++)if(undone(j)&&!R.pend.includes(j))nx=j;if(nx==null)nx=R.pend.find(j=>j!==cur);if(nx!=null)R.pend=R.pend.filter(j=>j!==nx)}
   if(nx==null)for(let j=cur+1;j<L.length&&nx==null;j++)if(undone(j))nx=j;
