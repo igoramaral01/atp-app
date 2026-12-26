@@ -26,8 +26,8 @@
     const usadas = new Set(), atv = [], plano = [];
     for (const o of datedRows()) { const r = o.r; if (!r.t && !r.c) continue; if (['descanso', 'off'].includes(typeKey(r.t))) continue; plano.push({ iso: o.iso, r });
       if (r.s !== '✓') continue; const g = runAgg(r), fi = fichaDe(r.c), acad = !g.km && (!!fi || ehForca(r.t)), s = acad ? ses.find(x => x.iso === o.iso && !usadas.has(x) && (!fi || x.ficha === fi.nome)) || ses.find(x => x.iso === o.iso && !usadas.has(x)) : null; if (s) usadas.add(s);
-      atv.push({ iso: o.iso, mod: acad ? 'academia' : 'corrida', nome: r.t || (s && 'Ficha ' + s.ficha) || 'Treino', det: String(r.c || '').split('\n')[0], km: g.km || 0, min: s ? s.min || 0 : g.min || 0, kg: s ? s.kg : 0, series: s ? s.series : 0, rpe: nn(r.r) || (s && nn(s.rpe)) || null, r, s }); }
-    for (const s of ses) if (!usadas.has(s) && s.ex.length) atv.push({ iso: s.iso, mod: 'academia', nome: 'Ficha ' + s.ficha, det: '', km: 0, min: s.min || 0, kg: s.kg, series: s.series, rpe: nn(s.rpe), s });
+      const bike = soBike(r), w = acad || bike || g.min ? null : marcaEscrita(r), ps = soma((r.ext || []).filter(e => /ride|bike/i.test(e.tipo || '')), e => e.min); atv.push({ iso: o.iso, bike, mod: acad ? 'academia' : 'corrida', nome: r.t || (s && 'Ficha ' + s.ficha) || 'Treino', det: String(r.c || '').split('\n')[0], km: bike ? 0 : g.km || (w && w.km) || 0, min: s ? s.min || 0 : g.min || (w && Math.abs(w.km - (g.km || w.km)) < .3 && w.min) || 0, ped: ps || 0, kg: s ? s.kg : 0, series: s ? s.series : 0, rpe: nn(r.r) || (s && nn(s.rpe)) || null, r, s }); }
+    for (const s of ses) if (!usadas.has(s) && s.ex.length) atv.push({ iso: s.iso, mod: 'academia', nome: 'Ficha ' + s.ficha, det: '', km: 0, ped: 0, min: s.min || 0, kg: s.kg, series: s.series, rpe: nn(s.rpe), s });
     atv.sort((a, b) => b.iso.localeCompare(a.iso)); ses.sort((a, b) => b.t - a.t); plano.sort((a, b) => a.iso.localeCompare(b.iso)); const ag = L => { const m = {}; for (const x of L) (m[x.iso] = m[x.iso] || []).push(x); return m; }; return { ses, atv, plano, porA: ag(atv), porP: ag(plano) };
   }
   // cansaço estimado: séries × esforço, caindo pela metade a cada 24 h
@@ -64,43 +64,45 @@
   const seg2 = (nome, val, ops, rot) => `<div class="pnl-seg" role="group" aria-label="${rot}">${ops.map(([k, l]) => `<button type="button" data-pn="${nome}" data-v="${k}" aria-pressed="${String(val) === String(k)}">${l}</button>`).join('')}</div>`;
   const vazio = t => `<div class="pnl-vazio">${t}</div>`;
   const faisca = (L, cor) => { const v = L.map(x => x || 0), mx = Math.max(...v, 1), W = 120, H = 34, x = i => 3 + i * (W - 6) / (v.length - 1), y = q => H - 4 - q / mx * (H - 9), p = v.map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q).toFixed(1)).join(''); return `<svg class="faisca" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${p}L${x(v.length - 1)} ${H}L3 ${H}Z" fill="${cor}" opacity=".12"/><path d="${p}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`; };
-  const varia = (a, b, un = '', bomSobe = null) => { if (a == null || b == null || !b || st.per === 'dia') return ''; const d = a - b; if (Math.abs(d) < .05) return '<i class="vr">igual ao anterior</i>'; const c = bomSobe == null ? '' : (d > 0) === bomSobe ? 'bom' : 'ruim'; return `<i class="vr ${c}">${d > 0 ? '▲' : '▼'} ${nf(Math.abs(d), 1)}${un} vs. ${PERS[st.per]} anterior${varia.parc ? ' até este dia' : ''}</i>`; };
+  const varia = (a, b, un = '', pct = true) => {
+    if (a == null || b == null || !b || st.per === 'dia') return ''; const d = a - b, ref = `${PERS[st.per]} anterior${varia.parc ? ' até este dia' : ''}`; if (Math.abs(d) < .05) return `<i class="vr">igual ao ${ref}</i>`.replace('ao semana', 'à semana');
+    const p = Math.round(Math.abs(d) / b * 100), abs = nf(Math.abs(d), 1) + un; return `<i class="vr"><strong>${d > 0 ? '▲' : '▼'} ${pct && p >= 1 && p <= 300 ? p + '%' : abs}</strong> ${pct && p >= 1 && p <= 300 ? `(${d > 0 ? '+' : '−'}${abs}) ` : ''}vs. ${ref}</i>`;
+  };
   const teto = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)); for (const k of [1, 1.5, 2, 3, 4, 5, 6, 8, 10]) if (v <= k * p * 1.0001) return k * p; return v; };
 
   // gráfico de linha desenhado na largura real do quadro (texto sempre legível)
   function linha(el, pts, op) {
-    const W = Math.max(260, el.clientWidth), H = op.alt || 210, L = 46, R = W - 16, T = 18, B = H - 26, vs = pts.map(p => p.v), mn = Math.min(...vs), mx = Math.max(...vs), fol = (mx - mn) * .18 || Math.abs(mx) * .05 || 1, lo = mn - fol, hi = mx + fol;
+    const W = Math.max(260, el.clientWidth), H = op.alt || 210, L = 46, R = W - 16, T = 18, B = H - 26, vs = pts.map(p => p.v), mn = Math.min(...vs), mx = Math.max(...vs), fol = (mx - mn) * .18 || Math.abs(mx) * .05 || 1, lo = op.lo ?? mn - fol, hi = op.hi ?? mx + fol, tks = op.tk || [0, 1, 2, 3].map(i => lo + (hi - lo) * i / 3);
     const t0 = +dt(pts[0].iso), t1 = +dt(pts[pts.length - 1].iso), x = p => t1 === t0 ? (L + R) / 2 : L + (+dt(p.iso) - t0) / (t1 - t0) * (R - L), y = v => op.inv ? T + (v - lo) / (hi - lo) * (B - T) : B - (v - lo) / (hi - lo) * (B - T); let g = '';
-    for (let i = 0; i < 4; i++) { const v = lo + (hi - lo) * i / 3; g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${op.fmt(v)}</text>`; }
+    for (const v of tks) { g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${op.fmt(v)}</text>`; }
     const nt = Math.min(pts.length, W < 420 ? 3 : 6), vis = new Set(); for (let i = 0; i < nt; i++) vis.add(nt === 1 ? 0 : Math.round(i * (pts.length - 1) / (nt - 1))); let ux = -99; [...vis].forEach(i => { const X = x(pts[i]); if (X - ux < 44) return; ux = X; g += `<text x="${X}" y="${H - 6}" text-anchor="${i === 0 && pts.length > 1 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}">${dmy(pts[i].iso)}</text>`; });
     const d = pts.map((p, i) => (i ? 'L' : 'M') + x(p).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(''); if (pts.length > 1) g += `<path d="${d}" fill="none" stroke="${op.cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    pts.forEach((p, i) => { g += `<circle cx="${x(p)}" cy="${y(p.v)}" r="${i === pts.length - 1 ? 5 : pts.length > 24 ? 3 : 4}" fill="${op.cor}" class="pt"/><circle cx="${x(p)}" cy="${y(p.v)}" r="14" fill="transparent" tabindex="0" data-tip="${esc('<b>' + op.fmt(p.v) + (op.un || '') + '</b>' + dmy(p.iso) + (p.tx ? '<br>' + p.tx : ''))}"/>`; });
+    pts.forEach((p, i) => { g += `<circle cx="${x(p)}" cy="${y(p.v)}" r="${i === pts.length - 1 ? 5 : pts.length > 24 ? 3 : 4}" fill="${op.cor}" class="pt"/><circle cx="${x(p)}" cy="${y(p.v)}" r="14" fill="transparent" tabindex="0" data-tip="${esc('<b>' + op.fmt(p.v) + (op.un || '') + '</b>' + (op.pre || '') + dmy(p.iso) + (p.tx ? '<br>' + p.tx : ''))}"/>`; });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(op.rot)}">${g}</svg>`;
   }
 
   // ---------- quadros ----------
   const statusDia = (D, iso) => { const hoje = isoL(new Date()), L = D.porP[iso] || [], at = D.porA[iso] || [], ok = at.length && (!L.length || L.every(x => x.r.s === '✓')), nao = L.some(x => x.r.s === '✗'), c = ok ? 'ok' : at.length ? 'parc' : nao ? 'nao' : L.length ? (iso < hoje ? 'pend' : 'fut') : 'livre', tx = { ok: 'Feito', parc: 'Feito em parte', nao: 'Não fez', pend: 'Sem registro', fut: 'Programado', livre: 'Descanso' }[c];
     return { c, tx, ic: { ok: '✓', nao: '✕', parc: '½', pend: '•', fut: '•', livre: '–' }[c], hoje: iso === hoje, tip: esc('<b>' + tx + '</b>' + DSL[(dt(iso).getDay() + 6) % 7] + ', ' + dmy(iso) + (L.length ? '<br>' + L.map(x => esc(x.r.t || 'Treino')).join(' + ') : at.length ? '<br>' + at.map(x => esc(x.nome)).join(' + ') : '')) }; };
-  const taxa = (D, f) => { const P = em(D.plano, f), ok = P.filter(x => x.r.s === '✓').length; return { tot: P.length, ok, pct: P.length ? Math.round(ok / P.length * 100) : 0, extra: em(D.atv, f).filter(a => !a.r).length }; };
+  const taxa = (D, f) => { const P = em(D.plano, f), h = isoL(new Date()), ok = P.filter(x => x.r.s === '✓').length, dev = P.filter(x => x.r.s || x.iso < h).length; return { tot: P.length, ok, dev, pct: dev ? Math.round(ok / dev * 100) : 0, extra: em(D.atv, f).filter(a => !a.r).length }; };
   function qSemana(D) {
     const f = faixa(), T = taxa(D, f), hoje = isoL(new Date()), aberto = em(D.plano, f).filter(x => x.iso >= hoje && !x.r.s).length, falta = T.tot - T.ok - aberto, bot = (iso, rot, ic, q, cls) => `<li class="${q.c} ${q.hoje ? 'hoje' : ''} ${cls || ''}"><button type="button" data-pn="dia" data-v="${iso}" data-tip="${q.tip}">${rot ? `<small>${rot}</small>` : ''}<span aria-label="${q.tx}">${ic}</span></button></li>`;
     let det = '';
     if (st.per === 'semana') det = `<ul class="pn-dias">${DS.map((n, i) => { const iso = isoL(mais(f.a, i)), q = statusDia(D, iso); return bot(iso, n, q.ic, q); }).join('')}</ul>`;
     else if (st.per === 'mes') { const off = (f.a.getDay() + 6) % 7, n = f.b.getDate(); det = `<div class="pn-mes"><div class="pn-mes-d" aria-hidden="true">${DS.map(d => `<span>${d}</span>`).join('')}</div><ul>${'<li class="fora"></li>'.repeat(off)}${Array.from({ length: n }, (_, i) => { const iso = isoL(mais(f.a, i)), q = statusDia(D, iso); return bot(iso, '', i + 1, q); }).join('')}</ul></div>`; }
-    else if (st.per === 'semestre') det = `<ul class="pn-dias seis">${Array.from({ length: 6 }, (_, i) => { const a = new Date(f.a.getFullYear(), f.a.getMonth() + i, 1, 12), t = taxa(D, { a, b: new Date(a.getFullYear(), a.getMonth() + 1, 0, 12) }); return `<li class="${t.tot ? (t.pct >= 80 ? 'ok' : t.pct >= 40 ? 'parc' : isoL(a) > hoje ? 'fut' : 'nao') : 'livre'}"><button type="button" data-pn="mes" data-v="${isoL(a)}" data-tip="${esc('<b>' + (t.tot ? t.pct + '%' : 'Sem treinos') + '</b>' + ano2(a) + (t.tot ? '<br>' + t.ok + ' de ' + t.tot + ' treinos' : ''))}"><small>${MES[a.getMonth()].slice(0, 3)}</small><span>${t.tot ? t.pct + '%' : '–'}</span></button></li>`; }).join('')}</ul>`;
+    else if (st.per === 'semestre') det = `<ul class="pn-dias seis">${Array.from({ length: 6 }, (_, i) => { const a = new Date(f.a.getFullYear(), f.a.getMonth() + i, 1, 12), t = taxa(D, { a, b: new Date(a.getFullYear(), a.getMonth() + 1, 0, 12) }); return `<li class="${t.tot ? (t.pct >= 80 ? 'ok' : t.pct >= 40 ? 'parc' : !t.dev ? 'fut' : 'nao') : 'livre'}"><button type="button" data-pn="mes" data-v="${isoL(a)}" data-tip="${esc('<b>' + (t.dev ? t.pct + '% de aderência' : t.tot ? 'Programado' : 'Sem treinos') + '</b>' + ano2(a) + (t.tot ? '<br>' + (t.dev ? 'Fez ' + t.ok + ' de ' + t.dev : t.tot) + ' treinos' : ''))}"><small>${MES[a.getMonth()].slice(0, 3)}</small><span>${t.dev ? t.pct + '%' : '–'}</span></button></li>`; }).join('')}</ul>`;
     const sem = new Set(D.atv.map(a => isoL(seg(dt(a.iso))))), s0 = seg(new Date()); let seq = 0, w = sem.has(isoL(s0)) ? s0 : mais(s0, -7); while (sem.has(isoL(w))) { seq++; w = mais(w, -7); }
     const N = 48, tk = Array.from({ length: N }, (_, i) => `<i class="${T.tot && i < Math.round(T.pct / 100 * N) ? 'on' : ''}"></i>`).join(''), nm = { dia: 'Seu dia', semana: 'Sua semana', mes: 'Seu mês', semestre: 'Seu semestre', livre: 'Seu período' }[st.per];
-    return `<section class="card pnl pn-sem ${st.per}"><div class="pn-sem-n"><h3>${nm}</h3>${T.tot ? `<b>${T.ok}<small>/${T.tot}</small></b>` : ''}<span>${T.tot ? [aberto ? aberto + (aberto === 1 ? ' treino pela frente' : ' treinos pela frente') : '', falta ? falta + (falta === 1 ? ' não feito' : ' não feitos') : ''].filter(Boolean).join(' · ') || 'Tudo feito. Boa!' : 'Sem treinos na planilha'}${T.extra ? ' · +' + T.extra + ' extra' : ''}</span></div><div class="pn-sem-m">${T.tot ? `<div class="pn-reg" role="img" aria-label="${T.pct}% feito">${tk}</div>` : ''}<div class="pn-reg-l">${T.ok ? `<span>${T.pct}% dos treinos planejados</span>` : ''}<span>${seq ? '🔥 ' + seq + (seq === 1 ? ' semana seguida treinando' : ' semanas seguidas treinando') : 'Treine esta semana e comece uma sequência'}</span></div></div>${det}</section>`;
+    return `<section class="card pnl pn-sem ${st.per}"><div class="pn-sem-n"><h3>${nm}</h3>${T.tot ? `<b>${T.ok}<small>/${T.tot}</small></b>` : ''}<span>${T.tot ? [aberto ? aberto + (aberto === 1 ? ' treino pela frente' : ' treinos pela frente') : '', falta ? falta + (falta === 1 ? ' não feito' : ' não feitos') : ''].filter(Boolean).join(' · ') || 'Tudo feito. Boa!' : 'Sem treinos na planilha'}${T.extra ? ' · +' + T.extra + ' extra' : ''}</span></div><div class="pn-sem-m">${T.dev ? `<div class="pn-reg" role="img" aria-label="${T.pct}% de aderência">${tk}</div>` : ''}<div class="pn-reg-l">${T.dev ? `<span><strong>${T.pct}% de aderência</strong> · fez ${T.ok} de ${T.dev} ${T.dev === 1 ? 'treino' : 'treinos'}${aberto ? ' até agora' : ''}</span>` : ''}<span>${seq ? '🔥 ' + seq + (seq === 1 ? ' semana seguida treinando' : ' semanas seguidas treinando') : 'Treine esta semana e comece uma sequência'}</span></div></div>${det}</section>`;
   }
   function qNums(D) {
     const nP = { dia: 14, semana: 8, mes: 8, semestre: 4, livre: 2 }[st.per], W = Array.from({ length: nP }, (_, i) => em(D.atv, faixa(nP - 1 - i))), u = nP - 1, rp = W.map(L => media(L.filter(a => a.rpe).map(a => a.rpe))), km = W.map(L => soma(L, a => a.km)), kg = W.map(L => soma(L, a => a.kg)), mi = W.map(L => soma(L, a => a.min));
     // período em andamento: compara com o anterior só até o mesmo dia
     const f0 = faixa(), ag = new Date(), parc = !['dia', 'livre'].includes(st.per) && isoL(f0.b) > isoL(ag) && isoL(f0.a) <= isoL(ag), f1 = faixa(1), Lp = parc ? em(D.atv, { a: f1.a, b: new Date(Math.min(+f1.b, +mais(f1.a, Math.round((new Date(ag.getFullYear(), ag.getMonth(), ag.getDate(), 12) - f0.a) / DIA)))) }) : W[u - 1], A = { rp: media(Lp.filter(a => a.rpe).map(a => a.rpe)), km: soma(Lp, a => a.km), kg: soma(Lp, a => a.kg), mi: soma(Lp, a => a.min), n: Lp.length }; varia.parc = parc;
     const c = (t, v, un, L, cor, vr) => `<section class="card pnl pn-num"><h3>${t}</h3><b>${v}${un ? `<small>${un}</small>` : ''}</b>${vr || '<i class="vr">&nbsp;</i>'}${nP > 2 ? faisca(L, cor) : ''}</section>`, out = [], ton = kg[u] >= 1e4;
-    if (rp[u]) out.push(c('Esforço médio', nf(rp[u], 1), 'Borg', rp, '#cfcdd8', varia(rp[u], A.rp)));
+    if (rp[u]) out.push(c('Esforço médio', nf(rp[u], 1), 'Borg', rp, '#cfcdd8', varia(rp[u], A.rp, '', false)));
     if (km[u]) out.push(c('Corrida', nf(km[u], 1), 'km', km, COR.corrida, varia(km[u], A.km, ' km')));
     if (kg[u]) out.push(c('Carga levantada', ton ? nf(kg[u] / 1000, 1) : nf(kg[u]), ton ? 't' : 'kg', kg, COR.academia, ton ? varia(kg[u] / 1000, A.kg / 1000, ' t') : varia(kg[u], A.kg, ' kg')));
-    if (out.length < 3 && mi[u]) out.push(c('Tempo de treino', horas(mi[u]), '', mi, '#cfcdd8', varia(mi[u], A.mi, ' min')));
     if (out.length < 3 && W[u].length) { const n = W.map(L => L.length); out.push(c('Treinos feitos', n[u], '', n, '#cfcdd8', varia(n[u], A.n))); }
     if (!out.length) return ''; // sem dado no período: não mostra quadro vazio
     return `<div class="pn-nums">${out.join('')}</div>`;
@@ -168,6 +170,70 @@
     const T = em(D.atv), L = st.tudo ? T : T.slice(0, 6); return card('pn-ult', st.per === 'dia' ? 'Treinos do dia' : 'Treinos do período', T.length ? `<strong>${T.length}</strong> ${T.length === 1 ? 'treino feito' : 'treinos feitos'}` : '', L.length ? `<ul class="pn-atv">${L.map(a => { const v = [a.km ? nf(a.km, 1) + ' km' : '', a.min ? horas(a.min) : '', a.km && a.min ? fr(a.min / a.km) + '/km' : '', a.series ? a.series + ' séries' : '', a.kg ? nf(a.kg) + ' kg' : ''].filter(Boolean).slice(0, 3).join(' · '); return `<li><i style="background:${COR[a.mod]}"></i><div><b>${esc(a.nome)}</b><small>${esc([a.det, v].filter(Boolean).join(' · ') || NOME[a.mod])}</small></div><span>${dmy(a.iso)}${a.rpe ? `<small>esforço ${a.rpe}</small>` : ''}</span></li>`; }).join('')}</ul>${T.length > 6 ? `<button type="button" class="pn-mais" data-pn="tudo" data-v="${st.tudo ? '' : '1'}">${st.tudo ? 'Mostrar menos' : 'Ver todos os ' + T.length}</button>` : ''}` : vazio('Nenhum treino feito neste período.'));
   }
 
+  // ---------- corrida: melhores marcas, km por semana e meta ----------
+  const DIST = [[1, '1 km'], [3, '3 km'], [5, '5 km'], [10, '10 km'], [21.1, '21 km'], [42.2, '42 km']];
+  const soBike = r => { const x = (r.t || '') + ' ' + (r.c || ''); return /\b(bike|bicicleta|spinning|pedal)/i.test(x) && !/corrid|rodagem|trote|tiro|\bcorrer|caminhad/i.test(x); };
+  const lerTempo = v => { const m = String(v || '').trim().match(/^(?:(\d{1,2}):)?(\d{1,3}):(\d{2})$/); return m && +m[3] < 60 ? (+m[1] || 0) * 60 + +m[2] + m[3] / 60 : null; };
+  const relogio = min => tempoF(min);
+  const ritmoOk = (km, min) => min / km >= 2.3 && min / km <= 15;
+  const distDe = km => { const d = DIST.find(([k]) => km >= k * .995 && km <= k * 1.06); return d ? d[0] : null; };
+  // Lê o que o treinador escreveu na linha. Só aceita resultado: "5km em 35:44", "RP 37:26" ou o ritmo médio do treino inteiro.
+  // Tiros, fartlek, metas e ritmo de um km só ficam de fora.
+  function marcaEscrita(r) {
+    const c = String(r.c || ''), o = String(r.o || ''), tudo = [r.t, c, o].join(' \n '), T = '(\\d{1,3}:\\d{2}(?::\\d{2})?|\\d{1,3}\\s*min(?:utos)?)(?!\\s*\\/)', K = '(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:km|quil[oô]metros?|kil[oô]metros?)';
+    if (/tiro|fart|ritmad|tempo run|interval|vari(ando|a[cç])|\d\s*x\s*\d|bike|bicicl|caminhad|volta|esteira/i.test(tudo)) return null;
+    const min = t => /min/i.test(t) ? parseFloat(t) : lerTempo(t), n = v => parseFloat(String(v).replace(',', '.')); let m = o.match(new RegExp(K + '\\s*(?:em|num|no)\\s+(?:um\\s+)?(?:te\\w{1,3}po\\s+(?:de|total de)\\s+)?' + T, 'i')); if (m) return { km: n(m[1]), min: min(m[2]) };
+    const ds = [...(c + ' \n ' + o).matchAll(new RegExp(K, 'gi'))].map(x => n(x[1])).filter(x => x >= .9), km = kmN(r.kmd) || (new Set(ds).size === 1 ? ds[0] : null); if (!km) return null;
+    m = (c + ' \n ' + o).match(new RegExp('\\b(?:rp|recorde)\\b[^\\d:]{0,25}' + T, 'i')); if (m && !/[uú]ltimo|n[aã]o bat/i.test(o + m[0])) return { km, min: min(m[1]) };
+    const ps = [...o.matchAll(/(?:ritmo|pace)[^\d\n]{0,14}(\d{1,2}[:.]\d{2})(?!\s*(?:-|a|\/\s*\d))/gi)]; if (ps.length !== 1 || /[uú]ltimo|alvo|meta|\d\s*°/i.test(o)) return null;
+    const p = lerTempo(ps[0][1].replace('.', ':')); return p ? { km, min: p * km, ritmo: ps[0][1].replace('.', ':') } : null;
+  }
+  function marcas(D) {
+    const M = {}, pf = perfil(), usa = (km, min, x) => { const d = distDe(km); if (!d || !min || !ritmoOk(km, min)) return; if (!M[d] || min < M[d].min - 1e-6) M[d] = { d, min, ...x }; };
+    for (const a of D.atv) { if (!a.r || a.bike || a.mod !== 'corrida') continue; for (const e of a.r.ext || []) if (!/ride|bike|walk|caminh/i.test(e.tipo || '')) usa(e.km, e.min, { iso: a.iso, de: 'do registro da corrida' }); const w = marcaEscrita(a.r); if (w) { const d = distDe(w.km); usa(w.km, w.ritmo && d ? w.min / w.km * d : w.min, { iso: a.iso, de: w.ritmo ? 'da planilha, pelo ritmo ' + w.ritmo + '/km' : 'da planilha' }); } }
+    const auto = { ...M }; for (const [d] of DIST) { const t = lerTempo(pf['mk' + d]); if (t && ritmoOk(d, t) && (!M[d] || t < M[d].min)) M[d] = { d, min: t, iso: pf['mk' + d + 'd'] || '', de: 'informado no perfil' }; }
+    const L = D.atv.filter(a => a.km && !a.bike && a.mod === 'corrida').sort((x, y) => y.km - x.km)[0]; return { M, auto, longa: L || null };
+  }
+  function recCarga(D) { const R = []; for (const [n, L] of exComCarga(D)) { let mx = L[0].v, u = null; for (const p of L.slice(1)) if (p.v > mx) { u = { n, v: p.v, mais: p.v - mx, iso: p.iso }; mx = p.v; } if (u) R.push(u); } return R.sort((a, b) => b.iso.localeCompare(a.iso) || b.mais - a.mais).slice(0, 3); }
+  function qMarcas(D) {
+    const { M, longa } = marcas(D), corre = D.atv.some(a => a.mod === 'corrida' && a.km), tem = DIST.filter(([d]) => M[d]), falta = DIST.filter(([d]) => !M[d] && d <= 10), rc = recCarga(D); if (!tem.length && !corre && !rc.length) return '';
+    const lim = isoL(mais(new Date(), -30)), novo = iso => iso && iso >= lim ? '<em class="pn-novo">Novo</em>' : '', q = (l, v, un, sub, iso) => `<div><span>${l} ${novo(iso)}</span><b>${v}<small>${un}</small></b><i class="vr">${sub}</i></div>`, dl = iso => iso ? dmya(dt(iso)) : '';
+    const run = [...tem.map(([d, l]) => q(l, relogio(M[d].min), fr(M[d].min / d) + '/km', [dl(M[d].iso), M[d].de].filter(Boolean).join(' · '), M[d].iso)), longa ? q('Mais longa', nf(longa.km, 1), 'km', dl(longa.iso), longa.iso) : ''].join(''), txt = falta.map(x => x[1]).join(', ').replace(/, ([^,]*)$/, ' e $1');
+    return card('pn-mar', 'Melhores marcas', '', `${run ? `<div class="pn-meds">${run}</div>` : ''}${corre && falta.length ? (ROLE === 'coach' ? `<p class="pn-dica">Sem tempo registrado em ${txt}. O aluno preenche em Perfil.</p>` : `<div class="pn-falta"><p>Ainda não tenho seu tempo em ${txt}. Já correu essa distância?</p><button type="button" class="mini ghost" data-pn="ir" data-v="perf">Preencher no perfil</button></div>`) : ''}${rc.length ? `<h4 class="pn-sub">Recordes de carga</h4><ul class="pn-atv">${rc.map(x => `<li><i style="background:${COR.academia}"></i><div><b>${esc(x.n)}</b><small>antes era ${nf(x.v - x.mais, 1)} kg</small></div><span>${nf(x.v, 1)} kg ${novo(x.iso)}<small>${dmy(x.iso)}</small></span></li>`).join('')}</ul>` : ''}`);
+  }
+  // semanas (segunda a domingo) até o fim do período escolhido
+  const semanas = n => { const f = faixa().b, h = new Date(), u = seg(f > h ? h : f); return Array.from({ length: n }, (_, i) => { const a = mais(u, -7 * (n - 1 - i)); return { a, ia: isoL(a), ib: isoL(mais(a, 6)) }; }); };
+  function metasSemana() { // meta da planilha (linha RESUMO); sem ela, a do perfil
+    const m = {}, por = new Map(datedRows().map(o => [o.r, o.iso])); for (const x of months) x.rows.forEach((r, i) => { if (r.w == null) return; const k = weekStats(x.rows, i).kmPlan; if (!k) return; for (let j = i + 1; x.rows[j] && x.rows[j].w == null && x.rows[j].sum == null; j++) if (por.has(x.rows[j])) { const s = isoL(seg(dt(por.get(x.rows[j])))); m[s] = (m[s] || 0) + k; break; } }); return m;
+  }
+  function qKmSem(D) {
+    const S = semanas(larg < 560 ? 8 : 12), P = metasSemana(), mp = nn(perfil().metaKm) || 0; for (const s of S) { s.km = soma(D.atv.filter(a => a.mod === 'corrida' && a.iso >= s.ia && a.iso <= s.ib), a => a.km); s.meta = P[s.ia] || mp; }
+    if (!S.some(s => s.km)) return ''; const u = S[S.length - 1], at = u.ib >= isoL(new Date()), mx = teto(Math.max(...S.map(s => Math.max(s.km, s.meta)))), nome = at ? 'Esta semana' : 'Semana de ' + dmy(u.ia), pc = u.meta ? Math.round(u.km / u.meta * 100) : 0;
+    const bar = S.map((s, i) => `<div class="pn-col" tabindex="0" data-tip="${esc('<b>' + nf(s.km, 1) + ' km</b>de ' + dmy(s.ia) + ' a ' + dmy(s.ib) + (s.meta ? '<br>meta ' + nf(s.meta, 1) + ' km' + (s.km >= s.meta ? ' ✓' : '') : ''))}"><div class="pn-pil">${s.meta ? `<s style="bottom:${s.meta / mx * 100}%"></s>` : ''}${s === u && s.km ? `<em style="bottom:${Math.max(s.km, s.meta && s.meta - s.km < mx * .1 ? s.meta : 0) / mx * 100}%">${nf(s.km, 1)}</em>` : ''}${s.km ? `<i style="height:${s.km / mx * 100}%;background:${COR.corrida}"></i>` : ''}</div><small class="${i % 2 !== (S.length - 1) % 2 ? 'alt' : ''}">${dmy(s.ia)}</small></div>`).join('');
+    const topo = u.meta ? `<div class="pn-meta"><div role="img" aria-label="${pc}% da meta"><i style="width:${Math.min(100, pc)}%"></i></div><span>${u.km >= u.meta ? 'Meta batida ✓' : at ? 'faltam ' + nf(u.meta - u.km, 1) + ' km' : pc + '% da meta'}</span></div>` : ROLE === 'coach' ? '' : `<div class="pn-falta"><p>Sem meta de km para esta semana.</p><button type="button" class="mini ghost" data-pn="ir" data-v="perf">Definir meta</button></div>`;
+    return card('pn-kms', 'Km por semana', `${nome}: <strong>${nf(u.km, 1)}${u.meta ? ' de ' + nf(u.meta, 1) : ''} km</strong>`, `${topo}<div class="pn-gr"><div class="pn-eixo" aria-hidden="true">${[0, .5, 1].map(q => `<span style="bottom:${q * 100}%">${nf(mx * q, 1)}</span>`).join('')}</div><div class="pn-cols">${bar}</div></div>${S.some(s => s.meta) ? `<ul class="pn-leg"><li><i style="background:${COR.corrida}"></i>Km corridos</li><li><i class="tr"></i>Meta</li></ul>` : ''}`);
+  }
+  // motivação: tempo dedicado à saúde e km corridos no período escolhido
+  const TMAX = 360; // sessão esquecida aberta não vira hora de treino
+  const tempoDe = L => { const v = a => a.min > 0 && a.min <= TMAX ? a.min : 0, t = { acad: soma(L.filter(a => a.mod === 'academia'), v), cor: soma(L.filter(a => a.mod === 'corrida' && a.km), v), out: soma(L, a => a.ped) + soma(L.filter(a => a.mod === 'corrida' && !a.km), v), km: soma(L.filter(a => a.mod === 'corrida'), a => a.km) }; t.tot = t.acad + t.cor + t.out; t.sem = L.filter(a => !v(a) && !a.ped).length; return t; };
+  const hm = m => { const t = Math.round(m), h = Math.floor(t / 60), r = t % 60; return h ? h + 'h' + (r ? p2(r) : '') : r + ' min'; };
+  function qTempo(D) {
+    const f = faixa(), h = isoL(new Date()), at = isoL(f.a) <= h && isoL(f.b) >= h, t = tempoDe(em(D.atv)); if (!t.tot && !t.km) return '';
+    const mm = MES[f.a.getMonth()].toLowerCase(), per = { dia: at ? 'Hoje' : 'Neste dia', semana: at ? 'Esta semana' : 'Nessa semana', mes: at ? 'Este mês' : 'Em ' + mm, semestre: at ? 'Neste semestre' : 'No ' + faixa().nome, livre: 'Nesse período' }[st.per], quem = ROLE === 'coach' ? esc(String(CURATH.nome || 'o aluno').split(' ')[0]) : 'você', km = `<strong>${nf(t.km, 1)} km</strong>`;
+    const frase = t.tot ? `${per} ${quem} dedicou <strong>${hm(t.tot)}</strong> à saúde${t.km ? ` e correu ${km}` : ''}.` : `${per} ${quem} correu ${km}.`, P = [['Academia', t.acad, COR.academia], ['Corrida', t.cor, COR.corrida], ['Outros', t.out, '#cfcdd8']].filter(x => x[1]);
+    let sem = ''; if (at && !['dia', 'semana'].includes(st.per)) { const a = seg(new Date()), w = tempoDe(em(D.atv, { a, b: mais(a, 6) })), x = [w.tot ? hm(w.tot) + ' de treino' : '', w.km ? nf(w.km, 1) + ' km' : ''].filter(Boolean); if (x.length) sem = `Só nesta semana: ${x.join(' e ')}.`; }
+    const nota = t.tot && t.sem ? `${t.sem} ${t.sem === 1 ? 'treino sem tempo registrado ficou' : 'treinos sem tempo registrado ficaram'} de fora da soma.` : '';
+    return `<section class="card pnl pn-tmp"><p class="fr">${frase}</p>${P.length > 1 ? `<div class="pn-div" aria-hidden="true">${P.map(x => `<i style="flex:${x[1]};background:${x[2]}"></i>`).join('')}</div>` : ''}${P.length ? `<ul class="pn-leg">${P.map(x => `<li><i style="background:${x[2]}"></i>${x[0]} ${hm(x[1])}</li>`).join('')}</ul>` : ''}${sem || nota ? `<p class="pn-dica">${[sem, nota].filter(Boolean).join(' ')}</p>` : ''}</section>`;
+  }
+  // esforço percebido, escala de Borg de 6 a 20
+  const borg = v => v < 8.5 ? 'muito, muito leve' : v < 10.5 ? 'muito leve' : v < 12.5 ? 'leve' : v < 14.5 ? 'um pouco intenso' : v < 16.5 ? 'intenso' : v < 18.5 ? 'muito intenso' : 'máximo';
+  const esfSem = D => semanas(larg < 560 ? 8 : 12).map(s => { const L = D.atv.filter(a => a.iso >= s.ia && a.iso <= s.ib && a.rpe >= 6 && a.rpe <= 20), pv = L.map(a => a.r && mid(a.r.p)).filter(v => v >= 6 && v <= 20); return { iso: s.ia, ib: s.ib, v: media(L.map(a => a.rpe)), n: L.length, pv: media(pv) }; });
+  function qEsforco(D) {
+    const S = esfSem(D), T = S.filter(s => s.n); if (!T.length) return ''; const u = S[S.length - 1], x = u.n ? u : T[T.length - 1], nome = x === u && u.ib >= isoL(new Date()) ? 'Esta semana' : 'Semana de ' + dmy(x.iso);
+    return card('pn-esf', 'Esforço médio da semana', `${nome}: <strong>${nf(x.v, 1)}</strong> · ${borg(x.v)}${x.pv ? ` · previsto ${nf(x.pv, 1)}` : ''}`, '<div class="pn-lin" data-lin="esforco"></div><p class="pn-dica">Escala de Borg: 6 é nenhum esforço, 20 é o máximo.</p>');
+  }
+  window.ATPMarcas = { DIST, lerTempo, ritmoOk, auto: () => marcas(dados()).auto, relogio, marcaEscrita };
+
   // ---------- tela ----------
   const pares = L => { const q = L.filter(Boolean); return q.length === 1 ? q[0].replace('class="card pnl ', 'class="card pnl cheio ') : q.join(''); };
   let larg = 0;
@@ -177,11 +243,12 @@
     const M = musculos(D); larg = root.clientWidth; const nums = qNums(D), semSexo = !CURATH.sexo && !perfil().sexo;
     if (corpo && corpo.el.parentNode) corpo.el.remove();
     root.innerHTML = `${barraPeriodo(D)}${semSexo ? `<div class="pn-sexo"><span>Qual corpo usar no painel?</span>${seg2('sexo', '', [['F', 'Feminino'], ['M', 'Masculino']], 'Corpo do painel')}</div>` : ''}
-      <div class="pn-g">${qSemana(D)}${nums}${qCorpo(!!nums)}${qVolume(D)}${qDias(D)}${pares([qSeries(D), qCarga(D)])}${qConst(D, larg - 36)}${pares([qRitmo(D), qMedidas()])}${qUltimas(D)}</div>`;
+      <div class="pn-g">${qTempo(D)}${qSemana(D)}${nums}${qCorpo(!!nums)}${pares([qKmSem(D), qEsforco(D)])}${qMarcas(D)}${qVolume(D)}${qDias(D)}${pares([qSeries(D), qCarga(D)])}${qConst(D, larg - 36)}${pares([qRitmo(D), qMedidas()])}${qUltimas(D)}</div>`;
     infoMusculo(root, D, M); linhas(root, D); pintaCorpo(root, D, M);
   }
   function linhas(root, D) {
     const c = root.querySelector('[data-lin="carga"]'); if (c) { const P = exComCarga(D).get(st.ex) || []; if (P.length) linha(c, P, { cor: COR.academia, fmt: v => nf(v, 1), un: ' kg', rot: 'Maior carga por treino em ' + st.ex }); }
+    const e = root.querySelector('[data-lin="esforco"]'); if (e) linha(e, esfSem(D).filter(s => s.n).map(s => ({ iso: s.iso, v: s.v, tx: borg(s.v) + (s.pv ? '<br>previsto ' + nf(s.pv, 1) : '') + '<br>' + s.n + (s.n === 1 ? ' treino' : ' treinos') })), { cor: '#cfcdd8', fmt: v => nf(v, 1), lo: 6, hi: 20, tk: [6, 9, 13, 17, 20], pre: 'semana de ', rot: 'Esforço médio por semana, escala de Borg' });
     const r = root.querySelector('[data-lin="ritmo"]'); if (r) linha(r, noPer(D, ritmos(D)), { cor: COR.corrida, fmt: fr, un: '/km', inv: true, rot: 'Ritmo médio por corrida' });
   }
   const abertos = () => [...document.querySelectorAll('[data-painel]')].filter(e => e.offsetParent);
@@ -190,6 +257,7 @@
     const t = e.target.closest('.tabs [data-t]'); if (t && (t.dataset.t === 'a-painel' || t.dataset.t === 'painel')) return setTimeout(renderPainel, 0);
     if (e.target.closest('#m-aluno,#m-coach')) setTimeout(renderPainel, 0);
     const b = e.target.closest('[data-pn]'); if (!b) return; const root = b.closest('[data-painel]'), k = b.dataset.pn, v = b.dataset.v;
+    if (k === 'ir' && v === 'perf') { const s = root.closest('section'); s.querySelector('.tabs [data-t="a-perf"]').click(); setTimeout(() => { const m = document.getElementById('pf-marcas'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
     if (k === 'ir') { const s = root.closest('section'); s.querySelector('.tabs [data-t="' + (s.id === 'coach' ? 'av' : 'a-av') + '"]').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (k === 'foco') { st.foco = v || null; const D = dados(); infoMusculo(root, D, musculos(D)); return; }
     if (k === 'sexo') { const doc = FS.collection('athletes').doc(AID); if (ROLE === 'coach') { CURATH.sexo = v; doc.update({ sexo: v }).catch(() => { }); } else { const p = { ...perfil(), sexo: v }; CURATH.perfil = p; CURATH.fb = CURATH.fb || {}; CURATH.fb._perfil = p; doc.update({ 'fb._perfil': p }).catch(() => { }); } return render(root); }
