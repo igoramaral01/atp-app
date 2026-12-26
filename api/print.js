@@ -63,7 +63,7 @@ function normaliza(d) {
 const resposta = d => { const atividades = normaliza(d); return { e_atividade: atividades.length > 0, ...(atividades[0] || {}), atividades } }; // campos soltos: versão antiga do app ainda aberta no celular
 
 // Modelos em ordem de preferência: se um está lotado, sem cota ou foi desativado, o próximo assume.
-const MODELOS = () => [...new Set([process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'].filter(Boolean))];
+const MODELOS = () => [...new Set([process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter(Boolean))];
 const API = 'https://generativelanguage.googleapis.com/v1beta/models';
 // se o Google trocar todos os nomes de novo, pergunta quais existem hoje
 async function descobre(key) {
