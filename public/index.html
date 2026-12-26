@@ -1257,7 +1257,7 @@ function draw(){const R=RUN;if(!R)return;const f=R.f;saveRun();
   ${shareHtml(R)}
   ${fitBox()}
   </div></div><div class="r-foot"><div class="in"><button class="big" data-r="finish">Enviar e fechar</button></div></div>`;
-  R.popped=1;const BL={6:'Nenhum esforço',7:'Extremamente leve',9:'Muito leve',11:'Leve',13:'Um pouco intenso',15:'Intenso',17:'Muito intenso',19:'Extremamente intenso',20:'Esforço máximo'};
+  R.popped=1;const BL={6:'Muito fácil',9:'Fácil',11:'Relativamente fácil',13:'Ligeiramente cansativo',15:'Cansativo',17:'Muito cansativo',19:'Exaustivo'};
   const br=runner.querySelector('#br'),upd=()=>{R.rpe=+br.value;runner.querySelector('#bv').firstChild.textContent=br.value;let l='';for(const k in BL)if(+br.value>=+k)l=BL[k];runner.querySelector('#bl').textContent=l};br.oninput=upd;upd();runner.querySelector('#bc').oninput=e=>R.fim=e.target.value;return}
  if(R.circ&&R.data[R.i].sets[R.rnd]&&!R.data[R.i].sets[R.rnd].done)R.data[R.i].cur=R.rnd;
  if(R.askFim){const T=R.data.reduce((t,q)=>t+q.sets.length,0),F=R.data.reduce((t,q)=>t+q.sets.filter(k=>k.done).length,0),falta=T-F;

@@ -31,15 +31,16 @@
     atv.sort((a, b) => b.iso.localeCompare(a.iso)); ses.sort((a, b) => b.t - a.t); plano.sort((a, b) => a.iso.localeCompare(b.iso)); st.ini = [atv.length && atv[atv.length - 1].iso, plano.length && plano[0].iso, isoL(new Date())].filter(Boolean).sort()[0]; const ag = L => { const m = {}; for (const x of L) (m[x.iso] = m[x.iso] || []).push(x); return m; }; return { ses, atv, plano, porA: ag(atv), porP: ag(plano) };
   }
   // recuperação: faixas médias dos estudos, em horas (ver FONTES). Antes de "de" = cansado; até "ate" = recuperando; depois = recuperado.
-  // Os cortes da escala de Borg entre leve, moderado e forte são regra prática, não vêm dos artigos.
+  // Cortes pela escala de Borg do treinador: até 12 (muito fácil a relativamente fácil) leve; 13 a 16 (ligeiramente cansativo e cansativo) moderada; 17+ forte.
+  // Tiro já é forte a partir de 15 (cansativo). Regra prática, não vem dos artigos.
   const NIV = [{ n: 'leve', de: 0, ate: 24, t: 'até 24 h' }, { n: 'moderada', de: 24, ate: 48, t: '24 a 48 h' }, { n: 'forte', de: 48, ate: 72, t: '48 a 72 h' }];
   const FONTES = [['Corrida: Stanley e colegas, 2013', 'https://link.springer.com/article/10.1007/s40279-013-0083-4'], ['Força: Morán-Navarro e colegas, 2017', 'https://pubmed.ncbi.nlm.nih.gov/28965198/'], ['Força: revisão de 24 estudos, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11057610/']];
-  const nivBorg = v => v <= 12 ? 0 : v <= 15 ? 1 : 2, borgDe = a => { const v = a.rpe || (a.r && mid(a.r.p)); return v >= 6 && v <= 20 ? v : null; };
+  const nivBorg = v => v < 12.5 ? 0 : v < 16.5 ? 1 : 2, borgDe = a => { const v = a.rpe || (a.r && mid(a.r.p)); return v >= 6 && v <= 20 ? v : null; };
   const ehCorrida = a => { const x = a.r ? (a.r.t || '') + ' ' + (a.r.c || '') : ''; return a.mod === 'corrida' && !a.bike && (!!a.km || /corrid|corrend|rodagem|trote|tiro|fart|tempo run|\d\s*(km|quil)/i.test(x)); };
   function nivCorrida(a) { // tipo do treino + esforço que o aluno marcou (sem ele, o previsto)
     const x = (a.r.t || '') + ' ' + (a.r.c || ''), b = borgDe(a); if (/caminhad/i.test(x) && !/corrid|rodagem|trote|tiro/i.test(x)) return b ? Math.min(1, nivBorg(b)) : 0;
     const tiro = /\btiros?\b|interval|hiit|sprint|\d\s*x\s*\d|simulad|\bprova\b|competi/i.test(x) || /^\s*velocidade/i.test(a.r.t || ''), rit = /fart|ritmad|tempo run|progressiv|res\w*\.?\s*(de\s*)?vel|limiar|long[aã]o|intercalad|ladeira|subida/i.test(x);
-    if (!b) return tiro ? 2 : rit ? 1 : 0; return tiro ? (b >= 14 ? 2 : 1) : rit ? Math.max(1, nivBorg(b)) : nivBorg(b);
+    if (!b) return tiro ? 2 : rit ? 1 : 0; return tiro ? (b > 14.5 ? 2 : 1) : rit ? Math.max(1, nivBorg(b)) : nivBorg(b);
   }
   const SUP = ['peitoral', 'dorsais', 'costas (meio)', 'ombros', 'bíceps', 'tríceps'], INF = ['quadríceps', 'posteriores de coxa', 'glúteos', 'panturrilhas'];
   function gruposEscritos(r) { // academia marcada como feita sem registrar as séries: usa a ficha ou o que está escrito
@@ -245,11 +246,11 @@
     return `<section class="card pnl pn-tmp"><p class="fr">${frase}</p>${P.length > 1 ? `<div class="pn-div" aria-hidden="true">${P.map(x => `<i style="flex:${x[1]};background:${x[2]}"></i>`).join('')}</div>` : ''}${P.length ? `<ul class="pn-leg">${P.map(x => `<li><i style="background:${x[2]}"></i>${x[0]} ${hm(x[1])}</li>`).join('')}</ul>` : ''}${sem || nota ? `<p class="pn-dica">${[sem, nota].filter(Boolean).join(' ')}</p>` : ''}${nota && ROLE === 'athlete' ? '<button type="button" class="mini ghost" data-pn="tempo" style="margin-top:10px">Completar o tempo</button>' : ''}</section>`;
   }
   // esforço percebido, escala de Borg de 6 a 20
-  const borg = v => v < 8.5 ? 'muito, muito leve' : v < 10.5 ? 'muito leve' : v < 12.5 ? 'leve' : v < 14.5 ? 'um pouco intenso' : v < 16.5 ? 'intenso' : v < 18.5 ? 'muito intenso' : 'máximo';
+  const borg = v => v < 8.5 ? 'muito fácil' : v < 10.5 ? 'fácil' : v < 12.5 ? 'relativamente fácil' : v < 14.5 ? 'ligeiramente cansativo' : v < 16.5 ? 'cansativo' : v < 18.5 ? 'muito cansativo' : 'exaustivo';
   const esfSem = D => semanas(larg < 560 ? 8 : 12).map(s => { const L = D.atv.filter(a => a.iso >= s.ia && a.iso <= s.ib && a.rpe >= 6 && a.rpe <= 20), pv = L.map(a => a.r && mid(a.r.p)).filter(v => v >= 6 && v <= 20); return { iso: s.ia, ib: s.ib, v: media(L.map(a => a.rpe)), n: L.length, pv: media(pv) }; });
   function qEsforco(D) {
     const S = esfSem(D), T = S.filter(s => s.n); if (!T.length) return ''; const u = S[S.length - 1], x = u.n ? u : T[T.length - 1], nome = x === u && u.ib >= isoL(new Date()) ? 'Esta semana' : 'Semana de ' + dmy(x.iso);
-    return card('pn-esf', 'Esforço médio da semana', `${nome}: <strong>${nf(x.v, 1)}</strong> · ${borg(x.v)}${x.pv ? ` · previsto ${nf(x.pv, 1)}` : ''}`, '<div class="pn-lin" data-lin="esforco"></div><p class="pn-dica">Escala de Borg: 6 é nenhum esforço, 20 é o máximo.</p>');
+    return card('pn-esf', 'Esforço médio da semana', `${nome}: <strong>${nf(x.v, 1)}</strong> · ${borg(x.v)}${x.pv ? ` · previsto ${nf(x.pv, 1)}` : ''}`, '<div class="pn-lin" data-lin="esforco"></div><p class="pn-dica">Escala de Borg: 6 é muito fácil, 20 é exaustivo.</p>');
   }
   window.ATPMarcas = { DIST, lerTempo, ritmoOk, auto: () => marcas(dados()).auto, relogio, marcaEscrita };
 
