@@ -4,12 +4,11 @@
 const Anthropic = require('@anthropic-ai/sdk');
 
 const N = t => ({ type: [t, 'null'] });
-const SCHEMA = {
+const ATIV = {
   type: 'object', additionalProperties: false,
-  required: ['e_atividade', 'app', 'km', 'tempo_seg', 'pace_seg_km', 'fc_media', 'kcal', 'elevacao_m', 'data', 'tiros'],
+  required: ['app', 'tipo', 'km', 'tempo_seg', 'pace_seg_km', 'fc_media', 'kcal', 'elevacao_m', 'data', 'tiros'],
   properties: {
-    e_atividade: { type: 'boolean' },
-    app: { type: 'string' },
+    app: { type: 'string' }, tipo: { type: 'string', enum: ['corrida', 'caminhada', 'bike', 'academia', 'outro'] },
     km: N('number'), tempo_seg: N('integer'), pace_seg_km: N('integer'),
     fc_media: N('integer'), kcal: N('integer'), elevacao_m: N('integer'),
     data: N('string'),
@@ -21,41 +20,79 @@ const SCHEMA = {
     }
   }
 };
-const PROMPT = `Estes são prints de UMA atividade de corrida/caminhada (apps como Strava, ASICS Runkeeper, Garmin, Nike Run Club, Apple Fitness), em português ou inglês.
-Extraia os números do RESUMO DA ATIVIDADE INTEIRA, nunca de uma parcial, volta ou tiro:
+const SCHEMA = { type: 'object', additionalProperties: false, required: ['atividades'], properties: { atividades: { type: 'array', items: ATIV } } };
+const PROMPT = () => `Estes são prints de atividades físicas (apps como Strava, ASICS Runkeeper, Garmin, Nike Run Club, Apple Fitness, Samsung Health, esteira), em português ou inglês.
+Vários prints podem ser da MESMA atividade (telas diferentes, ou pedaços de uma tela longa): junte tudo em um item só. Se forem atividades DIFERENTES (outra data, outro horário ou outros totais), devolva um item para cada uma, sem pular nenhuma. Se nenhuma imagem for de atividade física, devolva a lista vazia.
+Em cada item, extraia os números da ATIVIDADE INTEIRA, nunca de uma parcial, volta ou tiro:
+- tipo: corrida, caminhada, bike, academia ou outro.
 - km: distância total em km (converta milhas: ×1.609). Use o número exatamente como aparece (ex.: 5,02 → 5.02).
-- tempo_seg: tempo total em segundos (tempo em movimento se houver os dois; "Duration"/"Tempo"/"Moving time"). Ex.: 27:36 → 1656; 1:02:10 → 3730.
+- tempo_seg: tempo total em segundos (tempo em movimento se houver os dois; "Duration"/"Tempo"/"Moving time"). Ex.: 27:36 → 1656; 1:02:10 → 3730; 27m 36s → 1656; 1h 2m → 3720. Não confunda com o relógio do celular no topo da tela nem com o horário em que o treino começou.
 - pace_seg_km: ritmo médio em segundos por km (ex.: 5:30 /km → 330). Se o app mostrar /mi, converta para /km.
 - fc_media: frequência cardíaca média (bpm), kcal: calorias, elevacao_m: ganho de elevação em metros.
-- data: data da atividade no formato AAAA-MM-DD se aparecer (o ano atual é ${new Date().getFullYear()} se não estiver escrito).
+- data: data da atividade no formato AAAA-MM-DD se aparecer (hoje é ${new Date().toISOString().slice(0, 10)}; "hoje" e "ontem" contam; sem ano escrito, use o mais recente que não fique no futuro).
 - tiros: se houver uma tabela de intervalos/tiros/splits com várias repetições da mesma distância curta de trabalho (ex.: 7 × 0,30 km), informe n (quantidade), km (distância de cada tiro) e paces_seg_km (ritmo de cada tiro, em s/km, na ordem). Ignore os trechos de recuperação/descanso. Se não houver, null.
 - app: nome do aplicativo, se der para reconhecer ("" se não).
-- e_atividade: false se as imagens não forem de um resumo de atividade física.
 Use null para qualquer valor que não esteja visível. Não invente nem calcule valores que não aparecem, exceto as conversões de unidade pedidas.`;
 
 const JSON_HINT = `\nResponda SOMENTE com um JSON neste formato (sem texto antes ou depois):
-{"e_atividade":true,"app":"","km":null,"tempo_seg":null,"pace_seg_km":null,"fc_media":null,"kcal":null,"elevacao_m":null,"data":null,"tiros":null}
+{"atividades":[{"app":"","tipo":"corrida","km":null,"tempo_seg":null,"pace_seg_km":null,"fc_media":null,"kcal":null,"elevacao_m":null,"data":null,"tiros":null}]}
 onde tiros, quando existir, é {"n":7,"km":0.3,"paces_seg_km":[240,238]}.`;
+
+// O modelo às vezes devolve "5,02 km" ou "27:36" em vez de número: nada disso pode se perder.
+const numero = v => { if (typeof v === 'number') return isFinite(v) ? v : null; const m = String(v ?? '').replace(/(\d)\s+(?=\d)/g, '$1').match(/\d+(?:[.,]\d+)*/); if (!m) return null; let t = m[0]; if (/,\d+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if ((t.match(/[.,]/g) || []).length > 1) t = t.replace(/[.,](?=.*[.,])/g, ''); const n = parseFloat(t); return isFinite(n) ? n : null };
+const inteiro = v => { if (typeof v === 'string' && /^\s*\d{1,3}([.,]\d{3})+\b/.test(v)) v = v.replace(/[.,]/g, ''); const n = numero(v); return n == null ? null : Math.round(n) };
+const segundos = v => {
+  if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.round(v) : null;
+  const t = String(v ?? '').toLowerCase().trim(); if (!t) return null;
+  let m = t.match(/(\d{1,2}):(\d{2}):(\d{2})/); if (m) return +m[1] * 3600 + +m[2] * 60 + +m[3];
+  m = t.match(/(\d{1,3})[:'’](\d{2})/); if (m) return +m[1] * 60 + +m[2];
+  m = t.match(/^(?:(\d+)\s*h(?:oras?)?)?\s*(?:(\d+)\s*m(?:in\w*)?)?\s*(?:(\d+)\s*s(?:eg\w*)?)?\.?$/); if (m && (m[1] || m[2] || m[3])) return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+  return /^\d+(\.\d+)?$/.test(t) ? Math.round(+t) : null;
+};
+function normaliza(d) {
+  const L = Array.isArray(d) ? d : Array.isArray(d && d.atividades) ? d.atividades : d && d.e_atividade !== false ? [d] : [];
+  const pos = v => v > 0 ? v : null;
+  return L.filter(x => x && typeof x === 'object').map(x => ({
+    app: String(x.app || '').slice(0, 40), tipo: ['corrida', 'caminhada', 'bike', 'academia', 'outro'].includes(x.tipo) ? x.tipo : 'corrida',
+    km: pos(numero(x.km)), tempo_seg: pos(segundos(x.tempo_seg)), pace_seg_km: pos(segundos(x.pace_seg_km)), fc_media: pos(inteiro(x.fc_media)), kcal: pos(inteiro(x.kcal)), elevacao_m: inteiro(x.elevacao_m),
+    data: /^\d{4}-\d{2}-\d{2}/.test(x.data || '') ? x.data.slice(0, 10) : null,
+    tiros: x.tiros && inteiro(x.tiros.n) >= 2 && numero(x.tiros.km) > 0 ? { n: inteiro(x.tiros.n), km: numero(x.tiros.km), paces_seg_km: (x.tiros.paces_seg_km || []).map(segundos).filter(Boolean) } : null
+  })).filter(x => x.km || x.tempo_seg || x.tiros || x.kcal);
+}
+const resposta = d => { const atividades = normaliza(d); return { e_atividade: atividades.length > 0, ...(atividades[0] || {}), atividades } }; // campos soltos: versão antiga do app ainda aberta no celular
+
+// Prova real: distância × ritmo tem de dar o tempo. Se não fecha ou falta número, vale a pena ler de novo.
+const fecha = x => !!(x.km && x.tempo_seg) && (!x.pace_seg_km || Math.abs(x.tempo_seg / x.km - x.pace_seg_km) / x.pace_seg_km <= .05);
+const nota = L => L.length ? L.filter(fecha).length / L.length : 0;
 async function viaGemini(imgs) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY, fim = Date.now() + 45000;
   const parts = imgs.map(u => { const m = u.match(/^data:(image\/\w+);base64,(.+)$/); return { inline_data: { mime_type: m[1], data: m[2] } } });
-  parts.push({ text: PROMPT + JSON_HINT });
+  parts.push({ text: PROMPT() + JSON_HINT });
   const models = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
-  let last = null;
-  for (const model of models) {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
-    });
-    const j = await r.json().catch(() => ({}));
-    if (r.status === 404) { last = j; continue }            // modelo não existe mais: tenta o próximo
-    if (r.status === 429) { const e = new Error('limite'); e.code = 429; throw e }
-    if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Gemini ' + r.status)); e.code = 502; throw e }
-    const txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
-    const m = txt.match(/\{[\s\S]*\}/); if (!m) { const e = new Error('resposta sem JSON'); e.code = 422; throw e }
-    return JSON.parse(m[0]);
+  let erro = null, melhor = null, releu = false; const falha = (msg, code) => { erro = new Error(msg); erro.code = code };
+  for (const model of models) for (let t = 0; t < 2; t++) { // serviço cheio ou resposta quebrada: tenta de novo e depois troca de modelo
+    if (Date.now() > fim - (melhor ? 20000 : 3000)) break;
+    if (t) await new Promise(ok => setTimeout(ok, 900));
+    let r, j;
+    try {
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(Math.min(25000, fim - Date.now())),
+        body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
+      });
+      j = await r.json().catch(() => ({}));
+    } catch (e) { falha('sem resposta do leitor', 502); continue }
+    if (r.status === 404) { falha('modelo ' + model + ' não existe mais', 502); break }
+    if (r.status === 429) { falha('limite', 429); break }
+    if (r.status >= 500) { falha('leitor ocupado (' + r.status + ')', 502); continue }
+    if (!r.ok) { falha((j.error && j.error.message) || ('Gemini ' + r.status), 502); break }
+    const txt = ((j.candidates || [])[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+    const m = txt.match(/[[{][\s\S]*[\]}]/);
+    let L; try { L = normaliza(JSON.parse(m[0])) } catch (e) { falha('resposta sem JSON', 422); continue }
+    if (nota(L) === 1) return L; if (!melhor || nota(L) > nota(melhor) || (nota(L) === nota(melhor) && L.length > melhor.length)) melhor = L;
+    if (releu) return melhor; releu = true; break; // segunda leitura, com o outro modelo
   }
-  const e = new Error('Nenhum modelo Gemini disponível' + (last && last.error ? ': ' + last.error.message : '')); e.code = 502; throw e;
+  if (melhor) return melhor;
+  throw erro || new Error('sem resposta do leitor');
 }
 module.exports = async (req, res) => {
   res.setHeader('cache-control', 'no-store');
@@ -77,15 +114,15 @@ module.exports = async (req, res) => {
   if (orig && !orig.endsWith('//' + host)) return res.status(403).json({ erro: 'Origem não permitida' });
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const imgs = (Array.isArray(b.imgs) ? b.imgs : []).filter(s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(s)).slice(0, 6);
+    const imgs = (Array.isArray(b.imgs) ? b.imgs : []).filter(s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(s)).slice(0, 12);
     if (!imgs.length) return res.status(400).json({ erro: 'Nenhuma imagem recebida' });
     if (process.env.GEMINI_API_KEY) {
-      try { return res.json({ ok: true, dados: await viaGemini(imgs) }) }
-      catch (e) { if (e.code === 429) return res.status(429).json({ erro: 'Muitas leituras agora. Tente em 1 minuto.' }); return res.status(e.code || 500).json({ erro: 'Não consegui ler: ' + e.message }) }
+      try { return res.json({ ok: true, dados: resposta(await viaGemini(imgs)) }) }
+      catch (e) { if (process.env.ANTHROPIC_API_KEY) console.warn('Gemini falhou, usando o Claude:', e.message); else if (e.code === 429) return res.status(429).json({ erro: 'Muitas leituras agora. Tente em 1 minuto.' }); return res.status(e.code || 500).json({ erro: 'Não consegui ler: ' + e.message }) }
     }
     const client = new Anthropic();
     const content = imgs.map(u => { const m = u.match(/^data:(image\/\w+);base64,(.+)$/); return { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } } });
-    content.push({ type: 'text', text: PROMPT });
+    content.push({ type: 'text', text: PROMPT() });
     const r = await client.beta.messages.create({
       model: 'claude-opus-5-5', max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
@@ -94,10 +131,11 @@ module.exports = async (req, res) => {
     });
     if (r.stop_reason === 'refusal') return res.status(422).json({ erro: 'Não consegui ler este print.' });
     const txt = r.content.filter(c => c.type === 'text').map(c => c.text).join('');
-    return res.json({ ok: true, dados: JSON.parse(txt) });
+    return res.json({ ok: true, dados: resposta(JSON.parse(txt)) });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return res.status(429).json({ erro: 'Muitas leituras agora. Tente em 1 minuto.' });
     if (e instanceof Anthropic.APIError) return res.status(502).json({ erro: 'Serviço de leitura indisponível (' + (e.status || '') + ').' });
     return res.status(500).json({ erro: String(e.message || e) });
   }
 };
+module.exports.normaliza = normaliza; module.exports.viaGemini = viaGemini;

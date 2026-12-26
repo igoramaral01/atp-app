@@ -1,1 +1,1 @@
-{ "git": { "deploymentEnabled": { "backups": false } } }
+{ "git": { "deploymentEnabled": { "backups": false } }, "functions": { "api/print.js": { "maxDuration": 60 } } }

@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
       const r = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=100&after=' + after, { headers: { authorization: 'Bearer ' + t.access_token } });
       const L = await r.json(); if (!r.ok) return res.status(r.status).json({ erro: L.message || 'Falha ao ler atividades' });
       const acts = L.map(x => ({ id: x.id, nome: x.name, tipo: x.sport_type || x.type, data: x.start_date_local,
-        km: Math.round((x.distance || 0) / 10) / 100, min: Math.round((x.moving_time || 0) / 6) / 10,
+        km: Math.round((x.distance || 0) / 10) / 100, min: Math.round((x.moving_time || 0) / 60 * 1000) / 1000,
         fc: x.average_heartrate || null, alt: x.total_elevation_gain || 0 }));
       return res.json({ rt: t.refresh_token, acts });
     }

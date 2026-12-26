@@ -16,7 +16,7 @@
   const f1 = v => v == null ? '–' : (Math.round(v * 10) / 10).toLocaleString('pt-BR');
   const isAth = () => typeof ROLE !== 'undefined' && ROLE === 'athlete';
   const doc = () => FS.collection('athletes').doc(AID);
-  const pace = (km, min) => { if (!km || !min) return null; const p = min / km, m = Math.floor(p), s = Math.round((p - m) * 60); return m + ':' + pad(s === 60 ? 59 : s) + '/km' };
+  const pace = (km, min) => { if (!km || !min) return null; const q = Math.round(min / km * 60); return Math.floor(q / 60) + ':' + pad(q % 60) + '/km' };
 
   // ---------------- RELATÓRIO SEMANAL ----------------
   let WK = null; // segunda-feira da semana escolhida
@@ -57,7 +57,7 @@
     const linhas = D.porDia.map(d => d.rows.map(o => { const r = o.r, ds = typeKey(r.t) === 'descanso';
       const pill = ds ? '<span class="pill" style="background:#2a2a30">DESCANSO</span>' : r.s === '✓' ? '<span class="pill p-ok">FEITO</span>' : r.s === '✗' ? '<span class="pill p-no">NÃO FEZ</span>' : '<span class="pill" style="background:#2a2a30;color:#9a9aa3">PENDENTE</span>';
       const ex = (r.ext || []).map(x => `<div class="ob">⌚ ${esc(SRC(x.src))}: ${f1(x.km)} km · ${Math.round(x.min)} min${pace(x.km, x.min) ? ' · ' + pace(x.km, x.min) : ''}${x.fc ? ' · FC ' + Math.round(x.fc) : ''}${x.kcal ? ' · ' + Math.round(x.kcal) + ' kcal' : ''}${x.alt ? ' · ↑' + Math.round(x.alt) + ' m' : ''}${x.tiros ? ' · tiros ' + x.tiros.n + '×' + f1(x.tiros.km) + ' km' + (x.tiros.media ? ' a ' + fmtT(x.tiros.media) + '/km' : '') : ''} <button class="mini ghost" data-rmext="${esc(r.id)}|${esc(x.id)}" style="padding:2px 8px;font-size:11px">remover</button></div>`).join('');
-      return `<div class="rrow"><div class="dt">${d.iso.slice(8)}/${d.iso.slice(5, 7)}<small>${d.n}</small></div><div style="min-width:0"><b>${esc(r.t || '—')}</b><div class="ct">${esc(String(r.c || '').split('\n')[0])}</div>${kmN(r.kmd) ? `<div class="ob">📏 ${f1(kmN(r.kmd))} km${r.r ? ' · esforço ' + esc(r.r) : ''}</div>` : r.r ? `<div class="ob">Esforço ${esc(r.r)}</div>` : ''}${ex}${r.o ? `<div class="ob">💬 ${esc(r.o)}</div>` : ''}</div>${pill}</div>` }).join('')).join('');
+      return `<div class="rrow"><div class="dt">${d.iso.slice(8)}/${d.iso.slice(5, 7)}<small>${d.n}</small></div><div style="min-width:0"><b>${esc(r.t || '—')}</b><div class="ct">${esc(String(r.c || '').split('\n')[0])}</div>${kmN(r.kmd) ? `<div class="ob">📏 ${f1(kmN(r.kmd))} km${r.r ? ' · esforço ' + esc(r.r) : ''}</div>` : r.r ? `<div class="ob">Esforço ${esc(r.r)}</div>` : ''}${kmN(r.min) ? `<div class="ob">⏱ ${tempoF(kmN(r.min))} no total</div>` : ''}${ex}${r.o ? `<div class="ob">💬 ${esc(r.o)}</div>` : ''}</div>${pill}</div>` }).join('')).join('');
     const tp = Object.entries(D.tipos).map(([k, v]) => `<span class="tchip"><i style="background:${v.c}"></i>${esc(k)} ${v.f}/${v.n}</span>`).join('');
     R.innerHTML = `<div class="relnav"><button class="btn" data-rw="-1" aria-label="Semana anterior">‹</button><div><div class="eyebrow">Relatório semanal</div><b>${dm(WK)} a ${dm(addD(WK, 6))}</b></div><button class="btn" data-rw="1" aria-label="Próxima semana">›</button></div>
       <div class="relhero"><div>${ring(D.ader, '#3fd93a')}</div><div><h2 style="margin:0">${esc(nome.split(' ')[0])}, ${D.feitos.length} de ${D.treinos.length} treinos</h2><p style="color:var(--mute);margin:6px 0 0">${esc(frase(D))}</p></div></div>
@@ -123,7 +123,7 @@
     D.porDia.forEach(d => d.rows.forEach(o => { const r = o.r, ds = typeKey(r.t) === 'descanso';
       P.setFont('helvetica', 'normal'); P.setFontSize(9); let desc = P.splitTextToSize((r.t ? r.t + ' — ' : '') + String(r.c || '').replace(/\n/g, ' · '), 88); if (desc.length > 6) { desc = desc.slice(0, 6); desc[5] = desc[5].replace(/\s*\S*$/, '') + '…' }
       const extra = []; (r.ext || []).forEach(x => extra.push(SRC(x.src) + ': ' + [x.km ? f1(x.km) + ' km' : '', x.min > 0 ? Math.round(x.min) + ' min' : '', pace(x.km, x.min) || '', x.fc ? 'FC ' + Math.round(x.fc) : ''].filter(Boolean).join(' · ')));
-      if (r.o) extra.push('Comentário: ' + r.o); P.setFontSize(7.5); const ex = extra.flatMap(t => P.splitTextToSize(t, 88)).slice(0, 6);
+      if (kmN(r.min)) extra.push('Tempo total: ' + tempoF(kmN(r.min))); if (r.o) extra.push('Comentário: ' + r.o); P.setFontSize(7.5); const ex = extra.flatMap(t => P.splitTextToSize(t, 88)).slice(0, 6);
       const h = Math.max(9, 4 + desc.length * 4 + ex.length * 3.4); if (y + h > 280) { novaPag(); head() }
       P.setDrawColor(...LINE); P.line(14, y + h, W - 14, y + h);
       P.setFont('helvetica', 'bold'); P.setFontSize(9); P.setTextColor(20, 20, 24); P.text(d.n + ' ' + d.iso.slice(8) + '/' + d.iso.slice(5, 7), 16, y + 5);
@@ -144,18 +144,28 @@
   }
 
   // ---------------- IMPORTAÇÃO (Strava e arquivos) ----------------
+  const somaK = L => (L || []).filter(x => RUN.test(x.tipo || 'run')).reduce((t, x) => t + (x.km || 0), 0), somaM = L => (L || []).reduce((t, x) => t + (x.min || 0), 0), dec = (v, n) => String(Math.round(v * n) / n);
+  const quase = (a, b, tol) => !a || !b || Math.abs(a - b) / Math.max(a, b) <= tol; // mesma atividade vinda de dois lugares
+  const mesma = (a, b) => (a.km && b.km || a.min && b.min) && quase(a.km, b.km, .03) && quase(a.min, b.min, .05);
+  // modo 'soma' = outra atividade do mesmo dia; 'troca' = corrige o que já estava lá. Nada que já existe some sem o aluno escolher "trocar".
   function aplicarAtividades(acts) {
     const rows = datedRows(); let n = 0, sem = 0; const mud = new Set();
     for (const a of acts) {
-      const iso = String(a.data).slice(0, 10); const o = (a.rowId && rows.find(o => o.r.id === a.rowId)) || rows.find(o => o.iso === iso && o.r.t && typeKey(o.r.t) !== 'descanso' && !(o.r.ext || []).length) || rows.find(o => o.iso === iso && o.r.t && typeKey(o.r.t) !== 'descanso') || rows.find(o => o.iso === iso);
+      const iso = String(a.data).slice(0, 10), treino = o => o.iso === iso && o.r.t && typeKey(o.r.t) !== 'descanso'; const o = a.rowId ? rows.find(o => o.r.id === a.rowId) : rows.find(o => (o.r.ext || []).some(x => String(x.id) === String(a.id))) || rows.find(o => treino(o) && (o.r.ext || []).some(x => mesma(x, a))) || rows.find(o => treino(o) && !(o.r.ext || []).length) || rows.find(treino) || rows.find(o => o.iso === iso);
       if (!o) { sem++; continue }
-      const r = o.r, L = (r.ext || []).filter(x => String(x.id) !== String(a.id) && !(a.src === 'print' && x.src === 'print')); // um print novo substitui o anterior do mesmo dia
-      const novo = true;
-      L.push({ id: a.id, src: a.src, tipo: a.tipo || '', nome: String(a.nome || '').slice(0, 60), km: a.km, min: a.min, fc: a.fc || null, kcal: a.kcal || null, alt: a.alt || null, tiros: a.tiros || null });
-      r.ext = L; const km = L.filter(x => RUN.test(x.tipo || 'run')).reduce((t, x) => t + (x.km || 0), 0);
-      if (km) r.kmd = String(Math.round(km * 100) / 100); if (!r.s) r.s = '✓'; if (novo) n++; mud.add(r) }
-    const ps = [...mud].map(r => athFb(r)); if (mud.size) renderAll(); return { n, sem, salvo: Promise.all(ps).then(L => L.every(x => x !== false)) };
+      const r = o.r, antes = r.ext || [], kA = kmN(r.kmd) || 0, mA = kmN(r.min) || 0;
+      const novo = { id: a.id, src: a.src, tipo: a.tipo || '', nome: String(a.nome || '').slice(0, 60), km: a.km || 0, min: a.min || 0, fc: a.fc || null, kcal: a.kcal || null, alt: a.alt || null, tiros: a.tiros || null };
+      const i = antes.findIndex(x => String(x.id) === String(a.id) || (a.modo !== 'soma' && mesma(x, a))), g = i >= 0 ? antes[i] : null;
+      if (g) for (const k of ['km', 'min', 'fc', 'kcal', 'alt', 'tiros']) if (!novo[k] && a.modo !== 'troca') novo[k] = g[k] || novo[k]; // o que uma fonte não trouxe fica da outra
+      const L = a.modo === 'troca' ? [novo] : g ? antes.map((x, q) => q === i ? novo : x) : [...antes, novo], k1 = somaK(L), m1 = somaM(L);
+      const kX = Math.max(0, kA - somaK(antes)), mX = mA ? Math.max(0, mA - somaM(antes)) : 0; // parte digitada à mão, além dos prints
+      const fica = (A, X, novoT, folga) => a.modo === 'troca' ? novoT || A : a.modo === 'soma' || antes.length ? (X > folga ? X : 0) + novoT : Math.max(novoT, A > novoT * 1.05 ? A : 0);
+      const k2 = fica(kA, kX, k1, .05), m2 = mA ? fica(mA, mX, m1, .05) : m1;
+      r.ext = L; if (k2) r.kmd = dec(k2, 100); r.min = Math.abs(m2 - m1) > .02 ? dec(m2, 1000) : '';
+      if (a.src === 'print' || !r.s) r.s = '✓'; n++; mud.add(r) }
+    const ps = [...mud].map(r => athFb(r)); if (mud.size) renderAll(); return { n, sem, salvo: Promise.all(ps).then(L => L.includes(false) ? false : L.includes('fila') ? 'fila' : true) };
   }
+  window.__aplicar = aplicarAtividades;
   async function syncStrava(manual) {
     const st = CURATH && CURATH.strava; if (!isAth() || !st || !st.rt) return;
     if (!manual && st.ult && Date.now() - st.ult < 30 * 60e3) return; // no máximo a cada 30 min
@@ -178,7 +188,7 @@
     const tp = pts.filter(p => p.t && !isNaN(p.t)); if (tp.length < 2) throw new Error('arquivo sem pontos com horário');
     if (dist == null) { dist = 0; const R = 6371e3, rad = v => v * Math.PI / 180; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; if (a.la == null || b.la == null) continue; const dl = rad(b.la - a.la), dn = rad(b.lo - a.lo); const h = Math.sin(dl / 2) ** 2 + Math.cos(rad(a.la)) * Math.cos(rad(b.la)) * Math.sin(dn / 2) ** 2; dist += 2 * R * Math.asin(Math.sqrt(h)) } }
     const t0 = tp[0].t, t1 = tp[tp.length - 1].t; const tipoTag = x.querySelector('type, Activity'); const tipo = tipoTag ? (tipoTag.getAttribute('Sport') || tipoTag.textContent || 'run') : 'run';
-    return { id: 'f' + t0.getTime(), src: 'arquivo', tipo: /bik|cycl|ride/i.test(tipo) ? 'Ride' : 'Run', nome, data: isoOf(t0), km: Math.round(dist / 10) / 100, min: Math.round((t1 - t0) / 6000) / 10 };
+    return { id: 'f' + t0.getTime(), src: 'arquivo', tipo: /bik|cycl|ride/i.test(tipo) ? 'Ride' : 'Run', nome, data: isoOf(t0), km: Math.round(dist / 10) / 100, min: Math.round((t1 - t0) / 60) / 1000 };
   }
 
   // ---------------- LEMBRETES (push) ----------------
@@ -207,6 +217,7 @@
   // ---------------- LEITURA DE PRINTS (OCR no próprio celular) ----------------
   const tsec = t => { const p = String(t).split(':').map(Number); if (p.some(isNaN)) return null; return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : null };
   const fmtT = s => { if (s == null) return ''; s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(x) };
+  const tempoPadrao = t => String(t).replace(/(\d{1,2})\s*['’′´`]\s*(\d{2})(?!\d)\s*['’′´`"”″]{0,2}/g, '$1:$2').replace(/(\d{1,2})\s*h\s*(\d{2})(?!\s*m|\d)/gi, '$1:$2:00').replace(/(\d{1,2})\s*h(?:rs?|oras?)?\s*(\d{1,2})\s*m(?:in)?\w*(?:\s*(\d{1,2})\s*s(?:eg)?\w*)?/gi, (x, h, m, s) => h + ':' + pad(m) + ':' + pad(s || 0)).replace(/(?<![\d:])(\d{1,3})\s*m(?:in)?\s*(\d{1,2})\s*s(?:eg)?\w*/gi, (x, m, s) => m > 59 ? Math.floor(m / 60) + ':' + pad(m % 60) + ':' + pad(s) : m + ':' + pad(s)).replace(/(?<![\d:.,])(\d{1,3})\s*min(?:utos)?\b(?!\s*\/)/gi, (x, m) => m > 59 ? Math.floor(m / 60) + ':' + pad(m % 60) + ':00' : m + ':00').replace(/(\d)\s*(?:quil[oôó]metros?|kilometers?|kilometres?)\b/gi, '$1 km').replace(/(\d)\s*(?:milhas?|miles?)\b/gi, '$1 mi');
   function lerGenerico(txt) {
     const t = String(txt).replace(/[|]/g, ' ').replace(/(\d)\s*[,.]\s*(\d)/g, '$1,$2'), low = t.toLowerCase(), o = {};
     // ritmo: tempo seguido de /km
@@ -226,7 +237,8 @@
     const fc = low.match(/(\d{2,3})\s*bpm/) || low.match(/(?:fc|frequ[êe]ncia card[íi]aca|heart rate)[^\d]{0,25}(\d{2,3})/); if (fc && +fc[1] >= 60 && +fc[1] <= 220) o.fc = +fc[1];
     const kc = low.match(/(\d[\d.]{1,5})\s*(?:kcal|cal\b|calorias)/) || low.match(/calorias[^\d]{0,20}(\d{2,4})/); if (kc) o.kcal = parseInt(kc[1].replace('.', ''));
     const el = low.match(/(?:eleva[çc][ãa]o|ganho|elev\.?)[^\d]{0,25}(\d{1,4})\s*m\b/) || low.match(/(\d{1,4})\s*m\b[^\n]{0,15}(?:eleva|ganho)/); if (el) o.alt = +el[1];
-    if (o.km && o.seg) o.pace = o.seg / o.km; // ritmo médio do treino todo, não o do tiro
+    if (km.length > 1 && o.seg && o.pace) { const der = o.seg / o.pace, k = km.find(v => Math.abs(v - der) / der < .05); if (k) o.km = k }
+    fechaConta(o); if (o.km && o.seg) o.pace = o.seg / o.km; // ritmo médio do treino todo, não o do tiro
     if (!o.km && o.pace && o.seg) o.km = Math.round(o.seg / o.pace * 100) / 100;
     if (!o.seg && o.pace && o.km) o.seg = o.pace * o.km;
     if (!o.pace && o.km && o.seg) o.pace = o.seg / o.km;
@@ -269,6 +281,26 @@
     }
     return null;
   }
+  // Blocos "número + nome" (Strava, Garmin, Nike, Runkeeper, Apple): casa a linha dos nomes com a dos números, acima ou abaixo
+  const NOMES = [['pace', /min\s*\/\s*km|ritmo|pace/], ['km', /dist[âaã]ncia|distance|quil[oôó]metros?|kil?ometers?|(?<![\/\d,.]\s?)\bkm\b/], ['dur', /tempo|dura[çc][ãa]o|duration|\btime\b/], ['x', /calorias?|quilocalorias|\bk?cal\b|\bfc\b|freq|card[íi]aca|bpm|eleva|\belev|ganho|subida|passos|cad[êe]ncia|steps|heart/]];
+  function lerPares(lines) {
+    const rot = l => { l = l.toLowerCase(); if (/parcia|splits|voltas|\blaps?\b|interval/.test(l)) return []; const L = []; for (const [k, re] of NOMES) for (const m of l.matchAll(new RegExp(re.source, 'g'))) L.push([m.index, k, m.index + m[0].length]);
+      L.sort((a, b) => a[0] - b[0]); return L.filter((x, i) => !i || x[0] > L[i - 1][2] + 2 || (x[1] !== L[i - 1][1] && !/ganho|freq|fc/.test(l.slice(L[i - 1][0], L[i - 1][2])))).map(x => x[1]) };
+    const val = l => [...l.toLowerCase().matchAll(/\d{1,2}:\d{2}(?::\d{2})?|\d+(?:[.,]\d+)?/g)].map(m => m[0]);
+    const casa = (R, V) => { if (!R.length || R.length !== V.length || !R.some(k => k !== 'x')) return null; const o = {};
+      for (let i = 0; i < R.length; i++) { const v = V[i], t = v.includes(':'), sg = t ? tsec(v) : null;
+        if (R[i] === 'km') { if (t) return null; o.km = parseFloat(v.replace(',', '.')); if (!/[.,]/.test(v)) o.inteiro = true } else if (R[i] === 'dur') { if (!t) return null; o.seg = sg } else if (R[i] === 'pace') { if (!t || sg < 120 || sg > 1800) return null; o.pace = sg } else if (t) return null }
+      return o };
+    const lados = [-1, 1].map(d => { const o = {}; let n = 0; lines.forEach((l, i) => { const c = casa(rot(l), val(lines[i + d] || '')); if (c && !val(l).length) { for (const k in c) if (o[k] == null) o[k] = c[k], n++ } }); return { o, n } });
+    const { o, n } = lados[0].n > lados[1].n ? lados[0] : lados[1]; return n > 1 && (o.km || o.seg) ? fechaConta(o) : null;
+  }
+  // distância × ritmo = tempo. Se não fecha, tenta a vírgula perdida na leitura (470 → 4,70); se nem assim, avisa o aluno
+  function fechaConta(o) {
+    if (o.km && o.seg && o.pace) { const der = o.seg / o.pace, k = [o.km, o.km / 10, o.km / 100].find(v => Math.abs(v - der) / der < .05); if (k) o.km = Math.round(k * 100) / 100; else o.duvida = true }
+    else if (o.km && o.seg && o.seg / o.km < 140) { delete o.seg; if (o.inteiro) o.duvida = true } // era o ritmo, não o tempo: melhor pedir ao aluno
+    if (!o.seg && o.km && o.pace) { o.seg = Math.round(o.km * o.pace); o.calc = true } if (!o.km && o.seg && o.pace) o.km = Math.round(o.seg / o.pace * 100) / 100;
+    delete o.inteiro; return o;
+  }
   // Tabela de tiros (Intervals/Splits): várias linhas com a mesma distância curta.
   function lerTiros(txt, low) {
     if (!/interval|splits|parciais|tiros|voltas|laps/.test(low)) return null;
@@ -285,14 +317,15 @@
     return { n: +n, km: +dist, paces, media: paces.length ? paces.reduce((a, b) => a + b, 0) / paces.length : null };
   }
   function lerTexto(txt) {
+    txt = tempoPadrao(txt); txt = txt.replace(/^\s*[^\n]*/, l => /km|dist|ritmo|pace/i.test(l) ? l : ' '); // tira o relógio do topo da tela
     const lines = String(txt).split('\n').map(l => l.trim()).filter(Boolean), low = String(txt).toLowerCase();
-    const R = lerResumo(lines), T = lerTiros(txt, low), D = lerData(low);
+    const R = lerPares(lines) || lerResumo(lines), T = lerTiros(txt, low), D = lerData(low);
     let o = R || {};
     if (!R) { // sem resumo em linha: leitura genérica, ignorando as distâncias dos tiros
       const g = lerGenerico(T ? txt.replace(/\d+[.,]\d+\s*km\b(?!\s*\/)/gi, ' ') : txt);
       o = T ? { fc: g.fc, kcal: g.kcal, alt: g.alt } : g;
     } else { const g = lerGenerico(txt); if (!o.fc) o.fc = g.fc; if (!o.alt) o.alt = g.alt; if (!o.kcal) o.kcal = g.kcal }
-    if (o.km && o.seg && !o.pace) o.pace = o.seg / o.km;
+    if (o.km && o.seg && !o.pace) o.pace = o.seg / o.km; if (o.alt && o.alt > (o.km || 5) * 120) delete o.alt;
     if (T) o.tiros = T; if (D) o.data = D;
     return o;
   }
@@ -300,93 +333,115 @@
   // remover uma atividade importada (print/arquivo) de um dia
   window.removerExt = function (rowId, extId) {
     for (const m of months) for (const r of m.rows) if (r.id === rowId && r.ext) {
-      r.ext = r.ext.filter(x => String(x.id) !== String(extId)); const km = r.ext.filter(x => RUN.test(x.tipo || 'run')).reduce((t, x) => t + (x.km || 0), 0);
-      r.kmd = km ? String(Math.round(km * 100) / 100) : ''; if (!r.ext.length) r.ext = null;
+      const kX = Math.max(0, (kmN(r.kmd) || 0) - somaK(r.ext)), mA = kmN(r.min) || 0, mX = mA ? Math.max(0, mA - somaM(r.ext)) : 0;
+      r.ext = r.ext.filter(x => String(x.id) !== String(extId)); const km = somaK(r.ext) + (kX > .05 ? kX : 0), mn = mX > .05 ? somaM(r.ext) + mX : 0;
+      r.kmd = km ? dec(km, 100) : ''; r.min = mn ? dec(mn, 1000) : ''; if (!r.ext.length) r.ext = null;
       if (isAth()) athFb(r); else if (typeof save === 'function') save(); renderAll(); return true }
     return false };
   document.addEventListener('click', e => { const b = e.target.closest('[data-rmext]'); if (!b) return; const [rid, xid] = b.dataset.rmext.split('|');
     if (confirm('Remover esta atividade importada? Os km do dia serão recalculados.')) removerExt(rid, xid) });
   let TESS = null;
   const loadTess = () => TESS || (TESS = new Promise((ok, no) => { if (window.Tesseract) return ok(window.Tesseract); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => ok(window.Tesseract); s.onerror = () => { TESS = null; no(new Error('sem internet para carregar o leitor')) }; document.head.appendChild(s) }));
-  async function prepImg(file) { // aumenta contraste e tamanho para ler melhor (inclusive prints em modo escuro)
+  async function prepImg(file, larg) { // aumenta contraste e tamanho para ler melhor (inclusive prints em modo escuro)
     const url = URL.createObjectURL(file), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url });
-    const sc = Math.min(2, 2000 / Math.max(im.width, im.height)) || 1, c = document.createElement('canvas'); c.width = im.width * sc; c.height = im.height * sc;
+    const sc = larg ? Math.min(2, larg / im.width) : Math.min(2, 2000 / Math.max(im.width, im.height)) || 1, c = document.createElement('canvas'); c.width = im.width * sc; c.height = im.height * sc;
     const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height), a = d.data; let sum = 0;
     for (let i = 0; i < a.length; i += 4) { const y = .3 * a[i] + .59 * a[i + 1] + .11 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = y; sum += y }
     if (sum / (a.length / 4) < 120) for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = 255 - a[i]; // fundo escuro → inverte
     g.putImageData(d, 0, 0); return { c, thumb: url };
   }
-  function diasRecentes() { const hoje = isoOf(new Date()), ini = isoOf(addD(new Date(), -21));
-    return datedRows().filter(o => o.iso >= ini && o.iso <= hoje && o.r.t && typeKey(o.r.t) !== 'descanso').reverse() }
+  function diasRecentes() { const hoje = isoOf(new Date()), ini = isoOf(addD(new Date(), -120));
+    return datedRows().filter(o => o.iso >= ini && o.iso <= hoje && (o.r.t || o.r.c)).reverse() }
   // leitura com IA no servidor (/api/print). Se não estiver disponível, cai no leitor do celular (Tesseract).
-  async function shrinkB64(file) { const url = URL.createObjectURL(file), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url });
-    const sc = Math.min(1, 1568 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
-    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .85) }
-  async function lerComIA(files) {
-    const imgs = []; for (const f of files.slice(0, 6)) imgs.push(await shrinkB64(f));
-    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
-    try { const r = await fetch('/api/print', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ imgs }), signal: ctl.signal });
-      const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) { const e = new Error(j.erro || 'falha na leitura'); e.status = r.status; throw e }
-      const d = j.dados || {}, o = {}; if (d.e_atividade === false) o.naoAtividade = true;
-      if (d.km > 0 && d.km < 400) o.km = d.km; if (d.tempo_seg > 0) o.seg = d.tempo_seg; if (d.pace_seg_km > 0) o.pace = d.pace_seg_km;
-      if (!o.km && o.seg && o.pace) o.km = Math.round(o.seg / o.pace * 100) / 100; if (!o.seg && o.km && o.pace) o.seg = Math.round(o.km * o.pace);
-      if (d.fc_media >= 40 && d.fc_media <= 230) o.fc = d.fc_media; if (d.kcal > 0) o.kcal = d.kcal; if (d.elevacao_m >= 0 && d.elevacao_m != null) o.alt = d.elevacao_m;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(d.data || '')) o.data = d.data;
-      if (d.tiros && d.tiros.n >= 2 && d.tiros.km > 0) { const P = (d.tiros.paces_seg_km || []).filter(v => v > 60 && v < 1500); o.tiros = { n: d.tiros.n, km: d.tiros.km, paces: P, media: P.length ? P.reduce((a, b) => a + b, 0) / P.length : null } }
-      o.app = d.app || ''; return o } finally { clearTimeout(to) } }
-  let TIROS = null;
+  // print longo (tela rolada) vai em pedaços: reduzido inteiro, os números ficariam ilegíveis
+  async function pedacos(file) { const url = URL.createObjectURL(file), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('não consegui abrir a imagem')); im.src = url });
+    const W = im.naturalWidth, H = im.naturalHeight, alt = W * 2.3, n = Math.min(5, Math.max(1, Math.ceil((H - W * .2) / (alt - W * .2)))), h = n === 1 ? H : (H + (n - 1) * W * .2) / n, out = [];
+    for (let i = 0; i < n; i++) { const y = i * (h - W * .2), sc = Math.min(1, 1700 / Math.max(W, h)), c = document.createElement('canvas'); c.width = Math.round(W * sc); c.height = Math.round(h * sc); c.getContext('2d').drawImage(im, 0, y, W, h, 0, 0, c.width, c.height); out.push(c.toDataURL('image/jpeg', .85)) }
+    URL.revokeObjectURL(url); return out }
+  const TIPOS = { corrida: 'Run', caminhada: 'Walk', bike: 'Ride', academia: 'Workout', outro: 'Workout' };
+  function daIA(d) { const o = { tipo: TIPOS[d.tipo] || 'Run' };
+    if (d.km > 0 && d.km < 400) o.km = d.km; if (d.tempo_seg > 0 && d.tempo_seg < 86400) o.seg = d.tempo_seg; if (d.pace_seg_km > 0) o.pace = d.pace_seg_km;
+    if (o.km && o.seg && o.pace && Math.abs(o.seg / o.km - o.pace) / o.pace > .05) o.duvida = true; // os três números do print têm de fechar entre si
+    if (!o.km && o.seg && o.pace) o.km = Math.round(o.seg / o.pace * 100) / 100; if (!o.seg && o.km && o.pace) { o.seg = Math.round(o.km * o.pace); o.calc = true }
+    if (d.fc_media >= 40 && d.fc_media <= 230) o.fc = d.fc_media; if (d.kcal > 0) o.kcal = d.kcal; if (d.elevacao_m >= 0 && d.elevacao_m != null) o.alt = d.elevacao_m;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d.data || '')) o.data = d.data;
+    if (d.tiros && d.tiros.n >= 2 && d.tiros.km > 0) { const P = (d.tiros.paces_seg_km || []).filter(v => v > 60 && v < 1500); o.tiros = { n: d.tiros.n, km: d.tiros.km, paces: P, media: P.length ? P.reduce((a, b) => a + b, 0) / P.length : null } }
+    return o }
+  function juntar(L) { const out = []; for (const o of L) { const j = out.find(x => (!x.data || !o.data || x.data === o.data) && ((x.km && o.km || x.seg && o.seg) ? quase(x.km, o.km, .02) && quase(x.seg, o.seg, .03) : !(x.km || x.seg) || !(o.km || o.seg))); if (j) { for (const k in o) if (j[k] == null) j[k] = o[k] } else out.push({ ...o }) } return out }
+  async function lerComIA(files, diz) {
+    const imgs = []; for (const f of files) imgs.push(...await pedacos(f)); const lotes = []; let lote = [], tam = 0; // o servidor aceita até 4,5 MB por envio
+    for (const u of imgs) { if (lote.length && (lote.length >= 8 || tam + u.length > 38e5)) { lotes.push(lote); lote = []; tam = 0 } lote.push(u); tam += u.length } if (lote.length) lotes.push(lote);
+    const L = []; for (let i = 0; i < lotes.length; i++) { if (lotes.length > 1) diz(`Lendo os prints… parte ${i + 1} de ${lotes.length}`);
+      for (let t = 0; ; t++) { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
+        try { const r = await fetch('/api/print', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ imgs: lotes[i] }), signal: ctl.signal });
+          const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) { const e = new Error(j.erro || 'falha na leitura'); e.status = r.status; throw e }
+          const d = j.dados || {}; L.push(...(Array.isArray(d.atividades) ? d.atividades : d.e_atividade === false ? [] : [d]).map(daIA)); break }
+        catch (e) { if (t || e.status === 503 || e.status === 403 || e.name === 'AbortError') throw e; await new Promise(k => setTimeout(k, e.status === 429 ? 4000 : 1200)) } finally { clearTimeout(to) } } }
+    return juntar(L) }
+  async function lerNoCelular(fs, diz) { diz('Carregando leitor…'); const T = await loadTess(), tx = [];
+    // número muito grande (Nike) ou muito pequeno se perde num tamanho só: se faltar km ou tempo, lê de novo em outros tamanhos
+    for (let i = 0; i < fs.length; i++) { let melhor = null; for (const larg of [0, 500, 1500]) { const { c } = await prepImg(fs[i], larg);
+      const r = await Promise.race([new Promise((_, no) => setTimeout(() => no(new Error('a leitura demorou demais')), 90000)), T.recognize(c, 'por+eng', { logger: x => { if (x.status === 'recognizing text') diz(`Lendo print ${i + 1} de ${fs.length}… ${Math.round(x.progress * 100)}%`) } })]).catch(e => { if (melhor == null) throw e; return null }); if (!r) break;
+      const o = lerTexto(r.data.text), nt = (o.km ? 2 : 0) + (o.seg ? 2 : 0) - (o.duvida ? 1 : 0) - (o.calc ? 1 : 0); if (!melhor || nt > melhor.nt) melhor = { nt, t: r.data.text }; if (nt >= 4 || o.tiros) break }
+      tx.push(melhor.t) }
+    window.__ocrTxt = tx.join('\n'); return porTexto(tx) }
+  function porTexto(tx) { const L = tx.map(lerTexto), cheias = juntar(L.filter(o => o.km && o.seg)); if (cheias.length > 1) return cheias; const o = lerTexto(tx.join('\n')); return o.km || o.seg || o.tiros ? [{ ...o, ...(cheias[0] ? { km: cheias[0].km, seg: cheias[0].seg, pace: cheias[0].pace } : {}) }] : [] }
+  window.__print = { daIA, juntar, porTexto, pedacos, prepImg };
   function openPrint() {
-    TIROS = null;
     const old = document.getElementById('pr-m'); if (old) old.remove();
-    const ds = diasRecentes(), hoje = isoOf(new Date()), fr = (typeof FBROW !== 'undefined' && FBROW) || null; const def = ((fr && ds.find(o => o.r === fr)) || ds.find(o => o.iso === hoje && !(o.r.ext || []).length) || ds.find(o => o.iso === hoje) || ds[0] || {}).r;
-    const m = document.createElement('div'); m.id = 'pr-m'; m.className = 'prm';
-    m.innerHTML = `<div class="prb" role="dialog" aria-label="Enviar print do treino"><div class="eyebrow">Print do treino</div><h2 style="margin:4px 0 8px">Strava ou ASICS Runkeeper</h2>
-      <p style="color:var(--mute);font-size:14px;margin:0 0 10px">Envie o print da tela de resumo da atividade (pode ser mais de um). Os números são lidos aqui no seu celular.</p>
+    const ds = diasRecentes(), hoje = isoOf(new Date()), desc = o => typeKey(o.r.t) === 'descanso', fr = (typeof FBROW !== 'undefined' && FBROW) || null, def = ((fr && ds.find(o => o.r.id === fr.id)) || ds.find(o => o.iso === hoje && !desc(o) && !(o.r.ext || []).length) || ds.find(o => o.iso === hoje && !desc(o)) || ds.find(o => !desc(o)) || ds[0] || { r: {} }).r;
+    const m = document.createElement('div'); m.id = 'pr-m'; m.className = 'prm'; let AT = [{}], lendo = false; const base = Date.now();
+    m.innerHTML = `<div class="prb" role="dialog" aria-modal="true" aria-label="Enviar print do treino"><div class="eyebrow">Print do treino</div><h2 style="margin:4px 0 8px">Anexar print</h2>
+      <p style="color:var(--mute);font-size:14px;margin:0 0 10px">Envie a tela de resumo da atividade, com distância e tempo. Pode mandar vários prints de uma vez.</p>
       <label class="btn b-ok" style="display:inline-block;cursor:pointer">📷 Escolher print(s)<input type="file" id="pr-f" accept="image/*" multiple hidden></label>
-      <div id="pr-th" class="prth"></div><div id="pr-tr" style="font-size:13px;margin-top:8px"></div><div id="pr-st" style="font-size:13px;color:var(--mute);margin:8px 0"></div>
-      <div class="prg"><label>Dia do treino<select id="pr-d">${ds.map(o => `<option value="${esc(o.r.id)}" data-iso="${o.iso}" ${o.r === def ? 'selected' : ''}>${o.iso.slice(8)}/${o.iso.slice(5, 7)} · ${esc(o.r.t)}${(o.r.ext || []).length ? ' (já tem print)' : ''}</option>`).join('') || '<option value="">Nenhum treino nos últimos dias</option>'}</select></label>
-      <label>Distância (km)<input id="pr-km" inputmode="decimal" placeholder="Ex.: 5,02"></label>
-      <label>Tempo (h:mm:ss)<input id="pr-t" inputmode="numeric" placeholder="Ex.: 27:36"></label>
-      <label>Ritmo médio (/km)<input id="pr-p" placeholder="automático" readonly></label>
-      <label>FC média (bpm)<input id="pr-fc" inputmode="numeric"></label>
-      <label>Calorias<input id="pr-kc" inputmode="numeric"></label>
-      <label>Elevação (m)<input id="pr-el" inputmode="numeric"></label></div>
+      <div id="pr-th" class="prth"></div><div id="pr-st" role="status" style="font-size:14px;color:var(--mute);margin:10px 0"></div><div id="pr-l"></div>
       <p style="font-size:12px;color:var(--mute)">Confira os números antes de salvar e corrija se algum vier errado.</p>
       <div class="row" style="margin-top:8px"><button class="btn b-ok" id="pr-ok">Salvar no treino</button><button class="btn" id="pr-x">Cancelar</button></div></div>`;
-    document.body.appendChild(m);
-    const $ = id => document.getElementById(id), upP = () => { const k = num($('pr-km').value), s = tsec($('pr-t').value); $('pr-p').value = k && s ? fmtT(s / k) + '/km' : '' };
-    $('pr-km').oninput = upP; $('pr-t').oninput = upP; $('pr-x').onclick = () => m.remove(); m.onclick = e => { if (e.target === m) m.remove() };
+    document.body.appendChild(m); const $ = id => document.getElementById(id), diz = (t, c) => { $('pr-st').textContent = t; $('pr-st').style.color = c || '' }, br = v => String(Math.round(v * 100) / 100).replace('.', ',');
+    const linhaDe = id => (ds.find(o => o.r.id === id) || {}).r, el = i => m.querySelector(`.prat[data-i="${i}"]`);
+    function desenha() {
+      $('pr-l').innerHTML = AT.map((o, i) => `<div class="prat" data-i="${i}">${AT.length > 1 ? `<h3>Atividade ${i + 1}<button type="button" class="mini ghost" data-tira="${i}">tirar</button></h3>` : ''}<div class="prg">
+        <label>Dia do treino<select data-k="dia">${ds.map(d => `<option value="${esc(d.r.id)}" data-iso="${d.iso}">${d.iso.slice(8)}/${d.iso.slice(5, 7)} · ${desc(d) ? 'Descanso (treino extra)' : esc(d.r.t || 'Treino')}${(d.r.ext || []).length ? ' · já tem print' : ''}</option>`).join('') || '<option value="">Nenhum treino nos últimos meses</option>'}</select></label>
+        <label class="cheia">Distância (km)<input data-k="km" inputmode="decimal" placeholder="Ex.: 5,02"></label><div class="cheia" style="font-size:12px;color:var(--mute)">Tempo<div class="hms" data-k="t">${HMS}</div></div>
+        <label>Ritmo médio (/km)<input data-k="p" placeholder="automático" readonly tabindex="-1"></label><label>FC média (bpm)<input data-k="fc" inputmode="numeric"></label><label>Calorias<input data-k="kc" inputmode="numeric"></label><label>Elevação (m)<input data-k="el" inputmode="numeric"></label></div>
+        ${o.tiros ? `<p style="font-size:13px;margin:10px 0 0"><b>Tiros:</b> ${o.tiros.n} × ${br(o.tiros.km)} km${o.tiros.media ? ' · ritmo médio ' + fmtT(o.tiros.media) + '/km' : ''}</p>` : ''}<p class="prav" hidden></p><div class="prja"></div></div>`).join('');
+      AT.forEach((o, i) => { const e = el(i), g = k => e.querySelector(`[data-k="${k}"]`), op = o.dia ? { r: { id: o.dia } } : o.data ? ds.find(d => d.iso === o.data && d.r.id === def.id) || ds.find(d => d.iso === o.data && !desc(d)) || ds.find(d => d.iso === o.data) : null; o.semDia = !!o.data && !op; o.dia = op ? op.r.id : def.id || '';
+        g('dia').value = o.dia; if (o.km) g('km').value = br(o.km); porHms(g('t'), o.seg); if (o.fc) g('fc').value = Math.round(o.fc); if (o.kcal) g('kc').value = Math.round(o.kcal); if (o.alt) g('el').value = Math.round(o.alt); confere(i) }) }
+    // relê a tela para a memória, mostra o ritmo, os avisos e pergunta o que fazer se o dia já tem registro
+    function confere(i) { const o = AT[i], e = el(i), g = k => e.querySelector(`[data-k="${k}"]`), int = k => { const v = g(k).value.replace(/[^\d]/g, ''); return v ? +v : null };
+      o.dia = g('dia').value; o.km = kmN(g('km').value) || null; o.seg = lerHms(g('t')); o.fc = int('fc'); o.kcal = int('kc'); o.alt = int('el'); g('p').value = o.km && o.seg ? fmtT(o.seg / o.km) + '/km' : '';
+      const rit = o.km && o.seg ? o.seg / o.km : null, av = [o.semDia ? `O print é de ${o.data.slice(8)}/${o.data.slice(5, 7)}, mas não achei treino nesse dia. Confira o dia.` : '', o.duvida ? 'A distância, o tempo e o ritmo do print não fecham entre si. Confira.' : '', o.calc ? 'O tempo não aparece no print: calculei pelo ritmo.' : '', rit && o.tipo !== 'Ride' && (rit < 140 || rit > 1500) ? 'Esse ritmo não parece certo. Confira a distância e o tempo.' : ''].filter(Boolean);
+      const p = e.querySelector('.prav'); p.hidden = !av.length; p.textContent = av.join(' ');
+      const r = linhaDe(o.dia), J = e.querySelector('.prja'), outro = AT.slice(0, i).some(x => x.dia === o.dia); if (!r || outro) { J.innerHTML = ''; o.modo = 'soma'; return }
+      const A = runAgg(r), kA = A.km, mA = A.min; if (!kA && !mA) { J.innerHTML = ''; o.modo = 'troca'; return }
+      const rp = (r.ext || []).find(x => mesma(x, { km: o.km, min: o.seg ? o.seg / 60 : 0 })); if (rp && (o.km || o.seg)) { if (!o.escolheu) o.modo = 'igual'; J.innerHTML = `Esse print parece já estar neste treino (<b>${[rp.km ? br(rp.km) + ' km' : '', rp.min ? fmtT(rp.min * 60) : ''].filter(Boolean).join(' · ')}</b>).<div><button type="button" data-modo="igual" aria-pressed="${o.modo !== 'soma'}">É o mesmo<br><b>não somar</b></button><button type="button" data-modo="soma" aria-pressed="${o.modo === 'soma'}">É outro treino<br><b>somar</b></button></div>`; return }
+      const igual = mesma({ km: kA, min: mA }, { km: o.km, min: o.seg ? o.seg / 60 : 0 }) || !(r.ext || []).length; if (!o.escolheu || o.modo === 'igual') o.modo = igual ? 'troca' : 'soma'; const tx = (k, s) => [k ? br(k) + ' km' : '', s ? fmtT(s) : ''].filter(Boolean).join(' · ');
+      J.innerHTML = `Esse treino já tem <b>${tx(kA, mA * 60)}</b>.<div><button type="button" data-modo="soma" aria-pressed="${o.modo === 'soma'}">Somar<br><b>${tx(kA + (o.km || 0), mA * 60 + (o.seg || 0))}</b></button><button type="button" data-modo="troca" aria-pressed="${o.modo === 'troca'}">Trocar por<br><b>${tx(o.km || kA, o.seg || mA * 60)}</b></button></div>` }
+    const todos = () => AT.forEach((_, i) => confere(i));
+    desenha(); $('pr-l').addEventListener('input', e => { const o = AT[+e.target.closest('.prat').dataset.i]; o.duvida = o.calc = false; if (e.target.dataset.k === 'dia') { o.semDia = false; o.escolheu = false } avisou = false; todos() });
+    $('pr-l').addEventListener('click', e => { const t = e.target.closest('[data-tira]'), q = e.target.closest('[data-modo]'); if (t) { AT.splice(+t.dataset.tira, 1); desenha() } if (q) { const o = AT[+q.closest('.prat').dataset.i]; o.modo = q.dataset.modo; o.escolheu = true; todos() } });
+    let avisou = false; $('pr-x').onclick = () => m.remove(); m.onclick = e => { if (e.target === m && !AT.some(o => o.km || o.seg) && !lendo) m.remove() }; // toque fora não descarta números já lidos
     $('pr-f').onchange = async e => {
-      const fs = [...e.target.files]; if (!fs.length) return; e.target.value = ''; $('pr-th').innerHTML = ''; $('pr-tr').innerHTML = ''; $('pr-st').style.color = '';
+      const fs = [...e.target.files]; if (!fs.length || lendo) return; e.target.value = ''; lendo = true; avisou = false; $('pr-ok').disabled = true; $('pr-th').innerHTML = '';
       fs.forEach((f, i) => $('pr-th').insertAdjacentHTML('beforeend', `<img src="${URL.createObjectURL(f)}" alt="print ${i + 1}">`));
-      let o = null, via = 'IA';
-      $('pr-st').textContent = 'Lendo o print…';
-      try { o = await lerComIA(fs) } catch (er) { o = null; if (er.status && er.status !== 503 && er.status !== 502 && er.status !== 429) console.warn('IA:', er.message) }
-      if (!o) { via = 'celular'; let txt = '';
-        try { $('pr-st').textContent = 'Carregando leitor…'; const T = await loadTess();
-          for (let i = 0; i < fs.length; i++) { const { c } = await prepImg(fs[i]);
-            const r = await Promise.race([new Promise((_, no) => setTimeout(() => no(new Error('a leitura demorou demais')), 120000)), T.recognize(c, 'por+eng', { logger: x => { if (x.status === 'recognizing text') $('pr-st').textContent = `Lendo print ${i + 1} de ${fs.length}… ${Math.round(x.progress * 100)}%` } })]);
-            txt += '\n' + r.data.text }
-          window.__ocrTxt = txt; o = lerTexto(txt) } catch (er) { $('pr-st').textContent = 'Não consegui ler: ' + er.message + '. Preencha os números à mão.'; return } }
-      ['pr-km', 'pr-t', 'pr-fc', 'pr-kc', 'pr-el'].forEach(id => $(id).value = '');
-      if (o.km) $('pr-km').value = String(Math.round(o.km * 100) / 100).replace('.', ','); if (o.seg) $('pr-t').value = fmtT(o.seg);
-      if (o.fc) $('pr-fc').value = o.fc; if (o.kcal) $('pr-kc').value = o.kcal; if (o.alt != null) $('pr-el').value = o.alt; upP();
-      TIROS = o.tiros || null; if (o.data) { const op = [...$('pr-d').options].find(x => x.dataset.iso === o.data); const cur = $('pr-d').selectedOptions[0]; if (op && (!cur || cur.dataset.iso !== o.data)) $('pr-d').value = op.value }
-      $('pr-tr').innerHTML = TIROS ? `<b>Tiros detectados:</b> ${TIROS.n} × ${String(TIROS.km).replace('.', ',')} km${TIROS.media ? ' · pace médio dos tiros ' + fmtT(TIROS.media) + '/km (' + TIROS.paces.map(fmtT).join(', ') + ')' : ''}` : '';
-      $('pr-st').textContent = o.naoAtividade ? 'Esse print não parece ser o resumo de uma atividade. Envie a tela de resumo do Strava/Runkeeper ou preencha à mão.'
-        : o.km || o.seg ? 'Pronto! Confira os números abaixo' + (via === 'celular' ? ' (lidos no celular: confira com atenção)' : '') + '.'
-        : TIROS ? 'Li os tiros, mas falta o resumo do treino. Envie também o print do topo (distância, tempo, ritmo) ou preencha à mão.'
-        : 'Não consegui achar os números. Preencha à mão ou tente um print mais nítido da tela de resumo.';
-    };
-    $('pr-ok').onclick = async () => { const op = $('pr-d').selectedOptions[0], rowId = op && op.value, iso = op && op.dataset.iso, km = num($('pr-km').value), s = tsec($('pr-t').value);
-      if (!rowId) return $('pr-st').textContent = 'Escolha o dia do treino.'; if (!km && !s) return $('pr-st').textContent = 'Informe pelo menos a distância ou o tempo.';
+      let L = null, via = 'IA', erro = ''; diz(fs.length > 1 ? 'Lendo os prints…' : 'Lendo o print…');
+      try { L = await lerComIA(fs, diz) } catch (er) { console.warn('IA:', er.message) }
+      if (!L) { via = 'celular'; try { L = await lerNoCelular(fs, diz) } catch (er) { L = []; erro = er.message } }
+      lendo = false; if (!document.body.contains(m)) return; $('pr-ok').disabled = false; const bons = L.filter(o => o.km || o.seg), so = L.find(o => o.tiros);
+      AT = bons.length ? bons : [so || {}]; desenha(); const falta = bons.some(o => !o.km || !o.seg);
+      if (bons.length) diz((bons.length > 1 ? `Achei ${bons.length} atividades. Confira os números de cada uma` : 'Pronto! Confira os números') + (via === 'celular' ? ' com atenção (leitura feita no celular)' : '') + '.' + (falta ? ' Faltou a distância ou o tempo: preencha o campo vazio.' : ''), falta ? '#e0a92e' : 'var(--green)');
+      else diz(so ? 'Li os tiros, mas falta o resumo do treino. Envie também o print com a distância e o tempo totais, ou preencha abaixo.' : erro ? 'Não consegui ler (' + erro + '). Preencha a distância e o tempo abaixo.' : 'Não achei a distância e o tempo nesse print. Envie a tela de resumo da atividade ou preencha abaixo.', '#e0a92e') };
+    $('pr-ok').onclick = async () => { todos(); const V = AT.filter(o => o.km || o.seg);
+      if (!V.length) return diz('Preencha a distância e o tempo.', 'var(--red)'); if (V.some(o => !o.dia)) return diz('Escolha o dia do treino.', 'var(--red)');
+      if (!avisou && V.some(o => (!o.km && !/Workout/.test(o.tipo || '')) || !o.seg)) { avisou = true; return diz('Falta ' + (V.some(o => !o.seg) ? 'o tempo' : 'a distância') + '. Preencha, ou toque em Salvar de novo para enviar assim.', '#e0a92e') }
+      const du = V.find(o => o.duvida || (o.km && o.seg && o.tipo !== 'Ride' && (o.seg / o.km < 140 || o.seg / o.km > 1500))); if (du && !du.conferiu) { du.conferiu = true; return diz('Os números não fecham entre si. Compare com o print e toque em Salvar de novo se estiver certo.', '#e0a92e') }
       const b = $('pr-ok'); b.disabled = true; b.textContent = 'Salvando…';
-      const r = aplicarAtividades([{ id: 'p' + Date.now(), rowId, src: 'print', tipo: 'Run', nome: 'Print', data: iso, km: km || 0, min: s ? Math.round(s / 6) / 10 : 0, fc: num($('pr-fc').value), kcal: num($('pr-kc').value), alt: num($('pr-el').value), tiros: TIROS }]);
-      if (!r.n) { b.disabled = false; b.textContent = 'Salvar no treino'; return $('pr-st').textContent = 'Não achei esse treino na planilha. Escolha outro dia.' }
-      const okk = await r.salvo;
-      if (!okk) { b.disabled = false; b.textContent = 'Tentar salvar de novo'; $('pr-st').style.color = 'var(--red)'; return $('pr-st').textContent = 'Não consegui enviar ao treinador (sem internet?). Os números continuam aqui: toque para tentar de novo.' }
-      m.remove(); setMsg('fi-msg', ''); try { const fr = typeof FBROW !== 'undefined' && FBROW; if (fr && fr.id === rowId) { const fk = document.getElementById('f-km'); if (fk && km) fk.value = String(Math.round(km * 100) / 100).replace('.', ','); const ok = document.getElementById('f-ok'); if (ok && ok.getAttribute('aria-pressed') !== 'true') ok.click() } } catch (x) { }
-      if (typeof flash === 'function') flash('Treino salvo ✓ ' + (km ? String(km).replace('.', ',') + ' km' : '')) };
+      const r = aplicarAtividades(V.map((o, i) => { const iso = (ds.find(d => d.r.id === o.dia) || {}).iso; return { id: 'p' + base + '-' + i, rowId: o.dia, src: 'print', tipo: o.tipo || 'Run', nome: 'Print', data: iso, modo: o.salvo ? 'igual' : o.modo, km: o.km || 0, min: o.seg ? Math.round(o.seg / 60 * 1000) / 1000 : 0, fc: o.fc, kcal: o.kcal, alt: o.alt, tiros: o.tiros || null } }));
+      if (r.n < V.length) { b.disabled = false; b.textContent = 'Salvar no treino'; return diz('Não achei esse treino na planilha. Escolha outro dia.', 'var(--red)') }
+      V.forEach(o => o.salvo = true); const okk = await r.salvo; // se precisar tentar de novo, não soma duas vezes
+      if (!okk) { b.disabled = false; b.textContent = 'Tentar salvar de novo'; return diz('Não consegui enviar ao treinador. Os números continuam aqui: toque para tentar de novo.', 'var(--red)') }
+      m.remove(); setMsg('fi-msg', ''); V.forEach(o => fbDoPrint(o.dia)); const kT = V.reduce((t, o) => t + (o.km || 0), 0);
+      if (typeof flash === 'function') flash(okk === 'fila' ? 'Salvo no aparelho. Envia quando a internet voltar.' : 'Treino salvo ✓ ' + (kT ? br(kT) + ' km' : '')) };
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-print-open]')) openPrint() });
 const setMsg=(id,t)=>{MSG[id]=t;const m=document.getElementById(id);if(m)m.textContent=t};
