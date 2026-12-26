@@ -1,0 +1,209 @@
+// ---------- PAINEL DO ALUNO ----------
+// Resumo visual do treino: semana, músculos no corpo 3D, volume, constância, cargas, ritmo e medidas.
+// Só usa o que já está salvo (planilha, feedbacks, treinos registrados e avaliações). Usa os globais do app.
+(function () {
+  const COR = { corrida: '#e8702a', academia: '#9b6bf0' }, NOME = { corrida: 'Corrida', academia: 'Academia' };
+  const EST = { nada: ['Sem treino recente', '#7d7b88'], ok: ['Recuperado', '#3f9d6b'], meio: ['Recuperando', '#e0a92e'], cheio: ['Cansado', '#e23b2e'] };
+  const RAMPA = ['#4a3a6e', '#6b4fae', '#8a66e6', '#b195ff'], CALOR = ['#4d1f1f', '#8a2525', '#cc2f2f', '#ff6a57'];
+  const DS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], DIA = 864e5;
+  const st = { per: 'mes', ref: null, de: '', ate: '', tudo: false, met: 'n', musc: 'agora', ex: '', foco: null };
+  const p2 = n => String(n).padStart(2, '0'), isoL = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()), dt = iso => new Date(iso + 'T12:00:00');
+  const seg = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+  const mais = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const nf = (v, d = 0) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('pt-BR'), nn = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
+  const dmy = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7), horas = m => m < 60 ? Math.round(m) + ' min' : Math.floor(m / 60) + 'h' + (Math.round(m % 60) ? p2(Math.round(m % 60)) : '');
+  const media = L => L.length ? L.reduce((a, b) => a + b, 0) / L.length : null, soma = (L, f) => L.reduce((a, x) => a + (f(x) || 0), 0);
+  const perfil = () => { try { return perfOf(CURATH) || {}; } catch (e) { return {}; } };
+  window.sexoAluno = () => (CURATH && CURATH.sexo) || perfil().sexo || 'F';
+
+  // ---------- dados ----------
+  let DBM = null; // nome do exercício → músculos
+  const musculosDe = e => { if (e.m && e.m.length) return e.m; for (const p of pastas) for (const f of p.fichas || []) for (const x of f.ex || []) if (x.n === e.n && x.m) return x.m; return (DBM && DBM.get(e.n)) || []; };
+  const kgSets = e => soma(e.sets, x => /:/.test(String(x.a)) ? 0 : (nn(x.a) || 0) * (nn(x.b) || 0)), maxKg = e => Math.max(0, ...e.sets.map(x => nn(x.b) || 0));
+  const ehForca = t => /for[cç]a|fortalec|academ|muscul|pot[eê]ncia|circuito|hipertrof/i.test(String(t || ''));
+  function dados() {
+    const ses = ((CURATH && CURATH.sessions) || []).filter(s => s && s.data).map(s => { const d = new Date(s.data), ex = (s.ex || []).filter(e => e.sets && e.sets.length); return { ...s, t: d, iso: isoL(d), ex, kg: soma(ex, kgSets), series: soma(ex, e => e.sets.length) }; });
+    const usadas = new Set(), atv = [], plano = [];
+    for (const o of datedRows()) { const r = o.r; if (!r.t && !r.c) continue; if (['descanso', 'off'].includes(typeKey(r.t))) continue; plano.push({ iso: o.iso, r });
+      if (r.s !== '✓') continue; const g = runAgg(r), fi = fichaDe(r.c), acad = !g.km && (!!fi || ehForca(r.t)), s = acad ? ses.find(x => x.iso === o.iso && !usadas.has(x) && (!fi || x.ficha === fi.nome)) || ses.find(x => x.iso === o.iso && !usadas.has(x)) : null; if (s) usadas.add(s);
+      atv.push({ iso: o.iso, mod: acad ? 'academia' : 'corrida', nome: r.t || (s && 'Ficha ' + s.ficha) || 'Treino', det: String(r.c || '').split('\n')[0], km: g.km || 0, min: s ? s.min || 0 : g.min || 0, kg: s ? s.kg : 0, series: s ? s.series : 0, rpe: nn(r.r) || (s && nn(s.rpe)) || null, r, s }); }
+    for (const s of ses) if (!usadas.has(s) && s.ex.length) atv.push({ iso: s.iso, mod: 'academia', nome: 'Ficha ' + s.ficha, det: '', km: 0, min: s.min || 0, kg: s.kg, series: s.series, rpe: nn(s.rpe), s });
+    atv.sort((a, b) => b.iso.localeCompare(a.iso)); ses.sort((a, b) => b.t - a.t); plano.sort((a, b) => a.iso.localeCompare(b.iso)); const ag = L => { const m = {}; for (const x of L) (m[x.iso] = m[x.iso] || []).push(x); return m; }; return { ses, atv, plano, porA: ag(atv), porP: ag(plano) };
+  }
+  // cansaço estimado: séries × esforço, caindo pela metade a cada 24 h
+  function musculos(D) {
+    const M = {}, g = k => M[k] || (M[k] = { v: 0, s7: 0, sp: 0, ult: null, ex: {} }), ag = Date.now(), fx = faixa(), fa = isoL(fx.a), fb = isoL(fx.b);
+    for (const s of D.ses) { const h = (ag - s.t) / 36e5, np = s.iso >= fa && s.iso <= fb; if (h < 0) continue; const f = (nn(s.rpe) || 13) / 13;
+      for (const e of s.ex) musculosDe(e).forEach((k, i) => { const q = g(k), n = e.sets.length * (i ? .5 : 1); q.v += n * f * Math.pow(.5, h / 24); if (np) q.sp += n; if (h <= 168) q.s7 += n; if (!q.ult || s.t > q.ult) q.ult = s.t; if (np || h <= 336) q.ex[e.n] = (q.ex[e.n] || 0) + e.sets.length; }); }
+    for (const a of D.atv) { if (a.mod !== 'corrida' || !a.km) continue; const h = (ag - dt(a.iso)) / 36e5; if (h < -12 || h > 168) continue; const n = Math.min(10, a.km * .6) * ((a.rpe || 13) / 13) * Math.pow(.5, Math.max(0, h) / 24); for (const [k, w] of [['panturrilhas', 1], ['quadríceps', .8], ['posteriores de coxa', .7], ['glúteos', .6]]) { const q = g(k); q.v += n * w; q.corrida = true; if (!q.ult || dt(a.iso) > q.ult) q.ult = dt(a.iso); } }
+    for (const k in M) { const q = M[k], d = q.ult ? (ag - q.ult) / DIA : 99; q.est = d > 7 ? 'nada' : q.v > 5 ? 'cheio' : q.v > 2 ? 'meio' : 'ok'; }
+    return M;
+  }
+
+  // ---------- período escolhido ----------
+  const MES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'], DSL = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+  const ano2 = d => MES[d.getMonth()] + ' de ' + d.getFullYear(), dmya = d => dmy(isoL(d)) + '/' + d.getFullYear();
+  function faixa(n = 0) { // n períodos antes (0 = o escolhido)
+    const r = st.ref || new Date(), Y = r.getFullYear(), M = r.getMonth(), D = (y, m, d) => new Date(y, m, d, 12);
+    if (st.per === 'dia') { const a = mais(D(Y, M, r.getDate()), -n); return { a, b: a, nome: DSL[(a.getDay() + 6) % 7].replace(/^./, c => c.toUpperCase()) + ', ' + dmya(a) }; }
+    if (st.per === 'semana') { const a = mais(seg(r), -7 * n), b = mais(a, 6); return { a, b, nome: dmy(isoL(a)) + ' a ' + dmya(b) }; }
+    if (st.per === 'mes') { const a = D(Y, M - n, 1); return { a, b: D(a.getFullYear(), a.getMonth() + 1, 0), nome: ano2(a) }; }
+    if (st.per === 'semestre') { const a = D(Y, (M < 6 ? 0 : 6) - 6 * n, 1); return { a, b: D(a.getFullYear(), a.getMonth() + 6, 0), nome: (a.getMonth() < 6 ? '1º' : '2º') + ' semestre de ' + a.getFullYear() }; }
+    const a = dt(st.de), b = dt(st.ate), k = Math.round((b - a) / DIA) + 1; return { a: mais(a, -k * n), b: mais(b, -k * n), nome: dmya(mais(a, -k * n)) + ' a ' + dmya(mais(b, -k * n)) };
+  }
+  const em = (L, f = faixa()) => { const a = isoL(f.a), b = isoL(f.b); return L.filter(x => x.iso >= a && x.iso <= b); };
+  const PERS = { dia: 'dia', semana: 'semana', mes: 'mês', semestre: 'semestre', livre: 'período' };
+  function barraPeriodo(D) {
+    const f = faixa(), hoje = isoL(new Date()), pri = [D.atv.length ? D.atv[D.atv.length - 1].iso : hoje, D.plano.length ? D.plano[0].iso : hoje].sort()[0], ant = isoL(f.a) > pri, prox = isoL(f.b) < hoje;
+    return `<div class="pn-top"><div class="pn-top-l">${seg2('per', st.per, [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['semestre', 'Semestre'], ['livre', 'Período']], 'Ver por')}${st.per === 'livre' ? `<div class="pn-de"><label>De <input type="date" data-pnsel="de" value="${st.de}" max="${hoje}"></label><label>até <input type="date" data-pnsel="ate" value="${st.ate}" max="${hoje}"></label></div>` : ''}</div>
+      <div class="pn-nav"><button type="button" data-pn="anda" data-v="1" ${ant ? '' : 'disabled'} aria-label="${PERS[st.per]} anterior">‹</button><b aria-live="polite">${f.nome}</b><button type="button" data-pn="anda" data-v="-1" ${prox ? '' : 'disabled'} aria-label="Próximo ${PERS[st.per]}">›</button>${prox && st.per !== 'livre' ? '<button type="button" class="hj" data-pn="hoje">Hoje</button>' : ''}</div></div>`;
+  }
+
+  // ---------- peças ----------
+  const card = (cls, tit, sub, corpo, acao = '') => `<section class="card pnl ${cls}"><div class="pnl-h"><div><h3>${tit}</h3>${sub ? `<p>${sub}</p>` : ''}</div>${acao}</div>${corpo}</section>`;
+  const seg2 = (nome, val, ops, rot) => `<div class="pnl-seg" role="group" aria-label="${rot}">${ops.map(([k, l]) => `<button type="button" data-pn="${nome}" data-v="${k}" aria-pressed="${String(val) === String(k)}">${l}</button>`).join('')}</div>`;
+  const vazio = t => `<div class="pnl-vazio">${t}</div>`;
+  const faisca = (L, cor) => { const v = L.map(x => x || 0), mx = Math.max(...v, 1), W = 120, H = 34, x = i => 3 + i * (W - 6) / (v.length - 1), y = q => H - 4 - q / mx * (H - 9), p = v.map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q).toFixed(1)).join(''); return `<svg class="faisca" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${p}L${x(v.length - 1)} ${H}L3 ${H}Z" fill="${cor}" opacity=".12"/><path d="${p}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`; };
+  const varia = (a, b, un = '', bomSobe = null) => { if (a == null || b == null || !b || st.per === 'dia') return ''; const d = a - b; if (Math.abs(d) < .05) return '<i class="vr">igual ao anterior</i>'; const c = bomSobe == null ? '' : (d > 0) === bomSobe ? 'bom' : 'ruim'; return `<i class="vr ${c}">${d > 0 ? '▲' : '▼'} ${nf(Math.abs(d), 1)}${un} vs. ${PERS[st.per]} anterior${varia.parc ? ' até este dia' : ''}</i>`; };
+  const teto = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)); for (const k of [1, 1.5, 2, 3, 4, 5, 6, 8, 10]) if (v <= k * p * 1.0001) return k * p; return v; };
+
+  // gráfico de linha desenhado na largura real do quadro (texto sempre legível)
+  function linha(el, pts, op) {
+    const W = Math.max(260, el.clientWidth), H = op.alt || 210, L = 46, R = W - 16, T = 18, B = H - 26, vs = pts.map(p => p.v), mn = Math.min(...vs), mx = Math.max(...vs), fol = (mx - mn) * .18 || Math.abs(mx) * .05 || 1, lo = mn - fol, hi = mx + fol;
+    const t0 = +dt(pts[0].iso), t1 = +dt(pts[pts.length - 1].iso), x = p => t1 === t0 ? (L + R) / 2 : L + (+dt(p.iso) - t0) / (t1 - t0) * (R - L), y = v => op.inv ? T + (v - lo) / (hi - lo) * (B - T) : B - (v - lo) / (hi - lo) * (B - T); let g = '';
+    for (let i = 0; i < 4; i++) { const v = lo + (hi - lo) * i / 3; g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" class="gr"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${op.fmt(v)}</text>`; }
+    const nt = Math.min(pts.length, W < 420 ? 3 : 6), vis = new Set(); for (let i = 0; i < nt; i++) vis.add(nt === 1 ? 0 : Math.round(i * (pts.length - 1) / (nt - 1))); let ux = -99; [...vis].forEach(i => { const X = x(pts[i]); if (X - ux < 44) return; ux = X; g += `<text x="${X}" y="${H - 6}" text-anchor="${i === 0 && pts.length > 1 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}">${dmy(pts[i].iso)}</text>`; });
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + x(p).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(''); if (pts.length > 1) g += `<path d="${d}" fill="none" stroke="${op.cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p, i) => { g += `<circle cx="${x(p)}" cy="${y(p.v)}" r="${i === pts.length - 1 ? 5 : pts.length > 24 ? 3 : 4}" fill="${op.cor}" class="pt"/><circle cx="${x(p)}" cy="${y(p.v)}" r="14" fill="transparent" tabindex="0" data-tip="${esc('<b>' + op.fmt(p.v) + (op.un || '') + '</b>' + dmy(p.iso) + (p.tx ? '<br>' + p.tx : ''))}"/>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(op.rot)}">${g}</svg>`;
+  }
+
+  // ---------- quadros ----------
+  const statusDia = (D, iso) => { const hoje = isoL(new Date()), L = D.porP[iso] || [], at = D.porA[iso] || [], ok = at.length && (!L.length || L.every(x => x.r.s === '✓')), nao = L.some(x => x.r.s === '✗'), c = ok ? 'ok' : at.length ? 'parc' : nao ? 'nao' : L.length ? (iso < hoje ? 'pend' : 'fut') : 'livre', tx = { ok: 'Feito', parc: 'Feito em parte', nao: 'Não fez', pend: 'Sem registro', fut: 'Programado', livre: 'Descanso' }[c];
+    return { c, tx, ic: { ok: '✓', nao: '✕', parc: '½', pend: '•', fut: '•', livre: '–' }[c], hoje: iso === hoje, tip: esc('<b>' + tx + '</b>' + DSL[(dt(iso).getDay() + 6) % 7] + ', ' + dmy(iso) + (L.length ? '<br>' + L.map(x => esc(x.r.t || 'Treino')).join(' + ') : at.length ? '<br>' + at.map(x => esc(x.nome)).join(' + ') : '')) }; };
+  const taxa = (D, f) => { const P = em(D.plano, f), ok = P.filter(x => x.r.s === '✓').length; return { tot: P.length, ok, pct: P.length ? Math.round(ok / P.length * 100) : 0, extra: em(D.atv, f).filter(a => !a.r).length }; };
+  function qSemana(D) {
+    const f = faixa(), T = taxa(D, f), hoje = isoL(new Date()), aberto = em(D.plano, f).filter(x => x.iso >= hoje && !x.r.s).length, falta = T.tot - T.ok - aberto, bot = (iso, rot, ic, q, cls) => `<li class="${q.c} ${q.hoje ? 'hoje' : ''} ${cls || ''}"><button type="button" data-pn="dia" data-v="${iso}" data-tip="${q.tip}">${rot ? `<small>${rot}</small>` : ''}<span aria-label="${q.tx}">${ic}</span></button></li>`;
+    let det = '';
+    if (st.per === 'semana') det = `<ul class="pn-dias">${DS.map((n, i) => { const iso = isoL(mais(f.a, i)), q = statusDia(D, iso); return bot(iso, n, q.ic, q); }).join('')}</ul>`;
+    else if (st.per === 'mes') { const off = (f.a.getDay() + 6) % 7, n = f.b.getDate(); det = `<div class="pn-mes"><div class="pn-mes-d" aria-hidden="true">${DS.map(d => `<span>${d}</span>`).join('')}</div><ul>${'<li class="fora"></li>'.repeat(off)}${Array.from({ length: n }, (_, i) => { const iso = isoL(mais(f.a, i)), q = statusDia(D, iso); return bot(iso, '', i + 1, q); }).join('')}</ul></div>`; }
+    else if (st.per === 'semestre') det = `<ul class="pn-dias seis">${Array.from({ length: 6 }, (_, i) => { const a = new Date(f.a.getFullYear(), f.a.getMonth() + i, 1, 12), t = taxa(D, { a, b: new Date(a.getFullYear(), a.getMonth() + 1, 0, 12) }); return `<li class="${t.tot ? (t.pct >= 80 ? 'ok' : t.pct >= 40 ? 'parc' : isoL(a) > hoje ? 'fut' : 'nao') : 'livre'}"><button type="button" data-pn="mes" data-v="${isoL(a)}" data-tip="${esc('<b>' + (t.tot ? t.pct + '%' : 'Sem treinos') + '</b>' + ano2(a) + (t.tot ? '<br>' + t.ok + ' de ' + t.tot + ' treinos' : ''))}"><small>${MES[a.getMonth()].slice(0, 3)}</small><span>${t.tot ? t.pct + '%' : '–'}</span></button></li>`; }).join('')}</ul>`;
+    const sem = new Set(D.atv.map(a => isoL(seg(dt(a.iso))))), s0 = seg(new Date()); let seq = 0, w = sem.has(isoL(s0)) ? s0 : mais(s0, -7); while (sem.has(isoL(w))) { seq++; w = mais(w, -7); }
+    const N = 48, tk = Array.from({ length: N }, (_, i) => `<i class="${T.tot && i < Math.round(T.pct / 100 * N) ? 'on' : ''}"></i>`).join(''), nm = { dia: 'Seu dia', semana: 'Sua semana', mes: 'Seu mês', semestre: 'Seu semestre', livre: 'Seu período' }[st.per];
+    return `<section class="card pnl pn-sem ${st.per}"><div class="pn-sem-n"><h3>${nm}</h3><b>${T.ok}<small>/${T.tot}</small></b><span>${T.tot ? [aberto ? aberto + (aberto === 1 ? ' treino pela frente' : ' treinos pela frente') : '', falta ? falta + (falta === 1 ? ' não feito' : ' não feitos') : ''].filter(Boolean).join(' · ') || 'Tudo feito. Boa!' : 'Sem treinos na planilha'}${T.extra ? ' · +' + T.extra + ' extra' : ''}</span></div><div class="pn-sem-m"><div class="pn-reg" role="img" aria-label="${T.pct}% feito">${tk}</div><div class="pn-reg-l"><span>${T.pct}% dos treinos planejados</span><span>${seq ? '🔥 ' + seq + (seq === 1 ? ' semana seguida treinando' : ' semanas seguidas treinando') : 'Treine esta semana e comece uma sequência'}</span></div></div>${det}</section>`;
+  }
+  function qNums(D) {
+    const nP = { dia: 14, semana: 8, mes: 8, semestre: 4, livre: 2 }[st.per], W = Array.from({ length: nP }, (_, i) => em(D.atv, faixa(nP - 1 - i))), u = nP - 1, rp = W.map(L => media(L.filter(a => a.rpe).map(a => a.rpe))), km = W.map(L => soma(L, a => a.km)), kg = W.map(L => soma(L, a => a.kg)), mi = W.map(L => soma(L, a => a.min));
+    // período em andamento: compara com o anterior só até o mesmo dia
+    const f0 = faixa(), ag = new Date(), parc = !['dia', 'livre'].includes(st.per) && isoL(f0.b) > isoL(ag) && isoL(f0.a) <= isoL(ag), f1 = faixa(1), Lp = parc ? em(D.atv, { a: f1.a, b: new Date(Math.min(+f1.b, +mais(f1.a, Math.round((new Date(ag.getFullYear(), ag.getMonth(), ag.getDate(), 12) - f0.a) / DIA)))) }) : W[u - 1], A = { rp: media(Lp.filter(a => a.rpe).map(a => a.rpe)), km: soma(Lp, a => a.km), kg: soma(Lp, a => a.kg), mi: soma(Lp, a => a.min), n: Lp.length }; varia.parc = parc;
+    const c = (t, v, un, L, cor, vr) => `<section class="card pnl pn-num"><h3>${t}</h3><b>${v}${un ? `<small>${un}</small>` : ''}</b>${vr || '<i class="vr">&nbsp;</i>'}${nP > 2 ? faisca(L, cor) : ''}</section>`, out = [], ton = kg[u] >= 1e4;
+    out.push(c('Esforço médio', rp[u] ? nf(rp[u], 1) : '–', rp[u] ? 'Borg' : '', rp, '#cfcdd8', varia(rp[u], A.rp)));
+    if (D.atv.some(a => a.km)) out.push(c('Corrida', nf(km[u], 1), 'km', km, COR.corrida, varia(km[u], A.km, ' km')));
+    if (D.atv.some(a => a.kg)) out.push(c('Carga levantada', ton ? nf(kg[u] / 1000, 1) : nf(kg[u]), ton ? 't' : 'kg', kg, COR.academia, ton ? varia(kg[u] / 1000, A.kg / 1000, ' t') : varia(kg[u], A.kg, ' kg')));
+    if (out.length < 3) out.push(c('Tempo de treino', mi[u] ? horas(mi[u]) : '–', '', mi, '#cfcdd8', varia(mi[u], A.mi, ' min')));
+    if (out.length < 3) { const n = W.map(L => L.length); out.push(c('Treinos feitos', n[u], '', n, COR.academia, varia(n[u], A.n))); }
+    return `<div class="pn-nums">${out.join('')}</div>`;
+  }
+  const qCorpo = () => `<section class="card pnl pn-corpo"><div class="pnl-h"><div><h3>${st.musc === 'agora' ? 'Seus músculos agora' : 'Músculos treinados no período'}</h3><p>${st.musc === 'agora' ? 'Estimativa pelas séries, pelo esforço e pelo tempo desde o treino.' : 'Quanto mais claro, mais séries o músculo recebeu.'}</p></div>${seg2('musc', st.musc, [['agora', 'Agora'], ['per', 'No período']], 'Músculos')}</div><div class="pn-corpo-g"><div class="pn-3d carregando" aria-label="Corpo 3D. Arraste para girar e toque num músculo para ver detalhes."></div><div class="pn-info" aria-live="polite"></div></div></section>`;
+  function infoMusculo(root, D, M) {
+    const el = root.querySelector('.pn-info'); if (!el) return; const k = st.foco, q = k && M[k], tit = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const lista = Object.entries(M).filter(([, x]) => x.est !== 'nada').sort((a, b) => b[1].v - a[1].v).slice(0, 6);
+    if (k) { const e = EST[q ? q.est : 'nada'], ex = q ? Object.entries(q.ex).sort((a, b) => b[1] - a[1]).slice(0, 3) : []; const h = q && q.v > 2 ? 24 * Math.log2(q.v / 2) : 0; el.innerHTML = `<div class="pn-m"><button type="button" class="x" data-pn="foco" data-v="" aria-label="Fechar">×</button><h4>${tit(k)}</h4><p class="pn-e"><i style="background:${e[1]}"></i>${e[0]}</p><dl><div><dt>Último treino</dt><dd>${q && q.ult ? dmy(isoL(q.ult)) : 'sem registro'}</dd></div><div><dt>Séries em 7 dias</dt><dd>${nf(q ? q.s7 : 0, 1)}</dd></div><div><dt>Séries no período</dt><dd>${nf(q ? q.sp : 0, 1)}</dd></div>${h ? `<div><dt>Recuperado em cerca de</dt><dd>${h < 24 ? Math.ceil(h) + ' h' : nf(h / 24, 1) + ' dias'}</dd></div>` : ''}</dl>${ex.length ? `<small>Exercícios: ${ex.map(x => esc(x[0])).join(' · ')}</small>` : q && q.corrida ? '<small>Trabalhado na corrida.</small>' : ''}</div>`; return; }
+    if (st.musc === 'agora') el.innerHTML = `<ul class="pn-leg">${['cheio', 'meio', 'ok', 'nada'].map(e => `<li><i style="background:${EST[e][1]}"></i>${EST[e][0]}</li>`).join('')}</ul>${lista.length ? `<ul class="pn-lm">${lista.map(([n, x]) => `<li><button type="button" data-pn="foco" data-v="${esc(n)}"><i style="background:${EST[x.est][1]}"></i><span>${tit(n)}</span><small>${EST[x.est][0]}</small></button></li>`).join('')}</ul>` : ''}<p class="pn-dica">${lista.length ? 'Toque num músculo do corpo para ver os detalhes.' : 'Registre as séries em “Iniciar treino” e os músculos ganham cor aqui.'}</p>`;
+    else { const T = Object.entries(M).filter(([, x]) => x.sp).sort((a, b) => b[1].sp - a[1].sp).slice(0, 6), mx = T.length ? T[0][1].sp : 1; el.innerHTML = `<div class="pn-esc"><span>menos</span>${RAMPA.map(c => `<i style="background:${c}"></i>`).join('')}<span>mais séries</span></div>${T.length ? `<ul class="pn-lm">${T.map(([n, x]) => `<li><button type="button" data-pn="foco" data-v="${esc(n)}"><i style="background:${RAMPA[Math.min(3, Math.floor(x.sp / mx * 3.999))]}"></i><span>${tit(n)}</span><small>${nf(x.sp, 1)} séries</small></button></li>`).join('')}</ul>` : ''}<p class="pn-dica">${T.length ? 'Toque num músculo do corpo para ver os detalhes.' : 'Nenhuma série registrada neste período.'}</p>`; }
+  }
+  let corpo = null, criando = null;
+  async function pintaCorpo(root, D, M) {
+    const alvo = () => root.querySelector('.pn-3d'), el = alvo(); if (!el) return; const ped = pintaCorpo.n = (pintaCorpo.n || 0) + 1;
+    try {
+      if (!corpo || !corpo.vivo) { if (!criando) { const h = document.createElement('div'); h.className = 'corpo-host'; el.appendChild(h); criando = ATPCorpo.criar(h, { modo: 'musculos', giro: .35, aoTocar: g => { st.foco = g; const r = corpo.el.closest('[data-painel]'); if (r) { const X = dados(); infoMusculo(r, X, musculos(X)); } } }).finally(() => { criando = null; }); } corpo = await criando; }
+      if (ped !== pintaCorpo.n || !corpo) return; const a = alvo(); if (!a) return; if (corpo.el.parentNode !== a) a.appendChild(corpo.el); a.classList.remove('carregando');
+      const av = ((CURATH && CURATH.avals) || []).slice().sort((x, y) => String(x.data).localeCompare(String(y.data))).pop() || {}, pf = perfil(), per = {}; for (const k in av.per || {}) { const v = nn(av.per[k]); if (v) per[k] = v; }
+      const chave = JSON.stringify([AID, av.data, per, sexoAluno()]); if (corpo.chave !== chave) { corpo.chave = chave; corpo.corpo({ sexo: sexoAluno(), altura: nn(av.altura) || nn(pf.altura), peso: nn(av.peso) || nn(pf.peso), gordura: nn(av.gordura), per }); }
+      const cor = {}, mx = Math.max(1, ...Object.values(M).map(q => q.sp)); for (const g of ATPCorpo.GRUPOS) if (g) { const q = M[g]; cor[g] = st.musc === 'agora' ? EST[q ? q.est : 'nada'][1] : q && q.sp ? RAMPA[Math.min(3, Math.floor(q.sp / mx * 3.999))] : EST.nada[1]; } const cc = JSON.stringify(cor); if (corpo.cores !== cc || corpo.chave2 !== chave) { corpo.cores = cc; corpo.chave2 = chave; corpo.musculos(cor); }
+    } catch (e) { console.error(e); const a = alvo(); if (a) { a.classList.remove('carregando'); a.innerHTML = vazio('Não consegui carregar o corpo 3D. Verifique a internet.'); } }
+  }
+  const METS = [['n', 'Treinos', a => 1, v => nf(v), ''], ['km', 'Km', a => a.km, v => nf(v, 1), ' km'], ['min', 'Tempo', a => a.min, horas, ''], ['kg', 'Carga', a => a.kg, v => v >= 1e4 ? nf(v / 1000, 1) + ' t' : nf(v) + ' kg', '']];
+  function qVolume(D) {
+    const F = faixa(), dias = Math.round((F.b - F.a) / DIA) + 1, G = [], modo = st.per === 'dia' || dias <= 14 ? 'dia' : dias <= 100 ? 'sem' : 'mes', ms = modo === 'mes';
+    if (modo === 'dia') { const ini = st.per === 'dia' ? seg(F.a) : F.a, n = st.per === 'dia' ? 7 : dias; for (let i = 0; i < n; i++) { const d = mais(ini, i); G.push([isoL(d), isoL(d), DS[(d.getDay() + 6) % 7], DSL[(d.getDay() + 6) % 7] + ', ' + dmy(isoL(d))]); } }
+    else if (modo === 'sem') for (let a = seg(F.a); a <= F.b; a = mais(a, 7)) { const x = a < F.a ? F.a : a, z = mais(a, 6) > F.b ? F.b : mais(a, 6); G.push([isoL(x), isoL(z), dmy(isoL(x)), 'de ' + dmy(isoL(x)) + ' a ' + dmy(isoL(z))]); }
+    else for (let a = new Date(F.a.getFullYear(), F.a.getMonth(), 1, 12); a <= F.b; a = new Date(a.getFullYear(), a.getMonth() + 1, 1, 12)) { const z = new Date(a.getFullYear(), a.getMonth() + 1, 0, 12); G.push([isoL(a < F.a ? F.a : a), isoL(z > F.b ? F.b : z), MES[a.getMonth()].slice(0, 3).toLowerCase(), ano2(a)]); }
+    const [, rot, f, fm, un] = METS.find(m => m[0] === st.met), B = G.map(([a, b, l, nome]) => { const L = D.atv.filter(x => x.iso >= a && x.iso <= b), c = soma(L.filter(x => x.mod === 'corrida'), f), g = soma(L.filter(x => x.mod === 'academia'), f); return { a, b, l, nome, c, g, t: c + g }; }), tot = soma(B, b => b.t), mx = teto(Math.max(...B.map(b => b.t), st.met === 'n' ? 4 : 0)), pico = B.reduce((m, b) => b.t > m.t ? b : m, B[0]), dv = st.met === 'n' && mx % 4 ? [0, .5, 1] : [0, .25, .5, .75, 1];
+    const temC = B.some(b => b.c), temG = B.some(b => b.g), bar = B.map((b, i) => `<div class="pn-col" tabindex="0" data-tip="${esc('<b>' + fm(b.t) + un + '</b>' + b.nome + (b.c && b.g ? '<br>Corrida ' + fm(b.c) + un + '<br>Academia ' + fm(b.g) + un : ''))}"><div class="pn-pil">${b === pico && b.t ? `<em style="bottom:${b.t / mx * 100}%">${fm(b.t)}</em>` : ''}${b.g ? `<i style="height:${b.g / mx * 100}%;background:${COR.academia}"></i>` : ''}${b.c ? `<i style="height:${b.c / mx * 100}%;background:${COR.corrida}"></i>` : ''}</div><small class="${G.length > 8 && i % 2 !== (G.length - 1) % 2 ? 'alt' : ''}">${b.l}</small></div>`).join('');
+    return card('pn-vol', { dia: 'Volume por dia', sem: 'Volume por semana', mes: 'Volume por mês' }[modo], `<strong>${fm(tot)}${un}</strong> ${st.per === 'dia' ? 'na semana deste dia' : 'no período'}${st.met === 'n' ? (tot === 1 ? ' · treino' : ' · treinos') : ''}`, tot ? `<div class="pn-gr"><div class="pn-eixo" aria-hidden="true">${dv.map(q => `<span style="bottom:${q * 100}%">${st.met === 'min' ? horas(mx * q) : st.met === 'kg' && mx >= 1e4 ? nf(mx * q / 1000, 1) + ' t' : nf(mx * q, 1)}</span>`).join('')}</div><div class="pn-cols">${bar}</div></div>${temC && temG ? `<ul class="pn-leg">${['corrida', 'academia'].map(k => `<li><i style="background:${COR[k]}"></i>${NOME[k]}</li>`).join('')}</ul>` : `<ul class="pn-leg"><li><i style="background:${temC ? COR.corrida : COR.academia}"></i>${temC ? NOME.corrida : NOME.academia}</li></ul>`}` : vazio(st.met === 'km' ? 'Nenhum km registrado neste período.' : st.met === 'kg' ? 'Nenhuma carga registrada neste período.' : st.met === 'min' ? 'Nenhum tempo registrado neste período.' : 'Nenhum treino feito neste período.'), seg2('met', st.met, METS.map(m => [m[0], m[1]]), 'Medida'));
+  }
+  const noPer = (D, L) => em(L);
+  function qDias(D) {
+    if (st.per === 'dia') return ''; const L = noPer(D, D.atv), c = DS.map((_, i) => L.filter(a => (dt(a.iso).getDay() + 6) % 7 === i).length), mx = Math.max(...c, 1), top = c.indexOf(Math.max(...c)), LG = DSL;
+    return card('pn-ds', 'Dias que você mais treina', L.length && c.filter(v => v === mx).length === 1 ? `Seu dia mais forte é <strong>${LG[top]}</strong>` : '', L.length ? `<div class="pn-hb">${DS.map((d, i) => `<div tabindex="0" data-tip="${esc('<b>' + c[i] + (c[i] === 1 ? ' treino' : ' treinos') + '</b>' + LG[i])}"><span>${d}</span><i><u style="width:${c[i] / mx * 100}%" class="${c[i] === mx ? 'top' : ''}"></u></i><b>${c[i]}</b></div>`).join('')}</div>` : vazio('Nenhum treino feito neste período.'));
+  }
+  function qSeries(D) {
+    const M = {}; let n = 0; for (const s of noPer(D, D.ses)) for (const e of s.ex) musculosDe(e).slice(0, 1).forEach(k => { M[k] = (M[k] || 0) + e.sets.length; n += e.sets.length; });
+    const L = Object.entries(M).sort((a, b) => b[1] - a[1]), mx = L.length ? L[0][1] : 1; if (!D.ses.length) return '';
+    return card('pn-ser', 'Séries por músculo', n ? `<strong>${nf(n)} séries</strong> em ${L.length} grupos` : '', n ? `<div class="pn-hb larg">${L.slice(0, 10).map(([k, v]) => `<div tabindex="0" data-tip="${esc('<b>' + v + ' séries</b>' + k + ' · ' + Math.round(v / n * 100) + '% do total')}"><span>${k.charAt(0).toUpperCase() + k.slice(1)}</span><i><u style="width:${v / mx * 100}%;background:${COR.academia}"></u></i><b>${v}</b></div>`).join('')}</div>` : vazio('Nenhuma série registrada neste período.'));
+  }
+  function exComCarga(D) { const m = new Map(); for (const s of D.ses.slice().reverse()) for (const e of s.ex) { const v = maxKg(e); if (!v) continue; const L = m.get(e.n) || []; const u = L[L.length - 1]; if (u && u.iso === s.iso) { if (v > u.v) u.v = v; } else L.push({ iso: s.iso, v, tx: e.sets.length + ' séries' }); m.set(e.n, L); } return m; }
+  function qCarga(D) {
+    const m = exComCarga(D); if (!m.size) return D.ses.length ? card('pn-car', 'Evolução de carga', '', vazio('Quando você registrar o peso das séries, a evolução aparece aqui.')) : ''; const L = [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'pt')); if (!m.has(st.ex)) st.ex = L[0][0]; const P = m.get(st.ex), a = P[0].v, b = P[P.length - 1].v, d = b - a;
+    return card('pn-car', 'Evolução de carga', P.length > 1 ? `De <strong>${nf(a, 1)} kg</strong> para <strong>${nf(b, 1)} kg</strong>${d ? ` · ${d > 0 ? '+' : '−'}${nf(Math.abs(d), 1)} kg` : ''}` : `<strong>${nf(b, 1)} kg</strong> no primeiro registro`, `<select class="pn-sel" data-pnsel="ex" aria-label="Exercício">${L.map(([n, q]) => `<option value="${esc(n)}" ${n === st.ex ? 'selected' : ''}>${esc(n)} (${q.length})</option>`).join('')}</select><div class="pn-lin" data-lin="carga"></div>`);
+  }
+  function qConst(D, larg) {
+    const N = larg < 560 ? Math.max(16, Math.floor((larg - 66) / 14)) : 53, fim = new Date(Math.min(Date.now(), Math.max(+faixa().b, +mais(faixa().a, 7 * N - 7)))), s0 = mais(seg(fim), -7 * (N - 1)), hoje = isoL(new Date()), fx = faixa(), fa = isoL(fx.a), fb = isoL(fx.b), por = {}; for (const a of D.atv) (por[a.iso] = por[a.iso] || []).push(a); let cel = '', mes = '', um = -1, ativos = 0;
+    for (let w = 0; w < N; w++) { const m = mais(s0, w * 7); if (m.getMonth() !== um) { if (w < N - 2 && (w > 1 || m.getDate() <= 7 || w === 0)) mes += `<span style="grid-column:${w + 1}">${['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][m.getMonth()]}</span>`; um = m.getMonth(); }
+      for (let d = 0; d < 7; d++) { const iso = isoL(mais(m, d)); if (iso > hoje) { cel += '<i class="fora"></i>'; continue; } const L = por[iso], dn = iso >= fa && iso <= fb ? 'dn' : ''; if (!L) { cel += `<i class="${dn}"></i>`; continue; } ativos++; const r = Math.max(...L.map(a => a.rpe || 12)), k = r <= 10 ? 0 : r <= 13 ? 1 : r <= 16 ? 2 : 3; cel += `<i class="${dn}" data-pn="dia" data-v="${iso}" style="background:${CALOR[k]}" data-tip="${esc('<b>' + L.map(a => esc(a.nome)).join(' + ') + '</b>' + dmy(iso) + (L.some(a => a.rpe) ? '<br>Esforço ' + r : ''))}"></i>`; } }
+    return card('pn-con', 'Constância', `<strong>${ativos} dias ativos</strong> em ${N} semanas · toque num dia para abrir`, `<div class="pn-cal"><div class="pn-cal-d" aria-hidden="true"><span>Seg</span><span></span><span>Qua</span><span></span><span>Sex</span><span></span><span>Dom</span></div><div class="pn-cal-c"><div class="pn-cal-m" style="grid-template-columns:repeat(${N},1fr)" aria-hidden="true">${mes}</div><div class="pn-cal-g" style="grid-template-columns:repeat(${N},1fr)" role="img" aria-label="Mapa de constância: ${ativos} dias com treino">${cel}</div></div></div><div class="pn-esc"><span>esforço leve</span>${CALOR.map(c => `<i style="background:${c}"></i>`).join('')}<span>máximo</span></div>`);
+  }
+  const ritmos = D => D.atv.filter(a => a.mod === 'corrida' && a.km >= .5 && a.min > 0).map(a => ({ iso: a.iso, v: a.min / a.km, tx: nf(a.km, 1) + ' km' + (a.rpe ? ' · esforço ' + a.rpe : '') })).filter(p => p.v > 2 && p.v < 15).reverse();
+  const fr = v => { let m = Math.floor(v), s = Math.round((v - m) * 60); if (s === 60) { m++; s = 0; } return m + ':' + p2(s); };
+  function qRitmo(D) { const temRun = D.atv.some(a => a.mod === 'corrida' && a.km); if (!temRun) return ''; const P = noPer(D, ritmos(D)); return card('pn-rit', 'Ritmo da corrida', P.length ? `Média de <strong>${fr(media(P.map(p => p.v)))}/km</strong> · quanto mais alto, mais rápido` : '', P.length ? '<div class="pn-lin" data-lin="ritmo"></div>' : vazio('Envie o print ou o arquivo da corrida com distância e tempo para ver seu ritmo.')); }
+  function qMedidas() {
+    const A = ((CURATH && CURATH.avals) || []).slice().sort((a, b) => String(a.data).localeCompare(String(b.data))); if (!A.length) return '';
+    const it = [['Peso', a => nn(a.peso), ' kg'], ['% Gordura', a => nn(a.gordura), '%'], ['Cintura', a => nn(a.per && a.per.cint), ' cm'], ['Quadril', a => nn(a.per && a.per.quad), ' cm'], ['Tórax', a => nn(a.per && a.per.tx), ' cm'], ['VO₂ máx', a => nn(a.vo2), '']].map(([l, f, u]) => { const P = A.map(f).filter(v => v != null); return P.length ? { l, u, P } : null; }).filter(Boolean).slice(0, 6);
+    return card('pn-med', 'Suas medidas', `Última avaliação em ${dmy(A[A.length - 1].data)}/${A[A.length - 1].data.slice(0, 4)}`, `<div class="pn-meds">${it.map(({ l, u, P }) => { const b = P[P.length - 1], d = P.length > 1 ? b - P[0] : null; return `<div><span>${l}</span><b>${nf(b, 1)}<small>${u}</small></b><i class="vr">${d == null ? 'primeira medida' : Math.abs(d) < .05 ? 'igual ao início' : (d > 0 ? '+' : '−') + nf(Math.abs(d), 1) + u + ' desde o início'}</i>${P.length > 1 ? linhaMini(P) : ''}</div>`; }).join('')}</div>`, `<button type="button" class="mini ghost" data-pn="ir" data-v="av">Ver avaliações</button>`);
+  }
+  const linhaMini = P => { const mn = Math.min(...P), mx = Math.max(...P), W = 120, H = 30, x = i => 4 + i * (W - 8) / (P.length - 1), y = v => mx === mn ? H / 2 : H - 5 - (v - mn) / (mx - mn) * (H - 10); return `<svg class="faisca" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${P.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('')}" fill="none" stroke="#3fd93a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`; };
+  function qUltimas(D) {
+    const T = em(D.atv), L = st.tudo ? T : T.slice(0, 6); return card('pn-ult', st.per === 'dia' ? 'Treinos do dia' : 'Treinos do período', T.length ? `<strong>${T.length}</strong> ${T.length === 1 ? 'treino feito' : 'treinos feitos'}` : '', L.length ? `<ul class="pn-atv">${L.map(a => { const v = [a.km ? nf(a.km, 1) + ' km' : '', a.min ? horas(a.min) : '', a.km && a.min ? fr(a.min / a.km) + '/km' : '', a.series ? a.series + ' séries' : '', a.kg ? nf(a.kg) + ' kg' : ''].filter(Boolean).slice(0, 3).join(' · '); return `<li><i style="background:${COR[a.mod]}"></i><div><b>${esc(a.nome)}</b><small>${esc([a.det, v].filter(Boolean).join(' · ') || NOME[a.mod])}</small></div><span>${dmy(a.iso)}${a.rpe ? `<small>esforço ${a.rpe}</small>` : ''}</span></li>`; }).join('')}</ul>${T.length > 6 ? `<button type="button" class="pn-mais" data-pn="tudo" data-v="${st.tudo ? '' : '1'}">${st.tudo ? 'Mostrar menos' : 'Ver todos os ' + T.length}</button>` : ''}` : vazio('Nenhum treino feito neste período.'));
+  }
+
+  // ---------- tela ----------
+  const pares = L => { const q = L.filter(Boolean); return q.length === 1 ? q[0].replace('class="card pnl ', 'class="card pnl cheio ') : q.join(''); };
+  let larg = 0;
+  function render(root) {
+    if (!root || !CURATH || !root.offsetParent) return; if (!DBM) { DBM = new Map(); fetch('/exercicios.json').then(r => r.json()).then(L => { L.forEach(x => DBM.set(x.n, x.m)); render(root); }).catch(() => { }); }
+    const D = dados(); if (st.aluno !== AID) { st.aluno = AID; st.ref = null; st.foco = null; st.ex = ''; const f = faixa(); if (st.per !== 'livre' && !em(D.atv, f).length && !em(D.plano, f).length && D.atv.length) st.ref = dt(D.atv[0].iso); } // sem nada no mês atual: abre no último mês com treino
+    const M = musculos(D); larg = root.clientWidth; const semSexo = !CURATH.sexo && !perfil().sexo;
+    if (corpo && corpo.el.parentNode) corpo.el.remove();
+    root.innerHTML = `${barraPeriodo(D)}${semSexo ? `<div class="pn-sexo"><span>Qual corpo usar no painel?</span>${seg2('sexo', '', [['F', 'Feminino'], ['M', 'Masculino']], 'Corpo do painel')}</div>` : ''}
+      <div class="pn-g">${qSemana(D)}${qNums(D)}${qCorpo()}${qVolume(D)}${qDias(D)}${pares([qSeries(D), qCarga(D)])}${qConst(D, larg - 36)}${pares([qRitmo(D), qMedidas()])}${qUltimas(D)}</div>`;
+    infoMusculo(root, D, M); linhas(root, D); pintaCorpo(root, D, M);
+  }
+  function linhas(root, D) {
+    const c = root.querySelector('[data-lin="carga"]'); if (c) { const P = exComCarga(D).get(st.ex) || []; if (P.length) linha(c, P, { cor: COR.academia, fmt: v => nf(v, 1), un: ' kg', rot: 'Maior carga por treino em ' + st.ex }); }
+    const r = root.querySelector('[data-lin="ritmo"]'); if (r) linha(r, noPer(D, ritmos(D)), { cor: COR.corrida, fmt: fr, un: '/km', inv: true, rot: 'Ritmo médio por corrida' });
+  }
+  const abertos = () => [...document.querySelectorAll('[data-painel]')].filter(e => e.offsetParent);
+  window.renderPainel = () => abertos().forEach(render);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.tabs [data-t]'); if (t && (t.dataset.t === 'a-painel' || t.dataset.t === 'painel')) return setTimeout(renderPainel, 0);
+    if (e.target.closest('#m-aluno,#m-coach')) setTimeout(renderPainel, 0);
+    const b = e.target.closest('[data-pn]'); if (!b) return; const root = b.closest('[data-painel]'), k = b.dataset.pn, v = b.dataset.v;
+    if (k === 'ir') { const s = root.closest('section'); s.querySelector('.tabs [data-t="' + (s.id === 'coach' ? 'av' : 'a-av') + '"]').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (k === 'foco') { st.foco = v || null; const D = dados(); infoMusculo(root, D, musculos(D)); return; }
+    if (k === 'sexo') { const doc = FS.collection('athletes').doc(AID); if (ROLE === 'coach') { CURATH.sexo = v; doc.update({ sexo: v }).catch(() => { }); } else { const p = { ...perfil(), sexo: v }; CURATH.perfil = p; CURATH.fb = CURATH.fb || {}; CURATH.fb._perfil = p; doc.update({ 'fb._perfil': p }).catch(() => { }); } return render(root); }
+    if (k === 'anda') { const f = faixa(+v); if (st.per === 'livre') { st.de = isoL(f.a); st.ate = isoL(f.b) > isoL(new Date()) ? isoL(new Date()) : isoL(f.b); } else st.ref = f.a; }
+    else if (k === 'hoje') st.ref = null; else if (k === 'dia') { st.per = 'dia'; st.ref = dt(v); } else if (k === 'mes') { st.per = 'mes'; st.ref = dt(v); }
+    else if (k === 'per' && v === 'livre') { const f = faixa(), h = new Date(); st.de = isoL(f.a); st.ate = isoL(f.b > h ? h : f.b); st.per = v; } else if (k === 'per') { if (st.per === 'livre') st.ref = st.ate ? dt(st.ate) : null; st.per = v; } else st[k] = v;
+    if (k === 'musc') st.foco = null; if (['per', 'anda', 'hoje', 'dia', 'mes'].includes(k)) st.tudo = false; const y = window.scrollY; render(root); window.scrollTo(0, y); const n = root.querySelector(`[data-pn="${k}"][data-v="${v}"]`); if (n) n.focus({ preventScroll: true });
+  });
+  document.addEventListener('change', e => { const q = e.target.dataset && e.target.dataset.pnsel; if (q === 'de' || q === 'ate') { if (!e.target.value) return; st[q] = e.target.value; if (st.de > st.ate) { if (q === 'de') st.ate = st.de; else st.de = st.ate; } const y = scrollY; render(e.target.closest('[data-painel]')); scrollTo(0, y); return; } if (q === 'ex') { st.ex = e.target.value; const r = e.target.closest('[data-painel]'), y = window.scrollY; const D = dados(), c = r.querySelector('.pn-car'); c.outerHTML = qCarga(D); linhas(r, D); window.scrollTo(0, y); r.querySelector('[data-pnsel="ex"]').focus({ preventScroll: true }); } });
+  let rz = null; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const a = abertos()[0]; if (a && Math.abs(a.clientWidth - larg) > 8) renderPainel(); }, 180); });
+  const _ra = window.renderAll; window.renderAll = function () { _ra.apply(this, arguments); renderPainel(); };
+
+  // ---------- dica ao passar o mouse, tocar ou focar ----------
+  const tip = document.createElement('div'); tip.className = 'pn-tip'; tip.hidden = true; document.body.appendChild(tip);
+  const some = () => { tip.hidden = true; };
+  const mostra = el => { tip.innerHTML = el.dataset.tip; tip.hidden = false; const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8; if (el.classList.contains('pn-col')) { const p = el.querySelector('.pn-pil i'); if (p) y = Math.max(r.top, p.getBoundingClientRect().top - h - 26); } if (y < 8) y = r.bottom + 8; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; tip.style.top = y + 'px'; };
+  document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('[data-tip]'); t ? mostra(t) : some(); }); document.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) mostra(t); }); document.addEventListener('focusout', some); addEventListener('scroll', some, { passive: true });
+})();

@@ -39,151 +39,23 @@
     return { d: out, dim, seg, aum };
   }
 
-  // ---------- corpo 3D (Three.js + superfície implícita) ----------
-  // O corpo é uma "escultura" feita de formas arredondadas (elipsoides e cones arredondados)
-  // fundidas suavemente; o tamanho de cada forma sai das medidas (circunferências).
-  let three = null;
-  const loadScript = src => new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = err; document.head.appendChild(s); });
-  async function loadThree() {
-    if (!window.THREE) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
-    if (!THREE.MarchingCubes) await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js');
-  }
-  const rC = C => C / (2 * Math.PI) / 100;                               // circunferência (cm) -> raio (m)
-  const eAx = (C, k) => { const a = C / (Math.PI * (1 + k)) / 100 * 1.02; return [a, a * k]; }; // elipse -> semieixos
-
-  // primitivas: e = elipsoide {c:[x,y,z], r:[rx,ry,rz]}, c = cone arredondado {a:[..], b:[..], ra, rb}
-  function bodyPrims(a, sexo) {
-    const F = sexo !== 'M', m = k => num(a.per && a.per[k]);
-    const H = num(a.altura) || (F ? 1.62 : 1.75), s = H / 1.65;
-    const side = (k, d) => m(k) ?? d;
-    const quad = m('quad') ?? (m('cint') && m('cint') > 95 ? m('cint') : (F ? 100 : 96));
-    const cint = (m('cint') != null && m('cint') <= 95) ? m('cint') : (F ? 80 : 86);
-    const abdo = m('abdo') ?? cint + 3, tx = m('tx') ?? (F ? 94 : 100), pe = m('pe') ?? (F ? 34 : 39);
-    const P = []; let KK = 0.09; const E = (key, c, r, k) => P.push({ t: 'e', key, c, r, k: k ?? KK }), K = (key, A, B, ra, rb, k) => P.push({ t: 'c', key, a: A, b: B, ra, rb, k: k ?? KK });
-    const Y = v => v * s;
-    // tronco
-    const [hx, hz] = eAx(quad, F ? 0.74 : 0.70); E('quad', [0, Y(0.875), -0.01 * s], [hx * 0.95, Y(0.13), hz * 0.93]);
-    if (F) { const gr = rC(quad) * 0.43; E('quad', [-0.066 * s, Y(0.85), -hz * 0.4], [gr, gr * 1.05, gr * 0.95], 0.05); E('quad', [0.066 * s, Y(0.85), -hz * 0.4], [gr, gr * 1.05, gr * 0.95], 0.05); }
-    const [ax, az] = eAx(abdo, 0.78); E('abdo', [0, Y(0.975), 0.01 * s], [ax * 0.93, Y(0.11), az * 0.93]);
-    const [wx, wz] = eAx(cint, 0.72); E('cint', [0, Y(1.06), 0], [wx * 0.94, Y(0.11), wz * 0.94]);
-    const [tx_, tz] = eAx(tx * (F ? 0.93 : 0.96), F ? 0.66 : 0.64); E('tx', [0, Y(1.2), -0.006 * s], [tx_ * 0.95, Y(0.14), tz * 0.97]);
-    if (F) { const br = 0.055 * s * Math.max(0.8, Math.min(1.35, tx / 94)); E('tx', [-0.058 * s, Y(1.2), tz * 0.6], [br * 1.05, br * 0.95, br * 0.88], 0.045); E('tx', [0.058 * s, Y(1.2), tz * 0.6], [br * 1.05, br * 0.95, br * 0.88], 0.045); }
-    else { E('tx', [-0.06 * s, Y(1.26), tz * 0.45], [0.075 * s, 0.05 * s, 0.045 * s], 0.05); E('tx', [0.06 * s, Y(1.26), tz * 0.45], [0.075 * s, 0.05 * s, 0.045 * s], 0.05); }
-    const shW = (F ? 0.155 : 0.19) * s * Math.max(0.9, Math.min(1.15, tx / (F ? 94 : 100)));
-    E('tx', [0, Y(1.345), -0.01 * s], [shW, Y(0.05), 0.065 * s]);
-    K('pe', [0, Y(1.34), -0.005 * s], [0, Y(1.5), 0.005 * s], rC(pe) * 1.02, rC(pe) * 0.9, 0.05);
-    E(null, [0, Y(1.585), 0.01 * s], [0.072 * s, 0.098 * s, 0.087 * s], 0.035);
-    E(null, [0, Y(1.53), 0.045 * s], [0.045 * s, 0.038 * s, 0.04 * s], 0.03); // queixo/mandíbula
-    // pernas
-    KK = 0.022; const lx = (F ? 0.088 : 0.092) * s;
-    for (const [S, sg] of [['D', -1], ['E', 1]]) {
-      const cs = side('cs' + S, F ? 60 : 56), cm = side('cm' + S, cs * 0.88), ci = side('ci' + S, cs * 0.72), su = side('su' + S, F ? 36 : 38), to = side('to' + S, 22);
-      const hip = [sg * lx, Y(0.83), 0], mid = [sg * lx * 0.97, Y(0.66), 0.004 * s], knee = [sg * lx * 0.86, Y(0.49), 0.012 * s], calf = [sg * lx * 0.84, Y(0.35), -0.016 * s], ank = [sg * lx * 0.82, Y(0.075), -0.01 * s];
-      K('cs' + S, hip, mid, rC(cs) * 0.97, rC(cm) * 0.97);
-      K('cm' + S, mid, knee, rC(cm) * 0.97, rC(ci) * 0.82);
-      K('ci' + S, knee, calf, rC(ci) * 0.8, rC(su) * 0.98);
-      K('su' + S, calf, [ank[0], Y(0.2), ank[2]], rC(su) * 0.98, rC(to) * 1.15);
-      K('to' + S, [ank[0], Y(0.2), ank[2]], ank, rC(to) * 1.15, rC(to) * 0.95);
-      E('to' + S, [ank[0] * 1.02, Y(0.035), 0.045 * s], [0.042 * s, 0.033 * s, 0.115 * s], 0.03); // pé
-    }
-    // braços
-    for (const [S, sg] of [['D', -1], ['E', 1]]) {
-      const br = side('br' + S, F ? 27 : 30), ab = side('ab' + S, br * 0.88), pu = side('pu' + S, F ? 15.5 : 17);
-      const sh = [sg * (shW * 0.93), Y(1.335), -0.012 * s], el = [sg * (shW * 0.93 + 0.045 * s), Y(1.065), -0.03 * s], fm = [sg * (shW * 0.93 + 0.058 * s), Y(0.97), -0.012 * s], wr = [sg * (shW * 0.93 + 0.072 * s), Y(0.81), 0.01 * s];
-      E('br' + S, [sh[0] * 1.0, sh[1] - 0.012 * s, sh[2]], [rC(br) * 1.22, rC(br) * 1.18, rC(br) * 1.12], 0.05); // deltoide
-      K('br' + S, sh, el, rC(br) * 1.08, rC(ab) * 0.82);
-      K('ab' + S, el, fm, rC(ab) * 0.82, rC(ab) * 1.0);
-      K('pu' + S, fm, wr, rC(ab) * 1.0, rC(pu) * 0.95);
-      E('pu' + S, [wr[0] + sg * 0.006 * s, Y(0.735), 0.016 * s], [0.026 * s, 0.07 * s, 0.045 * s]); // mão
-    }
-    return { P, H };
-  }
-  // distâncias com sinal
-  function sdE(px, py, pz, p) { const [cx, cy, cz] = p.c, [rx, ry, rz] = p.r, x = px - cx, y = py - cy, z = pz - cz;
-    const k0 = Math.hypot(x / rx, y / ry, z / rz), k1 = Math.hypot(x / (rx * rx), y / (ry * ry), z / (rz * rz)); return k1 ? k0 * (k0 - 1) / k1 : -Math.min(rx, ry, rz); }
-  function sdC(px, py, pz, p) { // cone arredondado (aproximação por interpolação linear do raio)
-    const [ax, ay, az] = p.a, [bx, by, bz] = p.b, bax = bx - ax, bay = by - ay, baz = bz - az, l2 = bax * bax + bay * bay + baz * baz;
-    let t = ((px - ax) * bax + (py - ay) * bay + (pz - az) * baz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
-    const qx = px - ax - bax * t, qy = py - ay - bay * t, qz = pz - az - baz * t; return Math.hypot(qx, qy, qz) - (p.ra + (p.rb - p.ra) * t); }
-  const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-
-  const RES = 96;
-  function buildGeometry(spec, colorOf) {
-    const mc = three.mc, n = mc.size, half = mc.halfsize, S = spec.H * 0.56, yc = spec.H * 0.5, field = mc.field, pal = mc.palette, P = spec.P;
-    const cols = P.map(p => colorOf(p.key));
-    for (let z = 0; z < n; z++) { const wz = (z - half) / half * S;
-      for (let y = 0; y < n; y++) { const wy = (y - half) / half * S + yc;
-        for (let x = 0; x < n; x++) { const wx = (x - half) / half * S, q = x + y * n + z * n * n;
-          if (Math.abs(wz) > 0.24 * spec.H / 1.65 || Math.abs(wx) > 0.46 * spec.H / 1.65 || wy < -0.01 || wy > spec.H * 1.08) { field[q] = -0.05; pal[q * 3] = pal[q * 3 + 1] = pal[q * 3 + 2] = 0.8; continue; }
-          let d = 1e9, wr = 0, wg = 0, wb = 0, ws = 0;
-          for (let i = 0; i < P.length; i++) { const p = P[i], di = p.t === 'e' ? sdE(wx, wy, wz, p) : sdC(wx, wy, wz, p);
-            d = d === 1e9 ? di : smin(d, di, p.k);
-            if (di < 0.06) { const w = Math.exp(-Math.max(di, 0) / 0.012) * (di < 0 ? 1 + Math.min(4, -di * 60) : 1), c = cols[i]; wr += w * c[0]; wg += w * c[1]; wb += w * c[2]; ws += w; } }
-          field[q] = -d; if (ws) { pal[q * 3] = wr / ws; pal[q * 3 + 1] = wg / ws; pal[q * 3 + 2] = wb / ws; } else { pal[q * 3] = BASE[0]; pal[q * 3 + 1] = BASE[1]; pal[q * 3 + 2] = BASE[2]; }
-        } } }
-    mc.isolation = 0;
-    const g = mc.generateBufferGeometry();
-    g.scale(S, S, S); g.translate(0, yc, 0); // de volta para metros
-    return g;
-  }
-
-  const BASE = [0.88, 0.87, 0.9], GREEN = [0.24, 0.84, 0.22], RED = [0.93, 0.18, 0.18];
-  function colorFn(dmap) {
-    return key => {
-      if (!cmpPrev || !key || dmap[key] == null) return BASE;
-      const d = dmap[key]; if (Math.abs(d) < 0.25) return BASE;
-      const t = 0.5 + 0.5 * Math.min(1, Math.abs(d) / 3), C = d < 0 ? GREEN : RED;
-      return [BASE[0] + (C[0] - BASE[0]) * t, BASE[1] + (C[1] - BASE[1]) * t, BASE[2] + (C[2] - BASE[2]) * t];
-    };
-  }
-  function initThree(el) {
-    const W = el.clientWidth || 320, Hh = el.clientHeight || 460;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, Hh);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    el.innerHTML = ''; el.appendChild(renderer.domElement);
-    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, W / Hh, 0.1, 20);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a33, 0.75));
-    const key = new THREE.DirectionalLight(0xffffff, 0.95); key.position.set(1.6, 2.6, 2.4); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xa95ee8, 0.55); rim.position.set(-2.2, 1.4, -1.8); scene.add(rim);
-    const rim2 = new THREE.DirectionalLight(0x3fd93a, 0.18); rim2.position.set(2.2, 0.8, -2); scene.add(rim2);
-    const grp = new THREE.Group(); scene.add(grp);
-    const floor = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.42, 64), new THREE.MeshBasicMaterial({ color: 0x24242b, transparent: true, opacity: 0.9 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = 0.001; scene.add(floor);
-    const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.2, 48), new THREE.MeshBasicMaterial({ color: 0x050507, transparent: true, opacity: 0.65 })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.48, metalness: 0.04 });
-    const mc = new THREE.MarchingCubes(RES, mat, false, true);
-    three = { renderer, scene, cam, grp, mat, mc, el, mesh: null, rotY: 0.5, auto: true, job: 0 };
-    window.__atp3d = () => three;
-    const T = three;
-    let drag = null; const cv = renderer.domElement; cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab';
-    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: T.rotY }; T.auto = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
-    cv.addEventListener('pointermove', e => { if (drag) T.rotY = drag.r + (e.clientX - drag.x) * 0.012; });
-    cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
-    cv.addEventListener('dblclick', () => { T.auto = !T.auto; });
-    new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }).observe(el);
-    const loop = () => { if (T !== three) return; requestAnimationFrame(loop); if (!el.isConnected || el.offsetParent === null) return; if (T.auto) T.rotY += 0.005; grp.rotation.y = T.rotY; renderer.render(scene, cam); };
-    loop();
-  }
-  const mixP = (A, B, t) => ({ H: A.H + (B.H - A.H) * t, P: A.P.map((p, i) => { const q = B.P[i], o = { ...p }; for (const k of ['c', 'r', 'a', 'b']) if (p[k]) o[k] = p[k].map((v, j) => v + (q[k][j] - v) * t); if (p.ra != null) { o.ra = p.ra + (q.ra - p.ra) * t; o.rb = p.rb + (q.rb - p.rb) * t; } return o; }) });
-  function setMesh(spec, colorOf) {
-    const g = buildGeometry(spec, colorOf);
-    if (three.mesh) { three.grp.remove(three.mesh); three.mesh.geometry.dispose(); }
-    three.mesh = new THREE.Mesh(g, three.mat); three.grp.add(three.mesh);
-    three.cam.position.set(0, spec.H * 0.55, spec.H * 2.25); three.cam.lookAt(0, spec.H * 0.5, 0);
-    three.spec = spec;
-  }
+  // ---------- corpo 3D (corpo3d.js): deformado até bater com cada circunferência ----------
+  let corpo = null, criando = null;
+  const medidas = (a, sexo) => { const per = {}; for (const [k] of PER) { const v = num(a.per && a.per[k]); if (v) per[k] = v; } return { sexo, altura: num(a.altura), peso: num(a.peso), gordura: num(a.gordura), per }; };
+  const corDelta = dmap => k => { const d = dmap[k]; if (!cmpPrev || d == null || Math.abs(d) < 0.25) return null; const t = 0.55 + 0.45 * Math.min(1, Math.abs(d) / 3), C = d < 0 ? [0.3, 0.98, 0.32] : [1, 0.25, 0.25]; return C.map(c => 1 + (c - 1) * t); };
   async function show3D(a, prev, sexo, rootEl) {
     const el = rootEl.querySelector('.av3d'); if (!el) return;
-    try { await loadThree(); } catch (e) { el.innerHTML = '<div class="empty">Não consegui carregar o 3D. Verifique a internet.</div>'; return; }
-    if (!three || three.el !== el) { three = null; initThree(el); }
-    const spec = bodyPrims(a, sexo), col = colorFn(prev ? deltas(a, prev).d : {}), job = ++three.job;
-    const from = three.spec && three.sexo === sexo && three.spec.P.length === spec.P.length ? three.spec : null; three.sexo = sexo;
-    if (!from) return setMesh(spec, col);
-    // transição suave: alguns quadros intermediários
-    const steps = [0.25, 0.5, 0.75, 1]; let i = 0;
-    const next = () => { if (job !== three.job) return; setMesh(i < steps.length - 1 ? mixP(from, spec, steps[i]) : spec, col); if (i < steps.length - 1) { i++; setTimeout(next, 30); } };
-    next();
+    const pedido = show3D.n = (show3D.n || 0) + 1;
+    try {
+      if (!corpo || !corpo.vivo) {
+        if (!criando) { const h = document.createElement('div'); h.className = 'corpo-host'; el.prepend(h); el.classList.add('carregando'); criando = ATPCorpo.criar(h).finally(() => { criando = null; }); }
+        corpo = await criando;
+      }
+      if (pedido !== show3D.n || !corpo) return;
+      const alvo = document.body.contains(el) ? el : rootEl.querySelector('.av3d'); if (corpo.el.parentNode !== alvo) alvo.prepend(corpo.el); alvo.classList.remove('carregando');
+      const r = corpo.corpo(medidas(a, sexo)); corpo.faixas(corDelta(prev ? deltas(a, prev).d : {}));
+      const n = rootEl.querySelector('.avnota'); if (n) { const f = PER.filter(([k]) => r.faltam.includes(k) && !(k.startsWith('br') && num(a.per && a.per['bt' + k[2]]))).length; n.textContent = 'Corpo ajustado às medidas desta avaliação, em centímetros. ' + (f ? f + (f === 1 ? ' medida não foi preenchida e é estimada.' : ' medidas não foram preenchidas e são estimadas.') : 'Arraste para girar.'); }
+    } catch (e) { console.error(e); el.classList.remove('carregando'); el.innerHTML = '<div class="empty">Não consegui carregar o corpo 3D. Verifique a internet e abra a aba de novo.</div>'; }
   }
 
   // ---------- gráfico de evolução ----------
@@ -210,7 +82,7 @@
   window.renderAvals = function (where) {
     const el = root(where || 'av-root'); if (!el) return;
     const coach = where !== 'a-av-root' && ROLE !== 'athlete';
-    const L = avals(), sexo = (CURATH && CURATH.sexo) || 'F';
+    const L = avals(), sexo = sexoAluno();
     if (!L.length) {
       el.innerHTML = `<div class="empty">Nenhuma avaliação lançada ainda.${coach ? ' Clique em <b>+ Nova avaliação</b> para começar.' : ''}</div>
         ${coach ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="mini" data-av="new">+ Nova avaliação</button><label class="mini ghost" style="cursor:pointer">Importar avaliações (PDF)<input type="file" accept=".pdf,application/pdf,.json,application/json" data-avimp hidden></label></div>` : ''}`;
@@ -228,11 +100,11 @@
      <div class="avgrid">
        <div class="card av3card">
          <div class="avhead"><b>${fmtD(a.data)}</b><small>${esc(a.tipo || 'Avaliação Física')}${prev ? ' · comparando com ' + fmtD(prev.data) : ' · avaliação base'}</small></div>
-         <div class="av3d" aria-label="Corpo 3D montado com as medidas desta avaliação. Arraste para girar."></div>
+         <div class="av3d" aria-label="Corpo 3D montado com as medidas desta avaliação. Arraste para girar."><div class="avvistas" role="group" aria-label="Vista do corpo"><button type="button" data-vista="0">Frente</button><button type="button" data-vista="1">Lado</button><button type="button" data-vista="2">Costas</button></div></div>
          <input type="range" id="av-slide" min="0" max="${L.length - 1}" value="${sel}" aria-label="Passar pelas avaliações">
          <div class="avleg"><label><input type="checkbox" id="av-cmp" ${cmpPrev ? 'checked' : ''}> Cores da comparação</label><span class="lg g">diminuiu</span><span class="lg z">manteve</span><span class="lg r">aumentou</span></div>
          ${D ? `<div class="avcount"><span class="g">${D.dim} diminuições</span><span>${D.seg} seguiram</span><span class="r">${D.aum} aumentos</span></div>` : ''}
-         <p class="note" style="margin:6px 0 0">Corpo ilustrativo montado com as medidas. Arraste para girar.</p>
+         <p class="note avnota" style="margin:6px 0 0">Corpo ajustado às medidas desta avaliação, em centímetros.</p>
        </div>
        <div class="avright">
          <div class="avkpis">
@@ -248,7 +120,7 @@
          </div>${a.extra ? `<p class="avobs"><b>${esc(a.extra)}</b></p>` : ''}${a.cooperObs ? `<p class="avobs"><b>Cooper:</b> ${esc(a.cooperObs)}</p>` : ''}${a.shuttleObs ? `<p class="avobs"><b>Shuttle:</b> ${esc(a.shuttleObs)}</p>` : ''}</div>
        </div>
      </div>
-     <div class="card" style="margin-top:16px"><div class="rhead"><h3 class="avh3" style="margin:0">Perimetria corporal (cm)</h3>${coach ? '<small style="color:var(--mute)">Toque num valor para editar. Salva sozinho.</small>' : ''}</div><div class="pertab">${PER.map(([k, l]) => { const v = num(a.per && a.per[k]); const d = D && D.d[k]; const cls = d == null ? '' : Math.abs(d) < 0.25 ? 'z' : d < 0 ? 'g' : 'r'; return `<div class="pr"><span>${l}</span>${coach ? `<input class="pin ${cls}" data-pk="${k}" inputmode="decimal" value="${v == null ? '' : String(v).replace('.', ',')}" placeholder="–" aria-label="${l} em cm">` : `<b class="${cls}">${v == null ? '–' : f1(v, 2)}</b>`}<i class="${cls}">${d == null || Math.abs(d) < 0.25 ? (d == null ? '' : '=') : (d > 0 ? '+' : '') + f1(d, 2)}</i></div>`; }).join('')}</div></div>
+     <div class="card" style="margin-top:16px"><div class="rhead"><h3 class="avh3" style="margin:0">Perimetria corporal (cm)</h3>${coach ? '<small style="color:var(--mute)">Toque num valor para editar. Salva sozinho.</small>' : ''}</div><div class="pertab">${PER.map(([k, l]) => { const v = num(a.per && a.per[k]); const d = D && D.d[k]; const cls = d == null ? '' : Math.abs(d) < 0.25 ? 'z' : d < 0 ? 'g' : 'r'; return `<div class="pr" data-anel="${k}"><span>${l}</span>${coach ? `<input class="pin ${cls}" data-pk="${k}" inputmode="decimal" value="${v == null ? '' : String(v).replace('.', ',')}" placeholder="–" aria-label="${l} em cm">` : `<b class="${cls}">${v == null ? '–' : f1(v, 2)}</b>`}<i class="${cls}">${d == null || Math.abs(d) < 0.25 ? (d == null ? '' : '=') : (d > 0 ? '+' : '') + f1(d, 2)}</i></div>`; }).join('')}</div></div>
      ${a.obs || a.saude || a.medic ? `<div class="card" style="margin-top:16px"><h3 class="avh3">Observações</h3>${a.obs ? `<p class="avobs" style="white-space:pre-line">${esc(a.obs)}</p>` : ''}<div class="avmeta">${a.avaliador ? `<span><b>Avaliador:</b> ${esc(a.avaliador)}</span>` : ''}${a.saude ? `<span><b>Histórico de saúde:</b> ${esc(a.saude)}</span>` : ''}${a.medic ? `<span><b>Medicamentos:</b> ${esc(a.medic)}</span>` : ''}${a.risco ? `<span><b>Risco cardiovascular:</b> ${esc(a.risco)}</span>` : ''}${a.consid ? `<span><b>Considerações:</b> ${esc(a.consid)}</span>` : ''}</div></div>` : ''}
      <div class="card" style="margin-top:16px"><div class="rhead"><h3 class="avh3" style="margin:0">Evolução</h3><select id="av-metric" aria-label="Escolha o dado">${METRICS.map(([k, l]) => `<option value="${k}" ${k === metric ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div id="av-evo">${evoChart(L, metric, (METRICS.find(m => m[0] === metric) || [, ''])[1])}</div></div>`;
     show3D(a, prev, sexo, el);
@@ -298,7 +170,7 @@
   // ---------- ficha para imprimir / salvar em PDF ----------
   function ficha() {
     fixSel(); const L = avals(), a = L[sel]; if (!a) return; const prev = sel > 0 ? L[sel - 1] : null, D = prev ? deltas(a, prev) : null, I = imc(a);
-    let img = ''; try { if (three && three.renderer) { three.renderer.render(three.scene, three.cam); img = three.renderer.domElement.toDataURL('image/png'); } } catch (e) {}
+    let img = ''; try { if (corpo && corpo.vivo) img = corpo.foto(); } catch (e) {}
     const col = d => d == null ? '' : Math.abs(d) < 0.25 ? '#777' : d < 0 ? '#1f9d1a' : '#d81e1e';
     const rows = PER.map(([k, l]) => { const v = num(a.per && a.per[k]), pv = prev && num(prev.per && prev.per[k]), d = D && D.d[k];
       return `<tr><td>${l}</td><td>${pv == null ? '–' : f1(pv, 2)}</td><td style="color:${col(d)};font-weight:700">${v == null ? '–' : f1(v, 2)}</td><td style="color:${col(d)}">${d == null ? '' : Math.abs(d) < 0.25 ? '=' : (d > 0 ? '+' : '') + f1(d, 2)}</td></tr>`; }).join('');
@@ -417,11 +289,11 @@
     if (a === 'new') return form(null);
     if (a === 'edit') { fixSel(); return avals()[sel] && form(JSON.parse(JSON.stringify(avals()[sel]))); }
     if (a === 'pdf') return ficha();
-    if (a === 'sexo') { const s = (CURATH.sexo || 'F') === 'F' ? 'M' : 'F'; CURATH.sexo = s; FS.collection('athletes').doc(AID).update({ sexo: s }).catch(() => {}); if (three) three.spec = null; renderAvals('av-root'); }
+    if (a === 'sexo') { const s = sexoAluno() === 'F' ? 'M' : 'F'; CURATH.sexo = s; FS.collection('athletes').doc(AID).update({ sexo: s }).catch(() => {}); renderAvals('av-root'); }
   });
   document.addEventListener('input', e => {
     const t = e.target, rt = t.closest && t.closest('#av-root,#a-av-root'); if (!rt) return;
-    if (t.id === 'av-slide') { sel = +t.value; renderAvals(rt.id); const s = rt.querySelector('#av-slide'); s && s.focus(); }
+    if (t.id === 'av-slide') { sel = +t.value; const L = avals(), a = L[sel], pv = sel > 0 ? L[sel - 1] : null; if (!a) return; rt.querySelector('.avhead b').textContent = fmtD(a.data); show3D(a, pv, sexoAluno(), rt); } // arrastando: só o corpo muda; o resto ao soltar
   });
   document.addEventListener('change', e => {
     const t = e.target, rt = t.closest && t.closest('#av-root,#a-av-root'); if (!rt) return;
@@ -439,16 +311,21 @@
       });
       return;
     }
+    if (t.id === 'av-slide') { sel = +t.value; renderAvals(rt.id); const s = rt.querySelector('#av-slide'); s && s.focus({ preventScroll: true }); return; }
     if (t.id === 'av-cmp') { cmpPrev = t.checked; renderAvals(rt.id); }
     if (t.id === 'av-metric') { metric = t.value; const L = avals(); rt.querySelector('#av-evo').innerHTML = evoChart(L, metric, (METRICS.find(m => m[0] === metric) || [, ''])[1]); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('pin')) { e.preventDefault(); const all = [...document.querySelectorAll('#av-root .pin')], i = all.indexOf(e.target); e.target.blur(); setTimeout(() => { const n = document.querySelectorAll('#av-root .pin')[i + 1]; n && n.focus(); n && n.select(); }, 60); } });
+  // vistas do corpo e anel mostrando onde a fita passa
+  document.addEventListener('click', e => { const v = e.target.closest('[data-vista]'); if (v && corpo) { const alvo = [0, -Math.PI / 2, Math.PI][+v.dataset.vista], volta = Math.PI * 2; let d = (alvo - corpo.rotY) % volta; if (d > Math.PI) d -= volta; if (d < -Math.PI) d += volta; corpo.girar(corpo.rotY + d); } });
+  const anel = e => { const p = e.target.closest && e.target.closest('[data-anel]'); if (corpo && corpo.vivo) corpo.anel(p ? p.dataset.anel.replace(/^bt/, 'br') : null); };
+  document.addEventListener('pointerover', anel); document.addEventListener('focusin', anel);
   // redesenha quando os dados mudam ou quando a aba abre
   const _ra = window.renderAll;
   window.renderAll = function () { _ra.apply(this, arguments); const c = document.getElementById('av'), s = document.getElementById('a-av'); if (c && !c.hidden) renderAvals('av-root'); if (s && !s.hidden) renderAvals('a-av-root'); };
   document.addEventListener('click', e => {
     const t = e.target.closest('.tabs [data-t]'); if (!t) return;
-    if (t.dataset.t === 'av') { three = null; setTimeout(() => renderAvals('av-root'), 0); }
-    if (t.dataset.t === 'a-av') { three = null; setTimeout(() => renderAvals('a-av-root'), 0); }
+    if (t.dataset.t === 'av') { setTimeout(() => renderAvals('av-root'), 0); }
+    if (t.dataset.t === 'a-av') { setTimeout(() => renderAvals('a-av-root'), 0); }
   });
 })();

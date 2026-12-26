@@ -8,8 +8,8 @@ firebase.messaging();
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window' }).then(L => { for (const c of L) if ('focus' in c) return c.focus(); return clients.openWindow('/') })) });
 
 // ---------- App offline: abre mesmo sem internet ----------
-const CACHE = 'atp-v2';
-const SHELL = ['/', '/aval.js', '/extras.js', '/manifest.webmanifest', '/img/swirl.png', '/img/icon-192.png', '/img/apple-touch-icon.png'];
+const CACHE = 'atp-v3';
+const SHELL = ['/', '/corpo3d.js', '/aval.js', '/extras.js', '/painel.js', '/manifest.webmanifest', '/img/swirl.png', '/img/icon-192.png', '/img/apple-touch-icon.png'];
 const LIBS = ['app', 'auth', 'firestore', 'messaging'].map(n => 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + n + '-compat.js').concat(['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']);
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})).concat(LIBS.map(u => fetch(new Request(u, { mode: 'no-cors' })).then(r => c.put(u, r)).catch(() => {})))))) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('atp-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
