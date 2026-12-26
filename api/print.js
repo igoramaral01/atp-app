@@ -90,7 +90,7 @@ async function viaGemini(imgs) {
     let r, j;
     try {
       r = await fetch(API + '/' + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(Math.min(20000, resta)),
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(Math.min(n > 1 ? 20000 : 11000, resta)),
         body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } })
       });
       j = await r.json().catch(() => ({}));
