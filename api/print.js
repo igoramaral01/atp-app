@@ -56,42 +56,56 @@ function normaliza(d) {
     app: String(x.app || '').slice(0, 40), tipo: ['corrida', 'caminhada', 'bike', 'academia', 'outro'].includes(x.tipo) ? x.tipo : 'corrida',
     km: pos(numero(x.km)), tempo_seg: pos(segundos(x.tempo_seg)), pace_seg_km: pos(segundos(x.pace_seg_km)), fc_media: pos(inteiro(x.fc_media)), kcal: pos(inteiro(x.kcal)), elevacao_m: inteiro(x.elevacao_m),
     data: /^\d{4}-\d{2}-\d{2}/.test(x.data || '') ? x.data.slice(0, 10) : null,
-    tiros: x.tiros && inteiro(x.tiros.n) >= 2 && numero(x.tiros.km) > 0 ? { n: inteiro(x.tiros.n), km: numero(x.tiros.km), paces_seg_km: (x.tiros.paces_seg_km || []).map(segundos).filter(Boolean) } : null
+    tiros: x.tiros && inteiro(x.tiros.n) >= 2 && numero(x.tiros.km) > 0 ? { n: inteiro(x.tiros.n), km: numero(x.tiros.km), paces_seg_km: (x.tiros.paces_seg_km || []).map(segundos).filter(Boolean) } : null,
+    ...(x.duvida === true ? { duvida: true } : {})
   })).filter(x => x.km || x.tempo_seg || x.tiros || x.kcal);
 }
 const resposta = d => { const atividades = normaliza(d); return { e_atividade: atividades.length > 0, ...(atividades[0] || {}), atividades } }; // campos soltos: versão antiga do app ainda aberta no celular
 
-// Prova real: distância × ritmo tem de dar o tempo. Se não fecha ou falta número, vale a pena ler de novo.
-const fecha = x => !!(x.km && x.tempo_seg) && (!x.pace_seg_km || Math.abs(x.tempo_seg / x.km - x.pace_seg_km) / x.pace_seg_km <= .05);
-const nota = L => L.length ? L.filter(fecha).length / L.length : 0;
+// Modelos em ordem de preferência: se um está lotado, sem cota ou foi desativado, o próximo assume.
+const MODELOS = () => [...new Set([process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'].filter(Boolean))];
+const API = 'https://generativelanguage.googleapis.com/v1beta/models';
+// se o Google trocar todos os nomes de novo, pergunta quais existem hoje
+async function descobre(key) {
+  try { const j = await (await fetch(API + '?pageSize=200', { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(6000) })).json();
+    return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')).filter(n => /flash/.test(n) && !/image|tts|audio|live|embed|robot|computer|omni/.test(n)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true })) } catch (e) { return [] }
+}
+// Prova real: distância × ritmo tem de dar o tempo. Se não fecha ou falta número, outro modelo lê de novo.
+const fecha = x => (x.tipo === 'academia' && x.tempo_seg) || !!(x.km && x.tempo_seg && x.pace_seg_km && Math.abs(x.tempo_seg / x.km - x.pace_seg_km) / x.pace_seg_km <= .05);
+const pontos = L => L.reduce((t, x) => t + (fecha(x) ? 3 : (x.km ? 1 : 0) + (x.tempo_seg ? 1 : 0)), 0);
+const igual = (a, b, k) => a[k] == null || b[k] == null ? a[k] == b[k] : Math.abs(a[k] - b[k]) <= Math.max(a[k], b[k]) * .01;
+function compara(A, B) { // duas leituras: fica a melhor; onde discordam sem prova real, o aluno é avisado para conferir
+  const [M, O] = pontos(B) > pontos(A) ? [B, A] : [A, B];
+  M.forEach((x, i) => { const y = O[i]; if (!fecha(x) && (M.length !== O.length || !y || !igual(x, y, 'km') || !igual(x, y, 'tempo_seg'))) x.duvida = true }); return M }
 async function viaGemini(imgs) {
-  const key = process.env.GEMINI_API_KEY, fim = Date.now() + 45000;
+  const key = process.env.GEMINI_API_KEY, fim = Date.now() + 48000;
   const parts = imgs.map(u => { const m = u.match(/^data:(image\/\w+);base64,(.+)$/); return { inline_data: { mime_type: m[1], data: m[2] } } });
   parts.push({ text: PROMPT() + JSON_HINT });
-  const models = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
-  let erro = null, melhor = null, releu = false; const falha = (msg, code) => { erro = new Error(msg); erro.code = code };
-  for (const model of models) for (let t = 0; t < 2; t++) { // serviço cheio ou resposta quebrada: tenta de novo e depois troca de modelo
-    if (Date.now() > fim - (melhor ? 20000 : 3000)) break;
-    if (t) await new Promise(ok => setTimeout(ok, 900));
+  let erro = null, primeira = null, fila = MODELOS(), procurou = false; const falha = (msg, code) => { erro = new Error(msg); erro.code = code };
+  const vezes = {};
+  while (fila.length) {
+    const model = fila.shift(), n = vezes[model] = (vezes[model] || 0) + 1, resta = fim - Date.now(); if (resta < (primeira ? 25000 : 3000)) break;
+    if (n > 1) await new Promise(ok => setTimeout(ok, 800));
+    const deNovo = () => { if (n < 2) fila.push(model) }; // vai para o fim da fila
     let r, j;
     try {
-      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(Math.min(25000, fim - Date.now())),
-        body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
+      r = await fetch(API + '/' + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(Math.min(20000, resta)),
+        body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } })
       });
       j = await r.json().catch(() => ({}));
-    } catch (e) { falha('sem resposta do leitor', 502); continue }
-    if (r.status === 404) { falha('modelo ' + model + ' não existe mais', 502); break }
-    if (r.status === 429) { falha('limite', 429); break }
-    if (r.status >= 500) { falha('leitor ocupado (' + r.status + ')', 502); continue }
-    if (!r.ok) { falha((j.error && j.error.message) || ('Gemini ' + r.status), 502); break }
+    } catch (e) { falha('sem resposta do leitor', 502); deNovo(); continue }
+    if (r.status >= 500) { falha('leitor ocupado (' + r.status + ')', 502); deNovo(); continue }
+    if (!r.ok) { falha(r.status === 429 ? 'limite' : r.status === 404 ? 'modelo ' + model + ' não existe mais' : (j.error && j.error.message) || ('Gemini ' + r.status), r.status === 429 ? 429 : 502);
+      if (!fila.length && !procurou && !primeira) { procurou = true; fila = (await descobre(key)).filter(m => !vezes[m]).slice(0, 3) } continue }
     const txt = ((j.candidates || [])[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
     const m = txt.match(/[[{][\s\S]*[\]}]/);
-    let L; try { L = normaliza(JSON.parse(m[0])) } catch (e) { falha('resposta sem JSON', 422); continue }
-    if (nota(L) === 1) return L; if (!melhor || nota(L) > nota(melhor) || (nota(L) === nota(melhor) && L.length > melhor.length)) melhor = L;
-    if (releu) return melhor; releu = true; break; // segunda leitura, com o outro modelo
+    let L; try { L = normaliza(JSON.parse(m[0])) } catch (e) { falha('resposta sem JSON', 422); deNovo(); continue }
+    console.log('print lido por', model, L.length, 'atividade(s)', L.every(fecha) ? 'conta fecha' : 'sem prova');
+    if (primeira) return compara(primeira, L);
+    if (L.length && L.every(fecha)) return L; primeira = L;
   }
-  if (melhor) return melhor;
+  if (primeira) return primeira;
   throw erro || new Error('sem resposta do leitor');
 }
 module.exports = async (req, res) => {
@@ -99,12 +113,11 @@ module.exports = async (req, res) => {
   if (req.method === 'GET') { // diagnóstico: abra /api/print no navegador
     const out = { gemini_configurado: !!process.env.GEMINI_API_KEY, claude_configurado: !!process.env.ANTHROPIC_API_KEY };
     if (process.env.GEMINI_API_KEY) {
-      for (const model of [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean)) {
-        try { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Responda só: ok' }] }] }) });
-          const j = await r.json().catch(() => ({})); if (r.status === 404) continue;
-          out.teste_gemini = r.ok ? 'OK, funcionando (modelo ' + model + ')' : 'ERRO ' + r.status + ': ' + ((j.error && j.error.message) || ''); break }
-        catch (e) { out.teste_gemini = 'ERRO: ' + e.message; break } }
-      if (!out.teste_gemini) out.teste_gemini = 'ERRO: nenhum modelo Gemini encontrado';
+      const M = await Promise.all(MODELOS().map(async model => {
+        try { const r = await fetch(API + '/' + encodeURIComponent(model) + ':generateContent', { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ contents: [{ parts: [{ text: 'Responda só: ok' }] }] }) });
+          const j = await r.json().catch(() => ({})); return [model, r.ok ? 'OK' : r.status + ': ' + String((j.error && j.error.message) || '').slice(0, 120)] } catch (e) { return [model, 'sem resposta'] } }));
+      out.modelos = Object.fromEntries(M); out.disponiveis = await descobre(process.env.GEMINI_API_KEY);
+      const bom = M.find(x => x[1] === 'OK'); out.teste_gemini = bom ? 'OK, funcionando (modelo ' + bom[0] + ')' : 'ERRO: nenhum modelo respondeu agora';
     } else out.teste_gemini = 'Chave GEMINI_API_KEY não encontrada. Confira o nome e faça Redeploy.';
     return res.json(out);
   }

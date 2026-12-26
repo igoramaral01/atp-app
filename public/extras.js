@@ -361,7 +361,7 @@
   const TIPOS = { corrida: 'Run', caminhada: 'Walk', bike: 'Ride', academia: 'Workout', outro: 'Workout' };
   function daIA(d) { const o = { tipo: TIPOS[d.tipo] || 'Run' };
     if (d.km > 0 && d.km < 400) o.km = d.km; if (d.tempo_seg > 0 && d.tempo_seg < 86400) o.seg = d.tempo_seg; if (d.pace_seg_km > 0) o.pace = d.pace_seg_km;
-    if (o.km && o.seg && o.pace && Math.abs(o.seg / o.km - o.pace) / o.pace > .05) o.duvida = true; // os três números do print têm de fechar entre si
+    if (d.duvida) o.duvida = true; if (o.km && o.seg && o.pace && Math.abs(o.seg / o.km - o.pace) / o.pace > .05) o.duvida = true; // os três números do print têm de fechar entre si
     if (!o.km && o.seg && o.pace) o.km = Math.round(o.seg / o.pace * 100) / 100; if (!o.seg && o.km && o.pace) { o.seg = Math.round(o.km * o.pace); o.calc = true }
     if (d.fc_media >= 40 && d.fc_media <= 230) o.fc = d.fc_media; if (d.kcal > 0) o.kcal = d.kcal; if (d.elevacao_m >= 0 && d.elevacao_m != null) o.alt = d.elevacao_m;
     if (/^\d{4}-\d{2}-\d{2}$/.test(d.data || '')) o.data = d.data;
@@ -410,7 +410,7 @@
     // relê a tela para a memória, mostra o ritmo, os avisos e pergunta o que fazer se o dia já tem registro
     function confere(i) { const o = AT[i], e = el(i), g = k => e.querySelector(`[data-k="${k}"]`), int = k => { const v = g(k).value.replace(/[^\d]/g, ''); return v ? +v : null };
       o.dia = g('dia').value; o.km = kmN(g('km').value) || null; o.seg = lerHms(g('t')); o.fc = int('fc'); o.kcal = int('kc'); o.alt = int('el'); g('p').value = o.km && o.seg ? fmtT(o.seg / o.km) + '/km' : '';
-      const rit = o.km && o.seg ? o.seg / o.km : null, av = [o.semDia ? `O print é de ${o.data.slice(8)}/${o.data.slice(5, 7)}, mas não achei treino nesse dia. Confira o dia.` : '', o.duvida ? 'A distância, o tempo e o ritmo do print não fecham entre si. Confira.' : '', o.calc ? 'O tempo não aparece no print: calculei pelo ritmo.' : '', rit && o.tipo !== 'Ride' && (rit < 140 || rit > 1500) ? 'Esse ritmo não parece certo. Confira a distância e o tempo.' : ''].filter(Boolean);
+      const rit = o.km && o.seg ? o.seg / o.km : null, av = [o.semDia ? `O print é de ${o.data.slice(8)}/${o.data.slice(5, 7)}, mas não achei treino nesse dia. Confira o dia.` : '', o.duvida ? 'Não tive certeza desses números. Compare com o print.' : '', o.calc ? 'O tempo não aparece no print: calculei pelo ritmo.' : '', rit && o.tipo !== 'Ride' && (rit < 140 || rit > 1500) ? 'Esse ritmo não parece certo. Confira a distância e o tempo.' : ''].filter(Boolean);
       const p = e.querySelector('.prav'); p.hidden = !av.length; p.textContent = av.join(' ');
       const r = linhaDe(o.dia), J = e.querySelector('.prja'), outro = AT.slice(0, i).some(x => x.dia === o.dia); if (!r || outro) { J.innerHTML = ''; o.modo = 'soma'; return }
       const A = runAgg(r), kA = A.km, mA = A.min; if (!kA && !mA) { J.innerHTML = ''; o.modo = 'troca'; return }
@@ -434,7 +434,7 @@
     $('pr-ok').onclick = async () => { todos(); const V = AT.filter(o => o.km || o.seg);
       if (!V.length) return diz('Preencha a distância e o tempo.', 'var(--red)'); if (V.some(o => !o.dia)) return diz('Escolha o dia do treino.', 'var(--red)');
       if (!avisou && V.some(o => (!o.km && !/Workout/.test(o.tipo || '')) || !o.seg)) { avisou = true; return diz('Falta ' + (V.some(o => !o.seg) ? 'o tempo' : 'a distância') + '. Preencha, ou toque em Salvar de novo para enviar assim.', '#e0a92e') }
-      const du = V.find(o => o.duvida || (o.km && o.seg && o.tipo !== 'Ride' && (o.seg / o.km < 140 || o.seg / o.km > 1500))); if (du && !du.conferiu) { du.conferiu = true; return diz('Os números não fecham entre si. Compare com o print e toque em Salvar de novo se estiver certo.', '#e0a92e') }
+      const du = V.find(o => o.duvida || (o.km && o.seg && o.tipo !== 'Ride' && (o.seg / o.km < 140 || o.seg / o.km > 1500))); if (du && !du.conferiu) { du.conferiu = true; return diz('Não tive certeza desses números. Compare com o print e toque em Salvar de novo se estiverem certos.', '#e0a92e') }
       const b = $('pr-ok'); b.disabled = true; b.textContent = 'Salvando…';
       const r = aplicarAtividades(V.map((o, i) => { const iso = (ds.find(d => d.r.id === o.dia) || {}).iso; return { id: 'p' + base + '-' + i, rowId: o.dia, src: 'print', tipo: o.tipo || 'Run', nome: 'Print', data: iso, modo: o.salvo ? 'igual' : o.modo, km: o.km || 0, min: o.seg ? Math.round(o.seg / 60 * 1000) / 1000 : 0, fc: o.fc, kcal: o.kcal, alt: o.alt, tiros: o.tiros || null } }));
       if (r.n < V.length) { b.disabled = false; b.textContent = 'Salvar no treino'; return diz('Não achei esse treino na planilha. Escolha outro dia.', 'var(--red)') }
