@@ -2,6 +2,7 @@
   "name": "atp-app",
   "private": true,
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0"
+    "@anthropic-ai/sdk": "^1.14.0",
+    "firebase-admin": "12.7.0"
   }
 }

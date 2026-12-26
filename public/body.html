@@ -189,6 +189,8 @@ td select{background:var(--c,#ccc);color:#111;border:0;border-radius:4px;font:60
 .prb{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;max-height:92vh;overflow:auto}
 @media(min-width:700px){.prm{align-items:center}.prb{border-radius:18px}}
 .fpr{border:1px solid #fc4c02;border-radius:14px;padding:14px;margin:12px 0}.fpr b{font-size:17px}.fpr p{margin:4px 0 12px;font-size:14px;color:var(--mute);line-height:1.45}.fpr .big{display:block;width:100%;box-sizing:border-box;margin:0;background:#fc4c02;color:#fff}.fpr small{display:block;margin-top:10px;font-size:12px;color:var(--mute)}.fpr.on{background:rgba(252,76,2,.12);box-shadow:0 0 0 1px #fc4c02}.fpr.ok{border-color:var(--green)}.fpr.ok b{color:var(--green)}.fpr.ok p{color:var(--fg);font-size:16px;font-weight:600}
+.dor{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}.dor label{display:block;font-weight:700;margin-bottom:8px}.dor textarea{margin:0;width:100%;box-sizing:border-box;font-size:16px}.dor .btn{display:block;width:100%;box-sizing:border-box;margin-top:10px}.dor p{margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.45;overflow-wrap:anywhere}.dor p b{color:var(--fg)}
+.dorc{border:1px solid var(--red);background:rgba(239,42,42,.14);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.dorc>div:first-child{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.dorc small{display:block;color:var(--red);font-weight:700;letter-spacing:.08em}.dorc b{font-size:17px}.dorc p{margin:4px 0 0}
 .hms{display:flex;gap:8px;margin-top:4px}.hms label{flex:1;min-width:0;display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important;font-size:13px;color:var(--mute)}.hms input{flex:1;width:100%;min-width:0;box-sizing:border-box;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 6px;font:inherit;font-size:16px;text-align:center}
 .prat{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.prat h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.prg .cheia{grid-column:1/-1}.prja{margin-top:10px;font-size:13px;line-height:1.45}.prja div{display:flex;gap:8px;margin-top:8px}.prja button{flex:1;min-width:0;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font:inherit;font-size:13px;cursor:pointer}.prja button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.prav{color:#e0a92e;font-size:13px;margin:8px 0 0}
 .prth{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.prth img{height:90px;border-radius:8px;border:1px solid var(--line)}
@@ -615,6 +617,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
 
 <!-- TREINADOR -->
 <section id="coach">
+  <div id="c-dor" role="alert"></div>
   <h1 id="c-h1">Olá, <em>Treinador</em></h1>
   <p class="sub" id="c-sub"></p>
   <div class="tabs" role="tablist">
@@ -688,6 +691,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
     <button role="tab" aria-selected="false" data-t="a-cfg">Conexões</button>
   </div>
   <div id="hoje" class="panel"><div class="phone today">
+    <div id="a-dor"></div>
     <div id="a-treino"></div>
     <div id="a-fb">
     <div class="eyebrow" style="margin-top:18px">Como foi?</div>
@@ -1400,6 +1404,7 @@ function renderAlerts(){const el=document.getElementById('h-alert');if(!el)retur
  const falt=past.filter(o=>o.r.s==='✗');if(falt.length)it.push(['p-no',falt.length+' falta'+(falt.length>1?'s':'')+' nos últimos 7 dias',falt.map(o=>o.r.dt+' '+canonType(o.r.t)+(o.r.o?' — '+o.r.o:'')).slice(-3).join(' · ')]);
  const av=((CURATH&&CURATH.avals)||[]).map(a=>a.data).sort().pop();if(av){const nx=new Date(av+'T12:00:00');nx.setDate(nx.getDate()+28);const dd=Math.round((nx-today)/864e5);it.push([dd<0?'p-no':dd<=5?'p-wait':'p-ok',dd<0?'Reavaliação atrasada há '+(-dd)+' dias':dd===0?'Reavaliação é hoje':'Próxima reavaliação em '+dd+' dias','Última avaliação: '+av.split('-').reverse().join('/')+' · sugestão a cada 4 semanas'])}
  else it.push(['p-wait','Nenhuma avaliação física lançada','Lance a primeira em Avaliações para acompanhar a evolução e ver o corpo 3D.']);
+ for(const x of Object.values((CURATH&&CURATH.fb&&CURATH.fb._dor)||{}).filter(x=>x&&x.txt&&Date.now()-x.em<7*864e5).sort((a,b)=>a.em-b.em))it.unshift(['p-no','Relatou dor ou incômodo em '+new Date(x.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),x.txt]);
  if(CURATH&&!CURATH.uid)it.push(['p-wait',(CURATH.nome||'Aluno').split(' ')[0]+' ainda não tem acesso ao app','Convide pelo e-mail no cartão Alunos.']);
  if(CNAME==='Treinador')it.unshift(['p-wait','Defina o seu nome','Para aparecer "Olá, seu nome" e como avaliador nas fichas.','setname']);
  el.innerHTML=it.length?it.map(([c,t,d,act])=>act?`<div class="li"><div><b>${esc(t)}</b><small>${esc(d)}</small></div><button class="mini" data-setname>DEFINIR</button></div>`:`<div class="li"><div><b>${esc(t)}</b><small>${esc(d)}</small></div><span class="pill ${c}">${c==='p-ok'?'OK':c==='p-no'?'ATENÇÃO':'PENDENTE'}</span></div>`).join(''):'<small style="color:var(--mute)">Nada pendente. Tudo em dia.</small>'}

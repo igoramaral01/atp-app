@@ -518,8 +518,42 @@ const setMsg=(id,t)=>{MSG[id]=t;const m=document.getElementById(id);if(m)m.textC
   if (location.hash.startsWith('#strava=')) { const v = decodeURIComponent(location.hash.slice(8)); history.replaceState(null, '', location.pathname + location.search);
     if (v === 'erro') PEND = 'erro'; else try { PEND = JSON.parse(atob(v)) } catch (e) { PEND = 'erro' } }
   let synced = false;
+  // ---------------- DOR OU INCÔMODO: aluno avisa, treinador recebe como urgente ----------------
+  const dores = a => Object.entries((a && a.fb && a.fb._dor) || {}).filter(([, x]) => x && x.txt).sort((x, y) => y[1].em - x[1].em);
+  const quando = t => { const d = new Date(t), h = pad(d.getHours()) + ':' + pad(d.getMinutes()); return isoOf(d) === isoOf(new Date()) ? 'hoje às ' + h : pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' às ' + h };
+  const PEND_DOR = 'atp-dor-pend';
+  // pede o envio na hora; se falhar, tenta de novo ao abrir o app, e a tarefa agendada cobre o resto
+  let avisando = false;
+  async function avisaCoach() { if (avisando || !isAth() || !navigator.onLine || !AUTH.currentUser) return; let p = null; try { p = localStorage.getItem(PEND_DOR) } catch (e) { } if (!p) return; avisando = true;
+    try { const r = await fetch('/api/alerta', { method: 'POST', headers: { authorization: 'Bearer ' + await AUTH.currentUser.getIdToken() } }); if (r.ok || r.status === 503) localStorage.removeItem(PEND_DOR) } catch (e) { } finally { avisando = false } }
+  function renderDor() { const el = document.getElementById('a-dor'); if (!el) return;
+    if (!document.getElementById('dor-tx')) el.innerHTML = '<div class="dor"><label for="dor-tx">Sentindo alguma dor ou incômodo?</label><textarea id="dor-tx" rows="1" maxlength="300" placeholder="Ex.: dor no joelho direito ao correr"></textarea><button type="button" class="btn b-ok" id="dor-go" hidden>Avisar meu treinador</button><div id="dor-st" role="status"></div></div>';
+    const L = dores(CURATH).filter(([, x]) => Date.now() - x.em < 864e5).slice(0, 2);
+    document.getElementById('dor-st').innerHTML = L.map(([, x]) => `<p>${x.visto ? '✓ Seu treinador viu' : '✓ Aviso registrado'} (${quando(x.em)}): <b>${esc(x.txt)}</b></p>`).join('') + (L.length ? '<p>Dor forte, dor no peito, falta de ar ou tontura: pare o treino e procure atendimento médico.</p>' : '') }
+  document.addEventListener('input', e => { if (e.target.id === 'dor-tx') document.getElementById('dor-go').hidden = !e.target.value.trim() });
+  let DORC = null, vistosDor = null; // treinador: avisos de todos os alunos, ao vivo
+  function renderDorCoach() { const el = document.getElementById('c-dor'); if (!el || !DORC) return;
+    el.innerHTML = DORC.map(x => `<div class="dorc"><div><small>URGENTE</small><b>${esc(x.nome)}</b> · ${quando(x.em)}<p>${esc(x.txt)}</p></div><div class="row"><button type="button" class="btn" data-dor-abre="${esc(x.id)}">Abrir planilha</button><button type="button" class="btn b-ok" data-dor-visto="${esc(x.id)}|${esc(x.k)}">Marcar como visto</button></div></div>`).join('') }
+  let ouvindo = false;
+  function ouveDor() { if (ouvindo || typeof ROLE === 'undefined' || ROLE !== 'coach') return; ouvindo = true;
+    FS.collection('athletes').onSnapshot(q => { const T = [];
+      q.docs.forEach(d => { const v = d.data(), a = ATHS.find(z => z.id === d.id); if (a) { a.fb = a.fb || {}; a.fb._dor = (v.fb && v.fb._dor) || {} } for (const [k, x] of dores(v)) if (!x.visto) T.push({ id: d.id, k, nome: v.nome || 'Aluno', em: x.em, txt: x.txt }) });
+      DORC = T.sort((a, b) => b.em - a.em); const novo = vistosDor && DORC.find(x => !vistosDor.has(x.id + x.k)); vistosDor = new Set([...(vistosDor || []), ...DORC.map(x => x.id + x.k)]); renderDorCoach();
+      if (novo) { if (typeof beep === 'function') beep(); if (document.visibilityState === 'visible' && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification('🔴 URGENTE: ' + novo.nome.split(' ')[0] + ' está sentindo algo', { body: novo.txt, icon: '/img/icon-192.png', tag: 'dor-' + novo.k })).catch(() => { }) }
+    }, () => { ouvindo = false }) }
+  document.addEventListener('click', async e => {
+    if (e.target.id === 'dor-go') { const t = document.getElementById('dor-tx'), txt = t.value.trim(), b = e.target; if (!txt) return; if (!isAth()) return flash('Só o aluno envia este aviso.');
+      b.disabled = true; const em = Date.now(), k = 'd' + em.toString(36), x = { em, txt }; try { localStorage.setItem(PEND_DOR, k) } catch (er) { }
+      let falhou = false; const p = doc().update({ ['fb._dor.' + k]: x }).then(() => { avisaCoach(); return true }).catch(() => { falhou = true; return false });
+      const ok = await Promise.race([p, new Promise(r => setTimeout(() => r('fila'), navigator.onLine ? 9000 : 300))]); b.disabled = false;
+      if (falhou || !ok) return flash('Não consegui enviar. Tente de novo ou fale direto com seu treinador.');
+      CURATH.fb = CURATH.fb || {}; (CURATH.fb._dor = CURATH.fb._dor || {})[k] = x; t.value = ''; b.hidden = true; renderDor(); flash(ok === 'fila' ? 'Sem internet: o aviso sai quando a conexão voltar.' : 'Aviso enviado ao seu treinador ✓'); return }
+    const v = e.target.closest('[data-dor-visto]'), ab = e.target.closest('[data-dor-abre]');
+    if (v) { const [id, k] = v.dataset.dorVisto.split('|'); v.disabled = true; try { await FS.collection('athletes').doc(id).update({ ['fb._dor.' + k + '.visto']: Date.now() }); DORC = DORC.filter(x => !(x.id === id && x.k === k)); renderDorCoach() } catch (er) { v.disabled = false; flash('Não consegui salvar. Tente de novo.') } }
+    if (ab) { const c = document.querySelector(`#h-alunos [data-aid="${CSS.escape(ab.dataset.dorAbre)}"]`); if (c) c.click(); goTab('plan') } });
+  window.addEventListener('online', () => setTimeout(avisaCoach, 4000));
   window.renderExtras = function () {
-    if (!CURATH) return;
+    if (!CURATH) return; renderDor(); ouveDor(); avisaCoach();
     if (!CURATH.push && CURATH.fb && CURATH.fb._push) CURATH.push = { ...CURATH.fb._push };
     if (PEND && isAth() && AID) { const p = PEND; PEND = null;
       if (p === 'erro') alert('A conexão com o Strava foi cancelada ou falhou.');

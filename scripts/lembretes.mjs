@@ -4,6 +4,7 @@
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
+import dor from '../api/_dor.js';
 const sa = JSON.parse(process.env.FIREBASE_SA || '{}');
 if (!sa.project_id) { console.error('Segredo FIREBASE_SA ausente.'); process.exit(1); }
 initializeApp({ credential: cert(sa) });
@@ -13,6 +14,8 @@ const H = process.env.HORA ? Number(process.env.HORA) : agora.getUTCHours(), D =
 const pad = n => String(n).padStart(2, '0');
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 let env = 0;
+// reserva do aviso de dor: envia o que ainda não saiu na hora
+for (const d of (await db.collection('athletes').get()).docs) try { env += await dor.avisaDor({ db, msg, id: d.id, a: d.data() }) } catch (e) { console.log('dor', e.message) }
 const hojeK = agora.toISOString().slice(0, 10);
 for (const d of (await db.collection('athletes').get()).docs) {
   const a = d.data(), p0 = (a.fb && a.fb._push) || a.push; console.log('aluno', String(a.nome || '').split(' ')[0], 'aparelhos:', (p0 && p0.tokens || []).length, 'horas:', p0 && p0.horas); if (!p0 || !p0.tokens || !p0.tokens.length) continue;
