@@ -1511,25 +1511,6 @@
      }
     },
     "sexo": "M",
-    "push": {
-     "tokens": [
-      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1795305082503,
-     "enviados": {
-      "2026-12-25": [
-       12,
-       18,
-       22
-      ]
-     }
-    },
     "fb": {
      "_push": {
       "tokens": [
@@ -2977,6 +2958,25 @@
     "atualizado": {
      "_seconds": 1798285351,
      "_nanoseconds": 652000000
+    },
+    "push": {
+     "tokens": [
+      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1795305082503,
+     "enviados": {
+      "2026-12-26": [
+       12,
+       18,
+       22
+      ]
+     }
     }
    },
    "sub": {}
@@ -10527,25 +10527,6 @@
       ]
      }
     ],
-    "push": {
-     "tokens": [
-      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1794590319505,
-     "enviados": {
-      "2026-12-25": [
-       12,
-       18,
-       22
-      ]
-     }
-    },
     "months": [
      {
       "rows": [
@@ -23252,6 +23233,25 @@
       "kmd": "22",
       "min": "2405"
      }
+    },
+    "push": {
+     "tokens": [
+      "d6fxQT8rmJ4u_3lSmgBTPr:APA91bHf-kBPXTOgjX3NnquqiumqEiwsIbWpC2c7uQWK9w18eVs3vNpmCx-2uNs0y5zi-t7ka3-Zzk7Wmty6IF9kvZasIgdE1HdhDma4RSK_MltMYEfCV6A"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1794590319505,
+     "enviados": {
+      "2026-12-26": [
+       12,
+       18,
+       22
+      ]
+     }
     }
    },
    "sub": {}
@@ -23770,10 +23770,11 @@
       "ko34lynwxoe": "✓||31",
       "gzej446awka": "✓|13|",
       "shthhkpowka": "✓||5",
-      "c971qfjmwka": "✗||"
+      "c971qfjmwka": "✗||",
+      "fsgy5yqcwka": "✓|11|22"
      }
     },
-    "em": "2026-12-26T08:32:27.483Z"
+    "em": "2026-12-27T10:05:15.289Z"
    },
    "sub": {}
   }
@@ -23786,18 +23787,17 @@
     "push": {
      "feedback": true,
      "tz": "America/Sao_Paulo",
-     "enviados": {
-      "2026-12-25": [
-       12,
-       22
-      ]
-     },
      "horas": [
       22
      ],
      "tokens": [
       "eFjACMJ2TspTDER3u5e7b0:APA91bFjI005pK4jAgJFvc2JUKljB2UcljXr31q7THbHY5kqCynZpcOCJQBT9Fx9eRy9qHvz9g_NZfg8Y2vJshAmr9_GiAkrleVwvNq4vZJgPVwnn2G4Wyo"
-     ]
+     ],
+     "enviados": {
+      "2026-12-26": [
+       22
+      ]
+     }
     }
    },
    "sub": {}
