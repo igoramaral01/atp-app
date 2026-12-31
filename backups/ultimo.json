@@ -2598,23 +2598,6 @@
      "_seconds": 1798483117,
      "_nanoseconds": 284000000
     },
-    "push": {
-     "tokens": [
-      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
-     ],
-     "horas": [
-      12,
-      18,
-      22
-     ],
-     "tz": "America/Sao_Paulo",
-     "em": 1795305082503,
-     "enviados": {
-      "2026-12-29": [
-       22
-      ]
-     }
-    },
     "fb": {
      "_push": {
       "tokens": [
@@ -3088,6 +3071,24 @@
       "o": "",
       "kmd": "",
       "min": "45"
+     }
+    },
+    "push": {
+     "tokens": [
+      "dZicCtXaAhKKWp1tyhOEe1:APA91bHlNDypnTeDIfPWYSgl-dr-auOaCg0kUWWsqhL-CWL0IQp9zO5Hjz3AnhxYGCT-Fj0eOVUBbNNMzl5FH22QSGixcesCx52bfrjRZzGPaB84SzNvfcc"
+     ],
+     "horas": [
+      12,
+      18,
+      22
+     ],
+     "tz": "America/Sao_Paulo",
+     "em": 1795305082503,
+     "enviados": {
+      "2026-12-30": [
+       12,
+       18
+      ]
      }
     }
    },
@@ -24141,8 +24142,9 @@
      "tz": "America/Sao_Paulo",
      "em": 1794590319505,
      "enviados": {
-      "2026-12-29": [
-       22
+      "2026-12-30": [
+       12,
+       18
       ]
      }
     }
@@ -24218,7 +24220,9 @@
       "9zwwtywd6cv": "✓||2.2",
       "2rvbxumtj1y": "✓|8|",
       "x9p5aijm6cv": "✓|10|4.01",
-      "068n84vjuox": "✓|6|"
+      "068n84vjuox": "✓|6|",
+      "ct86ab1g6cv": "✓|8|2",
+      "vxnmo325wmw": "✓|6|"
      },
      "cLC4nTDf3yJtksphioBb": {
       "3hwfzdtcbcw": "✗||",
@@ -24293,7 +24297,8 @@
       "9u8xmv59wt0": "✗||",
       "6u1pppfswt0": "✓|14|",
       "qc26qmsiwt0": "✓|13|",
-      "ne6wpf19gfh": "✗||"
+      "ne6wpf19gfh": "✗||",
+      "9vthiavuwt0": "✓|14|"
      },
      "sosjXORp3QIuJsWhfRjv": {
       "gdqyg4egf1q": "✗|-|",
@@ -24679,7 +24684,7 @@
       "s3bgi5dnwka": "✓|13|"
      }
     },
-    "em": "2026-12-30T08:35:53.867Z"
+    "em": "2026-12-31T10:37:53.928Z"
    },
    "sub": {}
   }
